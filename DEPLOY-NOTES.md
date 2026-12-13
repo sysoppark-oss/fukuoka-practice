@@ -2,10 +2,10 @@
 
 - 공개 URL: https://sysoppark-oss.github.io/fukuoka-practice/
 - 저장소: https://github.com/sysoppark-oss/fukuoka-practice (public)
-- **실제 배포 브랜치: `gh-pages`** (Pages 소스 = gh-pages /, build_type legacy, 상태 built)
-  - Pickle의 GitHub 앱에는 Pages 권한이 없어 API로 소스를 바꿀 수 없음(403).
-  - Pages는 `gh-pages` 브랜치 푸시 시 GitHub이 자동 배포함(2026-12-13 확인).
-  - 따라서 페이지를 수정하면 `main`이 아니라 **`gh-pages`로도** 푸시해야 사이트가 갱신됨.
+- Pages 소스: **`main` / (root), build_type legacy, 상태 built** (2026-12-13 18:44 확인 — 이전에 적힌 `gh-pages` 소스는 그사이 바뀜)
+  - Pickle의 GitHub 앱에는 Pages 설정을 바꾸는 권한이 없음(403).
+  - 소스가 어느 쪽이든 **`main`과 `gh-pages` 두 브랜치를 같은 커밋으로 유지**해 두면 안전함. 푸시는 항상 둘 다:
+    `git push origin main && git push origin main:gh-pages`
 - 2026-12-13: `pickle.com` 보기 전용 링크로 넘기던 리다이렉트 랜딩 페이지를 없애고,
   `mini-apps/fukuoka-japanese/` 의 앱 본체(`index.html`, `banner.png`, `audio/*.mp3`)를 그대로 배포.
   이제 이 URL 자체가 연습 화면이다(Pickle 바 없음).
