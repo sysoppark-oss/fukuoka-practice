@@ -1311,7 +1311,8 @@ document.getElementById("autoScrollCheck").onchange = (e) => {
 render();
 
 // Update Notice Modal (shown once per device for this update)
-(function initNoticeModal() {
+// (markup sits after this script, so wait until the document is parsed)
+function initNoticeModal() {
   const NOTICE_KEY = "fk_notice_20261213_v4";
   const overlay = document.getElementById("noticeOverlay");
   const closeBtn = document.getElementById("noticeCloseBtn");
@@ -1327,7 +1328,13 @@ render();
   overlay.onclick = (e) => {
     if (e.target === overlay) closeNotice();
   };
-})();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initNoticeModal);
+} else {
+  initNoticeModal();
+}
 </script>
 <div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="notice-card">
