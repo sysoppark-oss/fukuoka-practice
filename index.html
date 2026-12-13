@@ -594,8 +594,8 @@
     <input type="range" class="seek-slider" id="songSeekSlider" min="0" max="100" value="0" step="0.1" />
     <div class="player-options">
       <div class="speed-group" role="group" aria-label="재생 속도">
-        <button class="speed-btn active" data-songrate="0.75" data-label="🐢 천천히">✓ 🐢 천천히</button>
-        <button class="speed-btn" data-songrate="1.0" data-label="🐇 보통">🐇 보통</button>
+        <button class="speed-btn" data-songrate="0.75" data-label="🐢 천천히">🐢 천천히</button>
+        <button class="speed-btn active" data-songrate="1.0" data-label="🐇 보통">✓ 🐇 보통</button>
       </div>
       <label class="autoscroll-toggle">
         <input type="checkbox" id="autoScrollCheck" checked />
@@ -703,8 +703,8 @@ const SONG_CB = {
 // --- 2. APP STATE ---
 let currentMode = sessionStorage.getItem("fk_mode") || "talk";
 let currentCat = sessionStorage.getItem("fk_cat") || "all";
-let playbackRate = 0.75;
-let songPlaybackRate = 0.75;
+let playbackRate = 1.0;
+let songPlaybackRate = 1.0;
 
 // Audio instances
 let phraseAudio = null;
@@ -940,8 +940,8 @@ function renderHero() {
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       <div class="controls">
         <div class="speed-group" role="group" aria-label="재생 속도">
-          <button class="speed-btn ${playbackRate === 0.75 ? 'active' : ''}" data-rate="0.75" data-label="🐢 천천히">✓ 🐢 천천히</button>
-          <button class="speed-btn ${playbackRate === 1.0 ? 'active' : ''}" data-rate="1.0" data-label="🐇 보통">🐇 보통</button>
+          <button class="speed-btn ${playbackRate === 0.75 ? 'active' : ''}" data-rate="0.75" data-label="🐢 천천히">${playbackRate === 0.75 ? '✓ 🐢 천천히' : '🐢 천천히'}</button>
+          <button class="speed-btn ${playbackRate === 1.0 ? 'active' : ''}" data-rate="1.0" data-label="🐇 보통">${playbackRate === 1.0 ? '✓ 🐇 보통' : '🐇 보통'}</button>
         </div>
         <button class="play-all-btn" id="playAllBtn">▶ 전체 이어 듣기</button>
       </div>
@@ -1046,6 +1046,7 @@ function renderMain() {
   initSongAudio(song);
   updateSongPlayBtnUI();
   document.getElementById("songTimeDisplay").textContent = `0:00 / ${fmtTime(song.total)}`;
+  document.getElementById("songSeekSlider").value = 0;
 
   main.innerHTML = `<div class="grid">${song.lines.map((l, idx) => {
     return `
