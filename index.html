@@ -10,6 +10,12 @@
 <meta name="description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
 <meta name="theme-color" content="#1c2b4a" />
 
+<!-- 📱 홈 화면에 추가(PWA) -->
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="후쿠오카 연습" />
+
 <!-- 링크 미리보기(카카오톡·페이스북·X 등) -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="후쿠오카 일본어·찬양 연습" />
@@ -244,6 +250,85 @@
     cursor: pointer;
     user-select: none;
   }
+  /* 🔁 1곡 반복 · 🔂 소절 반복 */
+  .repeat-row {
+    display: flex;
+    gap: 6px;
+    margin: 2px 0 8px;
+  }
+  .repeat-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .repeat-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(45, 90, 158, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .repeat-btn.active { color: #0e1624; }
+  }
+  .repeat-hint {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .repeat-hint[hidden] { display: none; }
+
+  /* 📱 오프라인 저장 안내 */
+  .offline-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .offline-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .offline-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .offline-status.ready {
+    color: var(--done);
+    background: var(--done-soft);
+  }
+  .offline-tip {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .offline-tip strong { color: var(--ink); }
 
   /* Progress & Speed for Conversation */
   .progress-row {
@@ -646,6 +731,11 @@
       <span class="song-time" id="songTimeDisplay">0:00 / 0:00</span>
     </div>
     <input type="range" class="seek-slider" id="songSeekSlider" min="0" max="100" value="0" step="0.1" />
+    <div class="repeat-row" role="group" aria-label="반복 재생">
+      <button class="repeat-btn" id="repeatSongBtn" aria-pressed="false">🔁 1곡 반복</button>
+      <button class="repeat-btn" id="repeatPhraseBtn" aria-pressed="false">🔂 소절 반복</button>
+    </div>
+    <p class="repeat-hint" id="repeatHint" hidden></p>
     <div class="player-options">
       <div class="speed-group" role="group" aria-label="재생 속도">
         <button class="speed-btn" data-songrate="0.75" data-label="🐢 천천히">🐢 천천히</button>
@@ -665,6 +755,19 @@
 
   <!-- Main Content Grid -->
   <main id="mainArea"></main>
+
+  <!-- 📱 오프라인 저장 상태 · 홈 화면에 추가 안내 -->
+  <section class="offline-box" id="offlineBox">
+    <div class="offline-head">
+      <span>📱 오프라인 저장</span>
+      <span class="offline-status" id="offlineStatus">확인 중…</span>
+    </div>
+    <p class="offline-tip">
+      한 번이라도 열어 두면 <strong>일본 현지에서 데이터가 없어도</strong> 찬양 음원과 회화가 그대로 재생됩니다.<br />
+      · 안드로이드: Chrome 오른쪽 위 <strong>⋮ → 홈 화면에 추가</strong><br />
+      · 아이폰: 사파리 <strong>공유 → 홈 화면에 추가</strong>
+    </p>
+  </section>
 
   <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
 </div>
@@ -791,6 +894,11 @@ let songIsPlaying = false;
 let songCurrentId = null;
 let autoScroll = true;
 
+// 🔁 반복 모드 (1곡 반복 / 한 소절 반복)
+let repeatSong = false;
+let repeatPhrase = false;
+let activePhraseIdx = null;
+
 // Quiz State
 let quizScore = 0;
 let quizTotal = 0;
@@ -902,6 +1010,7 @@ function initSongAudio(song) {
     songAudio = null;
   }
   songCurrentId = song.id;
+  activePhraseIdx = null;
   songAudio = new Audio(song.file);
   songAudio.playbackRate = songPlaybackRate;
 
@@ -912,6 +1021,16 @@ function initSongAudio(song) {
     const slider = document.getElementById("songSeekSlider");
     if (slider && !slider.matches(":active")) {
       slider.value = (cur / dur) * 100;
+    }
+    // 🔂 소절 반복: 고른 소절의 끝에 닿으면 시작으로 되돌림
+    if (repeatPhrase && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      if (ph && cur >= ph.end) {
+        songAudio.currentTime = ph.t;
+        highlightCurrentSongLine(ph.t);
+        updateRepeatUI();
+        return;
+      }
     }
     highlightCurrentSongLine(cur);
   };
@@ -929,6 +1048,23 @@ function initSongAudio(song) {
   };
 
   songAudio.onended = () => {
+    // 🔂 소절 반복 중이면 곡이 끝나도 그 소절만 계속
+    if (repeatPhrase && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      if (ph) {
+        songAudio.currentTime = ph.t;
+        highlightCurrentSongLine(ph.t);
+        songAudio.play().catch(() => {});
+        return;
+      }
+    }
+    // 🔁 1곡 반복이면 처음부터 다시
+    if (repeatSong) {
+      songAudio.currentTime = 0;
+      highlightCurrentSongLine(0);
+      songAudio.play().catch(() => {});
+      return;
+    }
     songIsPlaying = false;
     updateSongPlayBtnUI();
     highlightCurrentSongLine(-1);
@@ -996,6 +1132,8 @@ function highlightCurrentSongLine(curTime) {
       break;
     }
   }
+  // 마지막으로 재생 중이던(또는 고른) 소절을 기억해 두었다가 반복 대상으로 사용
+  if (activeIdx >= 0) activePhraseIdx = activeIdx;
 
   document.querySelectorAll(".song-line-card").forEach((card, idx) => {
     const lineBtn = card.querySelector(".btn-listen");
@@ -1016,6 +1154,69 @@ function highlightCurrentSongLine(curTime) {
       }
     }
   });
+}
+
+// 🔁 반복 모드 UI · 동작
+function nearestPhraseIdx(song, timeSec) {
+  if (!song) return 0;
+  let idx = 0;
+  for (let i = 0; i < song.lines.length; i++) {
+    if (song.lines[i].t <= timeSec + 0.01) idx = i;
+  }
+  return idx;
+}
+
+function updateRepeatUI() {
+  const songBtn = document.getElementById("repeatSongBtn");
+  const phraseBtn = document.getElementById("repeatPhraseBtn");
+  const hint = document.getElementById("repeatHint");
+  if (songBtn) {
+    songBtn.classList.toggle("active", repeatSong);
+    songBtn.setAttribute("aria-pressed", repeatSong ? "true" : "false");
+    songBtn.textContent = repeatSong ? "✓ 🔁 1곡 반복" : "🔁 1곡 반복";
+  }
+  if (phraseBtn) {
+    phraseBtn.classList.toggle("active", repeatPhrase);
+    phraseBtn.setAttribute("aria-pressed", repeatPhrase ? "true" : "false");
+    phraseBtn.textContent = repeatPhrase ? "✓ 🔂 소절 반복" : "🔂 소절 반복";
+  }
+  if (hint) {
+    const song = getActiveSong();
+    if (repeatPhrase && song && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      hint.hidden = false;
+      hint.textContent = `↺ ${ph.sec}만 반복 중 (${fmtTime(ph.t)} – ${fmtTime(ph.end)}) · 다른 소절 카드를 누르면 그 소절로 이동해요`;
+    } else {
+      hint.hidden = true;
+      hint.textContent = "";
+    }
+  }
+}
+
+function toggleRepeatSong() {
+  repeatSong = !repeatSong;
+  updateRepeatUI();
+}
+
+function toggleRepeatPhrase() {
+  repeatPhrase = !repeatPhrase;
+  if (repeatPhrase) {
+    const song = getActiveSong();
+    if (song) {
+      if (activePhraseIdx == null) {
+        activePhraseIdx = nearestPhraseIdx(song, songAudio ? songAudio.currentTime : 0);
+      }
+      // 재생 위치가 그 소절 밖이면 소절 시작으로 이동
+      if (songAudio && songCurrentId === song.id) {
+        const ph = song.lines[activePhraseIdx];
+        if (ph && (songAudio.currentTime < ph.t || songAudio.currentTime >= ph.end)) {
+          songAudio.currentTime = ph.t;
+          if (songAudio.paused) songAudio.play().catch(() => {});
+        }
+      }
+    }
+  }
+  updateRepeatUI();
 }
 
 // --- 5. RENDER FUNCTIONS ---
@@ -1138,6 +1339,7 @@ function renderMain() {
   const song = getActiveSong();
   initSongAudio(song);
   updateSongPlayBtnUI();
+  updateRepeatUI();
   document.getElementById("songTimeDisplay").textContent = `0:00 / ${fmtTime(song.total)}`;
   document.getElementById("songSeekSlider").value = 0;
 
@@ -1164,7 +1366,9 @@ function renderMain() {
         toggleSongPlay();
       } else {
         const t = parseFloat(c.dataset.time);
+        activePhraseIdx = parseInt(c.dataset.idx, 10);
         seekSongTo(t);
+        updateRepeatUI();
       }
     };
   });
@@ -1285,12 +1489,19 @@ document.getElementById("subtabs").addEventListener("click", e => {
 // Song Player Controls
 document.getElementById("songPlayBtn").onclick = toggleSongPlay;
 
+document.getElementById("repeatSongBtn").onclick = toggleRepeatSong;
+document.getElementById("repeatPhraseBtn").onclick = toggleRepeatPhrase;
+
 document.getElementById("songSeekSlider").oninput = (e) => {
   const song = getActiveSong();
   if (!song || !songAudio) return;
   const dur = songAudio.duration || song.total;
   const targetTime = (parseFloat(e.target.value) / 100) * dur;
   songAudio.currentTime = targetTime;
+  if (repeatPhrase && songCurrentId === song.id) {
+    activePhraseIdx = nearestPhraseIdx(song, targetTime);
+    updateRepeatUI();
+  }
 };
 
 document.querySelectorAll(".speed-btn[data-songrate]").forEach(btn => {
@@ -1316,7 +1527,7 @@ render();
 // Update Notice Modal (shown once per device for this update)
 // (markup sits after this script, so wait until the document is parsed)
 function initNoticeModal() {
-  const NOTICE_KEY = "fk_notice_20261213_v6";
+  const NOTICE_KEY = "fk_notice_20261214_v7";
   const overlay = document.getElementById("noticeOverlay");
   const closeBtn = document.getElementById("noticeCloseBtn");
   if (!overlay || !closeBtn) return;
@@ -1340,7 +1551,7 @@ if (document.readyState === "loading") {
 }
 
 // Auto version checker: reload immediately with new ?v= when server version changes
-const APP_BUILD_VER = "20261213_v6";
+const APP_BUILD_VER = "20261214_v7";
 (function autoUpdateCheck() {
   function checkLiveVersion() {
     try {
@@ -1363,14 +1574,73 @@ const APP_BUILD_VER = "20261213_v6";
     if (document.visibilityState === "visible") checkLiveVersion();
   });
 })();
+
+// --- 7. OFFLINE (PWA + Service Worker) ---
+function setOfflineStatus(text, ready) {
+  const el = document.getElementById("offlineStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle("ready", !!ready);
+}
+
+let offlineWatchTimer = null;
+
+async function watchOfflineCache() {
+  clearTimeout(offlineWatchTimer);
+  let tries = 0;
+  const tick = async () => {
+    tries++;
+    let done = false;
+    try {
+      const names = await caches.keys();
+      const name = names.filter(n => n.startsWith("fukuoka-practice-")).sort().pop();
+      if (!name) {
+        setOfflineStatus("⏳ 저장 준비 중…", false);
+      } else {
+        const cache = await caches.open(name);
+        const keys = await cache.keys();
+        const audioCount = keys.filter(r => new URL(r.url).pathname.includes("/audio/")).length;
+        if (audioCount >= 26) {
+          setOfflineStatus(`✅ 오프라인 준비 완료 · 음원 ${audioCount}개`, true);
+          done = true;
+        } else {
+          setOfflineStatus(`⏳ 음원 저장 중… ${audioCount}/26`, false);
+        }
+      }
+    } catch (e) {}
+    if (done) return;
+    if (tries < 40) {
+      offlineWatchTimer = setTimeout(tick, 2500);
+    } else {
+      setOfflineStatus("⏳ 저장이 끝나지 않았어요 · 새로고침해 주세요", false);
+    }
+  };
+  tick();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => {
+        setOfflineStatus("⏳ 저장 준비 중…", false);
+        watchOfflineCache();
+      })
+      .catch(() => {
+        setOfflineStatus("이 브라우저는 오프라인 저장을 지원하지 않아요", false);
+      });
+  });
+  navigator.serviceWorker.addEventListener("controllerchange", watchOfflineCache);
+} else {
+  setOfflineStatus("이 브라우저는 오프라인 저장을 지원하지 않아요", false);
+}
 </script>
 <div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="notice-card">
     <h2 class="notice-title" id="noticeTitle">📢 업데이트 안내</h2>
     <ul class="notice-list">
-      <li>기본 재생 속도가 <strong>🐇 보통(1.0배속)</strong>으로 조정되었습니다. (천천히 선택 가능)</li>
-      <li><strong>꽃들도 · 그리스도의 신부</strong> 전 소절 전체 가사가 끝까지 표시됩니다.</li>
-      <li>찬양 재생 중 언제든 <strong>⏸ 잠시 멈춤 / ▶ 이어 듣기</strong>를 누르실 수 있습니다.</li>
+      <li><strong>🔁 찬양 1곡 반복 &amp; 🔂 한 소절 반복</strong> 기능이 추가되었습니다. 찬양 화면 위쪽 반복 버튼을 켜 두면 이동하면서 귀에 익힐 수 있어요.</li>
+      <li><strong>📱 홈 화면에 추가</strong>하면 데이터가 없는 오프라인 현지에서도 찬양·회화가 재생됩니다. (안드로이드 Chrome ⋮ → 홈 화면에 추가 / 아이폰 사파리 공유 → 홈 화면에 추가)</li>
     </ul>
     <button class="notice-btn" id="noticeCloseBtn">확인</button>
   </div>
