@@ -1564,6 +1564,15 @@ const APP_BUILD_VER = "20261214_v7";
             const u = new URL(window.location.href);
             u.searchParams.set("v", data.version);
             window.location.replace(u.toString());
+          } else if (data && data.version === APP_BUILD_VER) {
+            // 예전 링크(?v=20261213_v6 등)로 들어와도 현재 버전 주소로 한 번만 맞춥니다.
+            const u = new URL(window.location.href);
+            const urlVer = u.searchParams.get("v");
+            if (urlVer && urlVer !== APP_BUILD_VER && sessionStorage.getItem("fk_urlver_synced") !== APP_BUILD_VER) {
+              sessionStorage.setItem("fk_urlver_synced", APP_BUILD_VER);
+              u.searchParams.set("v", APP_BUILD_VER);
+              window.location.replace(u.toString());
+            }
           }
         })
         .catch(() => {});
