@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>후쿠오카 선교 일본어 · 찬양 연습</title>
 <meta name="description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
 <meta name="theme-color" content="#1c2b4a" />
@@ -1335,6 +1338,31 @@ if (document.readyState === "loading") {
 } else {
   initNoticeModal();
 }
+
+// Auto version checker: reload immediately with new ?v= when server version changes
+const APP_BUILD_VER = "20261213_v5";
+(function autoUpdateCheck() {
+  function checkLiveVersion() {
+    try {
+      fetch("version.json?_t=" + Date.now(), { cache: "no-store" })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && data.version && data.version !== APP_BUILD_VER) {
+            if (sessionStorage.getItem("fk_reloaded_ver") === data.version) return;
+            sessionStorage.setItem("fk_reloaded_ver", data.version);
+            const u = new URL(window.location.href);
+            u.searchParams.set("v", data.version);
+            window.location.replace(u.toString());
+          }
+        })
+        .catch(() => {});
+    } catch (e) {}
+  }
+  checkLiveVersion();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkLiveVersion();
+  });
+})();
 </script>
 <div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="notice-card">
