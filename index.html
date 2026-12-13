@@ -862,9 +862,22 @@ function initSongAudio(song) {
     highlightCurrentSongLine(cur);
   };
 
+  songAudio.onplay = () => {
+    songIsPlaying = true;
+    updateSongPlayBtnUI();
+    highlightCurrentSongLine(songAudio.currentTime);
+  };
+
+  songAudio.onpause = () => {
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+    highlightCurrentSongLine(songAudio.currentTime);
+  };
+
   songAudio.onended = () => {
     songIsPlaying = false;
     updateSongPlayBtnUI();
+    highlightCurrentSongLine(-1);
   };
 }
 
@@ -877,18 +890,15 @@ function toggleSongPlay() {
     initSongAudio(song);
   }
 
-  if (songIsPlaying) {
+  if (!songAudio.paused) {
     songAudio.pause();
-    songIsPlaying = false;
   } else {
-    songAudio.play().then(() => {
-      songIsPlaying = true;
-    }).catch(err => {
+    songAudio.play().catch(err => {
       console.log("play blocked", err);
       songIsPlaying = false;
+      updateSongPlayBtnUI();
     });
   }
-  updateSongPlayBtnUI();
 }
 
 function seekSongTo(timeSec) {
@@ -898,10 +908,9 @@ function seekSongTo(timeSec) {
     initSongAudio(song);
   }
   songAudio.currentTime = timeSec;
-  if (!songIsPlaying) {
-    songAudio.play().then(() => {
-      songIsPlaying = true;
-      updateSongPlayBtnUI();
+  if (songAudio.paused) {
+    songAudio.play().catch(err => {
+      console.log("play blocked", err);
     });
   }
 }
@@ -910,8 +919,11 @@ function updateSongPlayBtnUI() {
   const btn = document.getElementById("songPlayBtn");
   if (!btn) return;
   if (songIsPlaying) {
-    btn.textContent = "⏸ 일시정지";
+    btn.textContent = "⏸ 잠시 멈춤";
     btn.classList.add("playing");
+  } else if (songAudio && songCurrentId === getActiveSong()?.id && songAudio.currentTime > 0 && !songAudio.ended) {
+    btn.textContent = "▶ 이어 듣기";
+    btn.classList.remove("playing");
   } else {
     btn.textContent = "▶ 찬양 재생";
     btn.classList.remove("playing");
@@ -932,6 +944,7 @@ function highlightCurrentSongLine(curTime) {
   }
 
   document.querySelectorAll(".song-line-card").forEach((card, idx) => {
+    const lineBtn = card.querySelector(".btn-listen");
     if (idx === activeIdx) {
       if (!card.classList.contains("current-playing-line")) {
         card.classList.add("current-playing-line");
@@ -939,8 +952,14 @@ function highlightCurrentSongLine(curTime) {
           card.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       }
+      if (lineBtn) {
+        lineBtn.textContent = songIsPlaying ? "⏸ 잠시 멈춤" : "▶ 이어 듣기";
+      }
     } else {
       card.classList.remove("current-playing-line");
+      if (lineBtn) {
+        lineBtn.textContent = "▶ 이 소절 듣기";
+      }
     }
   });
 }
@@ -1087,8 +1106,12 @@ function renderMain() {
 
   main.querySelectorAll(".song-line-card").forEach(c => {
     c.onclick = (e) => {
-      const t = parseFloat(c.dataset.time);
-      seekSongTo(t);
+      if (c.classList.contains("current-playing-line") && songAudio && songCurrentId === song.id) {
+        toggleSongPlay();
+      } else {
+        const t = parseFloat(c.dataset.time);
+        seekSongTo(t);
+      }
     };
   });
 }
