@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>후쿠오카 선교 일본어 · 찬양 연습</title>
+<meta name="description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
+<meta name="theme-color" content="#1c2b4a" />
 
 <!-- 링크 미리보기(카카오톡·페이스북·X 등) -->
 <meta property="og:type" content="website" />
@@ -22,88 +24,1196 @@
 <meta name="twitter:title" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
 <meta name="twitter:description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
 <meta name="twitter:image" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
-<meta name="description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
-<meta name="theme-color" content="#1c2b4a" />
-
-<!-- 사람이 열면 연습 화면으로 바로 이동 -->
-<meta http-equiv="refresh" content="0; url=https://pickle.com/m/thH7TsUSjUbp7mTdq9OSfg" />
-<script>window.location.replace("https://pickle.com/m/thH7TsUSjUbp7mTdq9OSfg");</script>
-
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-soft: #eef2f9;
+    --ink: #1b2434;
+    --ink-muted: #5b677d;
+    --accent: #2d5a9e;
+    --accent-soft: #e3ecfa;
+    --rose: #c95b74;
+    --rose-soft: #fcebf0;
+    --done: #1f8a5b;
+    --done-soft: #e5f6ee;
+    --gold: #b37418;
+    --gold-soft: #fbf3e6;
+    --border: #dfe5f0;
+    --shadow: 0 4px 16px rgba(27, 36, 52, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111622;
+      --surface: #1a2232;
+      --surface-soft: #222c40;
+      --ink: #f0f4fa;
+      --ink-muted: #9aa7bd;
+      --accent: #7aa7f0;
+      --accent-soft: #1f314f;
+      --rose: #f08ca3;
+      --rose-soft: #3a202b;
+      --done: #52c991;
+      --done-soft: #163729;
+      --gold: #e5aa52;
+      --gold-soft: #382c1a;
+      --border: #2a354b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 18px;
-    background: #f5f7fb;
-    color: #1c2b4a;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", sans-serif;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
   }
-  .card {
-    width: 100%;
-    max-width: 560px;
-    background: #fff;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(28, 43, 74, .12);
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+  .banner-box {
+    border-radius: 18px;
     overflow: hidden;
-    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    background: #ffffff;
   }
-  .card img {
+  .banner-box img {
     display: block;
     width: 100%;
     height: auto;
   }
-  .body { padding: 22px 20px 26px; }
-  h1 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+
+  /* Top Mode Switch (기본회화 vs 꽃들도 vs 그리스도의 신부) */
+  .mode-nav {
+    display: flex;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  p {
-    margin: 0 0 20px;
-    font-size: .95rem;
-    color: #4a5a78;
-  }
-  .btn {
-    display: inline-block;
-    padding: 14px 26px;
-    border-radius: 999px;
-    background: #1c2b4a;
-    color: #fff;
-    font-size: 1rem;
+  .mode-nav::-webkit-scrollbar { display: none; }
+  .mode-btn {
+    flex: 1 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
     font-weight: 700;
-    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    text-align: center;
   }
-  .btn:active { transform: translateY(1px); }
-  .hint {
-    margin: 14px 0 0;
-    font-size: .8rem;
-    color: #8794ad;
+  .mode-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(45, 90, 158, 0.25);
   }
   @media (prefers-color-scheme: dark) {
-    body { background: #101725; color: #eef2f9; }
-    .card { background: #182233; box-shadow: none; }
-    p { color: #aab6cc; }
-    .btn { background: #eef2f9; color: #101725; }
-    .hint { color: #7c8aa3; }
+    .mode-btn.active { color: #0c1524; }
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+
+  /* Player Bar for Song Practice */
+  .player-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+  }
+  .player-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .btn-play-song {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-play-song.playing {
+    background: var(--rose);
+  }
+  .song-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .seek-slider {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    margin: 4px 0 8px;
+  }
+  .seek-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .player-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .autoscroll-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Progress & Speed for Conversation */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--done));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .speed-group {
+    display: inline-flex;
+    flex-shrink: 0;
+    background: var(--surface-soft);
+    border-radius: 11px;
+    padding: 3px;
+    border: 1.5px solid var(--border);
+    gap: 3px;
+  }
+  .speed-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .speed-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(45, 90, 158, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .speed-btn.active { color: #0e1624; }
+  }
+  .play-all-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .play-all-btn.playing { background: var(--rose); }
+
+  /* Sub Tabs */
+  .subtabs-wrap {
+    margin: 10px 0 12px;
+    min-width: 0;
+  }
+  .subtabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .tab.quiz-tab.active {
+    background: var(--rose);
+    border-color: var(--rose);
+  }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .card.speaking, .card.current-playing-line {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent);
+    transform: scale(1.01);
+  }
+  .card.done {
+    border-color: rgba(31, 138, 91, 0.4);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cat-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .jp-orig {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .ko-pron {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--rose);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    margin: 2px 0 0;
+  }
+  .ko-mean {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .card-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .btn-listen {
+    flex: 1;
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-listen.playing {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-done {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .card.done .btn-done {
+    background: var(--done-soft);
+    color: var(--done);
+    border-color: transparent;
+  }
+
+  /* Quiz Panel */
+  .quiz-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .quiz-prompt {
+    text-align: center;
+    background: var(--surface-soft);
+    border-radius: 16px;
+    padding: 16px 12px;
+    margin-bottom: 12px;
+  }
+  .quiz-pron {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--rose);
+    margin: 8px 0 4px;
+  }
+  .quiz-jp {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .quiz-listen {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 11px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .quiz-opt.correct {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+  }
+  .quiz-opt.wrong {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .quiz-next {
+    margin-top: 12px;
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .note-small {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
   }
 </style>
 </head>
 <body>
-  <main class="card">
-    <img src="banner.png" alt="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" width="2033" height="767" />
-    <div class="body">
-      <h1>2027 더열방교회 일본 후쿠오카 아웃리치<br />찬양·언어 연습</h1>
-      <p>연습 화면으로 이동 중입니다...</p>
-      <a class="btn" href="https://pickle.com/m/thH7TsUSjUbp7mTdq9OSfg">바로 열기 →</a>
-      <p class="hint">자동으로 넘어가지 않으면 위 버튼을 눌러 주세요.</p>
+<div class="wrap">
+  <div class="banner-box">
+    <img src="banner.png" alt="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
+  </div>
+  <!-- Top Major Navigation Bar -->
+  <nav class="mode-nav" role="tablist">
+    <button class="mode-btn active" data-mode="talk">🗣️ 기본회화 (24)</button>
+    <button class="mode-btn" data-mode="hanamo">🎵 꽃들도 (花も)</button>
+    <button class="mode-btn" data-mode="cb">🎶 그리스도의 신부</button>
+  </nav>
+
+  <!-- Hero Header -->
+  <section class="hero" id="heroArea"></section>
+
+  <!-- Sticky Player (Only visible in song practice modes) -->
+  <div class="player-box" id="playerBox" style="display: none;">
+    <div class="player-top">
+      <button class="btn-play-song" id="songPlayBtn">▶ 찬양 재생</button>
+      <span class="song-time" id="songTimeDisplay">0:00 / 0:00</span>
     </div>
-  </main>
+    <input type="range" class="seek-slider" id="songSeekSlider" min="0" max="100" value="0" step="0.1" />
+    <div class="player-options">
+      <div class="speed-group" role="group" aria-label="재생 속도">
+        <button class="speed-btn active" data-songrate="0.75" data-label="🐢 천천히">✓ 🐢 천천히</button>
+        <button class="speed-btn" data-songrate="1.0" data-label="🐇 보통">🐇 보통</button>
+      </div>
+      <label class="autoscroll-toggle">
+        <input type="checkbox" id="autoScrollCheck" checked />
+        <span>가사 자동 스크롤</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Subtabs (for conversation categories or quiz) -->
+  <div class="subtabs-wrap" id="subtabsWrap">
+    <div class="subtabs" id="subtabs"></div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <main id="mainArea"></main>
+
+  <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
+</div>
+
+<script>
+// --- 1. DATA DEFINITIONS ---
+const TALK_PHRASES = [
+  { id: "p01", cat: "intro", catName: "인사·자기소개", jp: "こんにちは。", pron: "콘니치와", mean: "안녕하세요." },
+  { id: "p02", cat: "intro", catName: "인사·자기소개", jp: "はじめまして。", pron: "하지메마시테", mean: "처음 뵙겠습니다." },
+  { id: "p03", cat: "intro", catName: "인사·자기소개", jp: "私は韓国から来ました。", pron: "와타시와 칸코쿠카라 키마시타", mean: "저는 한국에서 왔습니다." },
+  { id: "p04", cat: "intro", catName: "인사·자기소개", jp: "私の名前は○○です。", pron: "와타시노 나마에와 ○○데스", mean: "제 이름은 ○○입니다." },
+  { id: "p05", cat: "intro", catName: "인사·자기소개", jp: "私は韓国から来た大学生です。", pron: "와타시와 칸코쿠카라 키타 다이가쿠세이데스", mean: "저는 한국에서 온 대학생입니다." },
+  { id: "p06", cat: "intro", catName: "인사·자기소개", jp: "お会いできて嬉しいです。", pron: "오아이데키테 우레시이데스", mean: "만나서 반갑습니다." },
+  { id: "p07", cat: "intro", catName: "인사·자기소개", jp: "私はクリスチャンです。", pron: "와타시와 쿠리스찬데스", mean: "저는 크리스천입니다." },
+  { id: "p08", cat: "invite", catName: "전도·초청", jp: "少しお時間よろしいですか。", pron: "스코시 오지칸 요로시이데스카", mean: "잠시 시간 괜찮으세요?" },
+  { id: "p09", cat: "invite", catName: "전도·초청", jp: "韓国料理を一緒に楽しみましょう。", pron: "칸코쿠 료오리오 잇쇼니 타노시미마쇼오", mean: "한국 음식을 함께 즐겨요." },
+  { id: "p10", cat: "invite", catName: "전도·초청", jp: "夜には韓国人による公演があります。", pron: "요루니와 칸코쿠진니 요루 코오엔가 아리마스", mean: "저녁에는 한국인들이 하는 공연이 있습니다." },
+  { id: "p11", cat: "invite", catName: "전도·초청", jp: "ぜひ来てください。", pron: "제히 키테 쿠다사이", mean: "꼭 초대하고 싶어요. (꼭 와주세요)" },
+  { id: "p12", cat: "invite", catName: "전도·초청", jp: "イエス様はあなたを愛しています。", pron: "이에스사마와 아나타오 아이시테이마스", mean: "예수님은 당신을 사랑하십니다." },
+  { id: "p13", cat: "invite", catName: "전도·초청", jp: "教会に来てください。", pron: "쿄카이니 키테 쿠다사이", mean: "교회에 와 주세요." },
+  { id: "p14", cat: "invite", catName: "전도·초청", jp: "神様の祝福がありますように。", pron: "카미사마노 슈쿠후쿠가 아리마스요-", mean: "하나님의 축복이 있기를 바랍니다." },
+  { id: "p15", cat: "talk", catName: "대화 표현", jp: "ありがとうございます。", pron: "아리가토- 고자이마스", mean: "감사합니다." },
+  { id: "p16", cat: "talk", catName: "대화 표현", jp: "すみません。", pron: "스미마센", mean: "실례합니다. / 죄송합니다." },
+  { id: "p17", cat: "talk", catName: "대화 표현", jp: "日本語があまり分かりません。", pron: "니혼고가 아마리 와카리마센", mean: "일본어를 잘 모릅니다." },
+  { id: "p18", cat: "talk", catName: "대화 표현", jp: "ゆっくり話してください。", pron: "윳쿠리 하나시테 쿠다사이", mean: "천천히 말씀해 주세요." },
+  { id: "p19", cat: "talk", catName: "대화 표현", jp: "分かりますか。", pron: "와카리마스카", mean: "이해되시나요?" },
+  { id: "p20", cat: "talk", catName: "대화 표현", jp: "またお会いしましょう。", pron: "마타 오아이시마쇼-", mean: "또 만나요." },
+  { id: "p21", cat: "talk", catName: "대화 표현", jp: "よい一日をお過ごしください。", pron: "요이 이치니치오 오스고시 쿠다사이", mean: "좋은 하루 보내세요." },
+  { id: "p22", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じてください。", pron: "이에스사마오 신지테 쿠다사이", mean: "예수님을 믿어 주세요." },
+  { id: "p23", cat: "gospel", catName: "복음 전하기", jp: "イエス様は私たちの罪のために十字架で死なれました。", pron: "이에스사마와 와타시타치노 츠미노 타메니 주지가데 시나레마시타", mean: "예수님은 우리의 죄를 위해 십자가에서 죽으셨습니다." },
+  { id: "p24", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じるなら、救われます。", pron: "이에스사마오 신지레바 스쿠와레마스", mean: "예수님을 믿으면 구원을 얻습니다." }
+];
+
+const SONG_HANAMO = {
+  id: "hanamo",
+  title: "꽃들도 (花も)",
+  sub: "제이워십 스튜디오 정식 음원 · 전곡 일본어",
+  file: "audio/song_hanamo.mp3",
+  total: 357.9,
+  lines: [
+    { id: "hn01", sec: "1절 1소절", t: 16.6, end: 28.5, pron: "코코 니 이즈미와 와쿠 나미다오 스기루 토키", jp: "ここに泉は湧く 涙を過ぎるとき", kr: "이곳에 생명샘 솟아나 눈물 골짝 지나갈 때에" },
+    { id: "hn02", sec: "1절 2소절", t: 31.4, end: 44.6, pron: "야가테 미오 무스비 와라이고에니 미치루", jp: "やがて実を結び 笑い声に満ちる", kr: "머잖아 열매 맺히고 웃음소리 넘쳐나리라" },
+    { id: "hn03", sec: "1절 다시 1소절", t: 62.9, end: 75.7, pron: "코코 니 이즈미와 와쿠 나미다오 스기루 토키", jp: "ここに泉は湧く 涙を過ぎるとき", kr: "이곳에 생명샘 솟아나 눈물 골짝 지나갈 때에" },
+    { id: "hn04", sec: "1절 다시 2소절", t: 77.8, end: 91.2, pron: "야가테 미오 무스비 와라이고에니 미치루", jp: "やがて実を結び 笑い声に満ちる", kr: "머잖아 열매 맺히고 웃음소리 넘쳐나리라" },
+    { id: "hn05", sec: "후렴 1줄", t: 97.0, end: 104.5, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn06", sec: "후렴 2줄", t: 104.7, end: 110.3, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn07", sec: "후렴 3줄", t: 112.5, end: 119.0, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn08", sec: "후렴 4줄", t: 120.3, end: 125.6, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn09", sec: "2절 1소절", t: 132.6, end: 145.2, pron: "아오게 텐와 히라키 보쿠라와 미루 다로우", jp: "仰げ天は開き 僕らは見るだろう", kr: "그 날에 하늘이 열리고 모든 이가 보게 되리라" },
+    { id: "hn10", sec: "2절 2소절", t: 147.0, end: 159.6, pron: "야가테 하나와 사키 에이코노 슈가 코라레루", jp: "やがて花は咲き 栄光の主が来られる", kr: "마침내 꽃들이 피고 영광의 주가 오시리라" },
+    { id: "hn11", sec: "후렴 2 (1줄)", t: 166.2, end: 172.7, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn12", sec: "후렴 2 (2줄)", t: 172.7, end: 178.6, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn13", sec: "후렴 2 (3줄)", t: 180.1, end: 187.0, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn14", sec: "후렴 2 (4줄)", t: 187.0, end: 192.6, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn15", sec: "후렴 3", t: 195.5, end: 222.8, pron: "하나모 쿠모모 카제모 오오우미모 ...", jp: "花も雲も風も大海も 奏でよ...", kr: "꽃들도 구름도 바람도 넓은 바다도 찬양하라 (후렴 3)" },
+    { id: "hn16", sec: "후렴 4", t: 225.5, end: 252.8, pron: "하나모 쿠모모 카제모 오오우미모 ...", jp: "花も雲も風も大海も 奏でよ...", kr: "꽃들도 구름도 바람도 넓은 바다도 찬양하라 (후렴 4)" },
+    { id: "hn17", sec: "후렴 5", t: 255.5, end: 282.8, pron: "하나모 쿠모모 카제모 오오우미모 ...", jp: "花も雲も風も大海も 奏でよ...", kr: "꽃들도 구름도 바람도 넓은 바다도 찬양하라 (후렴 5)" },
+    { id: "hn18", sec: "후렴 6", t: 285.5, end: 313.2, pron: "하나모 쿠모모 카제모 오오우미모 ...", jp: "花も雲も風も大海も 奏でよ...", kr: "꽃들도 구름도 바람도 넓은 바다도 찬양하라 (후렴 6)" },
+    { id: "hn19", sec: "마침", t: 315.2, end: 331.0, pron: "메구미오 메구미오 메구미오 / 이에스오", jp: "恵みを恵みを恵みを / イエスを", kr: "은혜의 주 은혜의 주 은혜의 주 / 예수를" }
+  ]
+};
+
+const SONG_CB = {
+  id: "cb",
+  title: "그리스도의 신부 (キリストの花嫁)",
+  sub: "서현실 스튜디오 음원 · A키 · 27마디",
+  file: "audio/song_cb.mp3",
+  total: 341.2,
+  lines: [
+    { id: "cb01", sec: "도입 1절 (1소절)", t: 18.6, end: 30.1, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb02", sec: "도입 1절 (2소절)", t: 30.1, end: 46.0, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb03", sec: "1절 1소절", t: 46.0, end: 57.8, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb04", sec: "1절 2소절", t: 57.8, end: 74.4, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb05", sec: "1절 3소절", t: 74.4, end: 88.4, pron: "하나요메와 맛테이마스 하나무코가 코라레루노오", jp: "花嫁は 待っています 花婿が 来られるのを", kr: "신부인 나는 늘 기다립니다 신랑 예수가 돌아오기만을" },
+    { id: "cb06", sec: "1절 4소절", t: 88.4, end: 102.7, pron: "이츠노 히카 카오토 카오오 아와세 미소바니 유쿠 히마데", jp: "いつの日か 顔と顔を合わせ みそばに 行く日まで", kr: "어느 때엔가 얼굴과 얼굴을 맞대고 그의 곁에 돌아갈 날을" },
+    { id: "cb07", sec: "후렴 1소절", t: 102.7, end: 117.3, pron: "아나타오 아이시테이마스 아나타노 스베테가 이토시이", jp: "あなたを 愛しています あなたの すべてが いとしい", kr: "당신만을 진정 사모합니다 모든 것이 사랑스런 주님만을" },
+    { id: "cb08", sec: "후렴 2소절", t: 117.3, end: 127.7, pron: "코코로 츠쿠시 미타마모 하나요메모 마치노조무", jp: "こころつくし みたまも 花嫁も 待ち望む", kr: "온 마음 다하여 주 성령도 신부인 나도 갈망합니다" },
+    { id: "cb09", sec: "후렴 3소절", t: 127.7, end: 142.0, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb10", sec: "2절 1소절", t: 142.0, end: 153.6, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb11", sec: "2절 2소절", t: 153.6, end: 169.8, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb12", sec: "2절 3소절", t: 169.8, end: 183.9, pron: "하나요메와 맛테이마스 하나무코가 코라레루노오", jp: "花嫁は 待っています 花婿が 来られるのを", kr: "신부인 나는 늘 기다립니다 신랑 예수가 돌아오기만을" },
+    { id: "cb13", sec: "2절 4소절", t: 183.9, end: 198.0, pron: "이츠노 히카 카오토 카오오 아와세 미소바니 유쿠 히마데", jp: "いつの日か 顔と顔を合わせ みそばに 行く日まで", kr: "어느 때엔가 얼굴과 얼굴을 맞대고 그의 곁에 돌아갈 날을" },
+    { id: "cb14", sec: "후렴 2", t: 198.0, end: 233.3, pron: "아나타오 아이시테이마스 ... 키테 쿠다사이 슈 이에스요", jp: "あなたを 愛しています ... 来てください 主イエスよ", kr: "당신만을 진정 사모합니다 ... 곧 오시옵소서 (후렴 2)" },
+    { id: "cb15", sec: "후렴 3", t: 233.3, end: 269.3, pron: "아나타오 아이시테이마스 ... 키테 쿠다사이 슈 이에스요", jp: "あなたを 愛しています ... 来てください 主イエスよ", kr: "당신만을 진정 사모합니다 ... 곧 오시옵소서 (후렴 3)" },
+    { id: "cb16", sec: "마지막 후렴", t: 269.3, end: 300.5, pron: "아나타오 아이시테이마스 ... 마치노조무", jp: "あなたを 愛しています ... 待ち望む", kr: "당신만을 진정 사모합니다 ... 신부인 나도 갈망합니다" },
+    { id: "cb17", sec: "마무리 반복", t: 300.5, end: 328.0, pron: "키테 쿠다사이 하나무코 슈 이에스요 (반복)", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여 (반복)" }
+  ]
+};
+
+// --- 2. APP STATE ---
+let currentMode = sessionStorage.getItem("fk_mode") || "talk";
+let currentCat = sessionStorage.getItem("fk_cat") || "all";
+let playbackRate = 0.75;
+let songPlaybackRate = 0.75;
+
+// Audio instances
+let phraseAudio = null;
+let phrasePlayingId = null;
+let playAllActive = false;
+let playAllTimer = null;
+
+let songAudio = null;
+let songIsPlaying = false;
+let songCurrentId = null;
+let autoScroll = true;
+
+// Quiz State
+let quizScore = 0;
+let quizTotal = 0;
+let quizCurrent = null;
+let quizOptions = [];
+let quizAnswered = false;
+
+// --- 3. STORAGE HELPERS ---
+function isDone(id) {
+  return localStorage.getItem("fukuoka_done_" + id) === "1";
+}
+function toggleDone(id) {
+  if (isDone(id)) {
+    localStorage.removeItem("fukuoka_done_" + id);
+  } else {
+    localStorage.setItem("fukuoka_done_" + id, "1");
+  }
+  updateProgress();
+  render();
+}
+function updateProgress() {
+  const el = document.getElementById("progressText");
+  const fill = document.getElementById("progressFill");
+  if (!el || !fill) return;
+  const doneCount = TALK_PHRASES.filter(p => isDone(p.id)).length;
+  el.textContent = `${doneCount} / ${TALK_PHRASES.length} 문장`;
+  fill.style.width = `${Math.round((doneCount / TALK_PHRASES.length) * 100)}%`;
+}
+
+// Format seconds into m:ss
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+// --- 4. AUDIO CONTROL ---
+function stopAllAudio() {
+  if (phraseAudio) {
+    phraseAudio.pause();
+    phraseAudio = null;
+  }
+  if (playAllTimer) {
+    clearTimeout(playAllTimer);
+    playAllTimer = null;
+  }
+  playAllActive = false;
+  phrasePlayingId = null;
+
+  if (songAudio) {
+    songAudio.pause();
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+  }
+  updatePhrasePlayingUI();
+}
+
+// Talk phrases audio
+function playPhrase(id, onEnd) {
+  stopAllAudio();
+  phrasePlayingId = id;
+  updatePhrasePlayingUI();
+
+  const audio = new Audio(`audio/${id}.mp3`);
+  audio.playbackRate = playbackRate;
+  phraseAudio = audio;
+
+  audio.onended = () => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+    if (onEnd) onEnd();
+  };
+  audio.onerror = () => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+    if (onEnd) onEnd();
+  };
+  audio.play().catch(() => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+  });
+}
+
+function updatePhrasePlayingUI() {
+  document.querySelectorAll(".card[data-id]").forEach(el => {
+    const id = el.dataset.id;
+    const btn = el.querySelector(".btn-listen");
+    if (id === phrasePlayingId) {
+      el.classList.add("speaking");
+      if (btn) { btn.classList.add("playing"); btn.textContent = "🔊 재생 중..."; }
+    } else {
+      el.classList.remove("speaking");
+      if (btn) { btn.classList.remove("playing"); btn.textContent = "🔊 듣기"; }
+    }
+  });
+}
+
+// Song Player
+function getActiveSong() {
+  if (currentMode === "hanamo") return SONG_HANAMO;
+  if (currentMode === "cb") return SONG_CB;
+  return null;
+}
+
+function initSongAudio(song) {
+  if (songAudio && songCurrentId === song.id) return;
+  if (songAudio) {
+    songAudio.pause();
+    songAudio = null;
+  }
+  songCurrentId = song.id;
+  songAudio = new Audio(song.file);
+  songAudio.playbackRate = songPlaybackRate;
+
+  songAudio.ontimeupdate = () => {
+    const cur = songAudio.currentTime;
+    const dur = songAudio.duration || song.total;
+    document.getElementById("songTimeDisplay").textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+    const slider = document.getElementById("songSeekSlider");
+    if (slider && !slider.matches(":active")) {
+      slider.value = (cur / dur) * 100;
+    }
+    highlightCurrentSongLine(cur);
+  };
+
+  songAudio.onended = () => {
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+  };
+}
+
+function toggleSongPlay() {
+  const song = getActiveSong();
+  if (!song) return;
+  if (phraseAudio) stopAllAudio();
+
+  if (!songAudio || songCurrentId !== song.id) {
+    initSongAudio(song);
+  }
+
+  if (songIsPlaying) {
+    songAudio.pause();
+    songIsPlaying = false;
+  } else {
+    songAudio.play().then(() => {
+      songIsPlaying = true;
+    }).catch(err => {
+      console.log("play blocked", err);
+      songIsPlaying = false;
+    });
+  }
+  updateSongPlayBtnUI();
+}
+
+function seekSongTo(timeSec) {
+  const song = getActiveSong();
+  if (!song) return;
+  if (!songAudio || songCurrentId !== song.id) {
+    initSongAudio(song);
+  }
+  songAudio.currentTime = timeSec;
+  if (!songIsPlaying) {
+    songAudio.play().then(() => {
+      songIsPlaying = true;
+      updateSongPlayBtnUI();
+    });
+  }
+}
+
+function updateSongPlayBtnUI() {
+  const btn = document.getElementById("songPlayBtn");
+  if (!btn) return;
+  if (songIsPlaying) {
+    btn.textContent = "⏸ 일시정지";
+    btn.classList.add("playing");
+  } else {
+    btn.textContent = "▶ 찬양 재생";
+    btn.classList.remove("playing");
+  }
+}
+
+function highlightCurrentSongLine(curTime) {
+  const song = getActiveSong();
+  if (!song) return;
+
+  let activeIdx = -1;
+  for (let i = 0; i < song.lines.length; i++) {
+    const l = song.lines[i];
+    if (curTime >= l.t && curTime < l.end) {
+      activeIdx = i;
+      break;
+    }
+  }
+
+  document.querySelectorAll(".song-line-card").forEach((card, idx) => {
+    if (idx === activeIdx) {
+      if (!card.classList.contains("current-playing-line")) {
+        card.classList.add("current-playing-line");
+        if (autoScroll && document.getElementById("autoScrollCheck")?.checked) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    } else {
+      card.classList.remove("current-playing-line");
+    }
+  });
+}
+
+// --- 5. RENDER FUNCTIONS ---
+function renderHero() {
+  const hero = document.getElementById("heroArea");
+  if (currentMode === "talk") {
+    hero.innerHTML = `
+      <div class="hero-badge">🇯🇵 2027 후쿠오카 아웃리치 · 1.18~1.22</div>
+      <h1>일본어 전도 기본회화 연습</h1>
+      <p class="hero-sub">일본어를 몰라도 괜찮아요! 큰 한글 발음을 보며 <strong>듣기</strong>를 눌러 따라 해 보세요.</p>
+      <div class="progress-row">
+        <span>연습 완료율</span>
+        <span id="progressText">0 / 24 문장</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="controls">
+        <div class="speed-group" role="group" aria-label="재생 속도">
+          <button class="speed-btn ${playbackRate === 0.75 ? 'active' : ''}" data-rate="0.75" data-label="🐢 천천히">✓ 🐢 천천히</button>
+          <button class="speed-btn ${playbackRate === 1.0 ? 'active' : ''}" data-rate="1.0" data-label="🐇 보통">🐇 보통</button>
+        </div>
+        <button class="play-all-btn" id="playAllBtn">▶ 전체 이어 듣기</button>
+      </div>
+    `;
+    updateProgress();
+    bindHeroControls();
+  } else if (currentMode === "hanamo") {
+    hero.innerHTML = `
+      <div class="hero-badge">🎵 일본어 찬양 연습 1</div>
+      <h1>꽃들도 (花も · 하나모)</h1>
+      <p class="hero-sub">제이워십 정식 스튜디오 음원입니다. 소절 카드를 누르면 <strong>해당 소절부터 바로 재생</strong>됩니다.</p>
+    `;
+  } else if (currentMode === "cb") {
+    hero.innerHTML = `
+      <div class="hero-badge">🎶 일본어 찬양 연습 2</div>
+      <h1>그리스도의 신부 (キリストの花嫁)</h1>
+      <p class="hero-sub">서현실 피처링 정식 스튜디오 음원입니다. 소절 카드를 누르면 <strong>해당 소절부터 바로 재생</strong>됩니다.</p>
+    `;
+  }
+}
+
+function bindHeroControls() {
+  document.querySelectorAll(".speed-btn[data-rate]").forEach(btn => {
+    btn.onclick = () => {
+      playbackRate = parseFloat(btn.dataset.rate);
+      document.querySelectorAll(".speed-btn[data-rate]").forEach(b => {
+        b.classList.remove("active");
+        b.textContent = b.dataset.label;
+      });
+      btn.classList.add("active");
+      btn.textContent = "✓ " + btn.dataset.label;
+      if (phraseAudio) phraseAudio.playbackRate = playbackRate;
+    };
+  });
+
+  const playAllBtn = document.getElementById("playAllBtn");
+  if (playAllBtn) {
+    playAllBtn.onclick = startPlayAll;
+  }
+}
+
+function renderSubtabs() {
+  const wrap = document.getElementById("subtabsWrap");
+  const subtabs = document.getElementById("subtabs");
+  if (currentMode !== "talk") {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "block";
+  subtabs.innerHTML = `
+    <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (24)</button>
+    <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
+    <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
+    <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
+    <button class="tab ${currentCat === 'gospel' ? 'active' : ''}" data-cat="gospel">4. 복음 전하기</button>
+    <button class="tab quiz-tab ${currentCat === 'quiz' ? 'active' : ''}" data-cat="quiz">🎯 듣기 퀴즈</button>
+  `;
+}
+
+function renderMain() {
+  const main = document.getElementById("mainArea");
+  const playerBox = document.getElementById("playerBox");
+
+  if (currentMode === "talk") {
+    playerBox.style.display = "none";
+    if (currentCat === "quiz") {
+      renderQuiz();
+      return;
+    }
+    const list = (currentCat === "all") ? TALK_PHRASES : TALK_PHRASES.filter(p => p.cat === currentCat);
+    main.innerHTML = `<div class="grid">${list.map(p => {
+      const done = isDone(p.id);
+      return `
+        <article class="card ${done ? "done" : ""}" data-id="${p.id}">
+          <div class="card-top">
+            <span class="cat-pill">${p.catName}</span>
+            <span class="jp-orig">${p.jp}</span>
+          </div>
+          <p class="ko-pron">${p.pron}</p>
+          <p class="ko-mean">${p.mean}</p>
+          <div class="card-actions">
+            <button class="btn-listen" data-listen="${p.id}">🔊 듣기</button>
+            <button class="btn-done" data-done="${p.id}">${done ? "✓ 익힘" : "익혔어요"}</button>
+          </div>
+        </article>
+      `;
+    }).join("")}</div>`;
+
+    main.querySelectorAll("[data-listen]").forEach(btn => {
+      btn.onclick = () => playPhrase(btn.dataset.listen);
+    });
+    main.querySelectorAll("[data-done]").forEach(btn => {
+      btn.onclick = () => toggleDone(btn.dataset.done);
+    });
+    updatePhrasePlayingUI();
+    return;
+  }
+
+  // SONG PRACTICE MODES
+  playerBox.style.display = "block";
+  const song = getActiveSong();
+  initSongAudio(song);
+  updateSongPlayBtnUI();
+  document.getElementById("songTimeDisplay").textContent = `0:00 / ${fmtTime(song.total)}`;
+
+  main.innerHTML = `<div class="grid">${song.lines.map((l, idx) => {
+    return `
+      <article class="card song-line-card" data-idx="${idx}" data-time="${l.t}" style="cursor: pointer;">
+        <div class="card-top">
+          <span class="cat-pill">${l.sec}</span>
+          <span class="time-pill">▶ ${fmtTime(l.t)}</span>
+        </div>
+        <p class="ko-pron">${l.pron}</p>
+        <p class="jp-orig">${l.jp}</p>
+        <p class="ko-mean">${l.kr}</p>
+        <div class="card-actions">
+          <button class="btn-listen" data-seek="${l.t}">▶ 이 소절 듣기</button>
+        </div>
+      </article>
+    `;
+  }).join("")}</div>`;
+
+  main.querySelectorAll(".song-line-card").forEach(c => {
+    c.onclick = (e) => {
+      const t = parseFloat(c.dataset.time);
+      seekSongTo(t);
+    };
+  });
+}
+
+function renderQuiz() {
+  const main = document.getElementById("mainArea");
+  if (!quizCurrent) setupQuizQuestion();
+  main.innerHTML = `
+    <div class="quiz-box">
+      <div class="quiz-head">
+        <span>🎯 일본어 듣고 뜻 맞히기</span>
+        <span>정답 ${quizScore} / ${quizTotal}</span>
+      </div>
+      <div class="quiz-prompt">
+        <button class="quiz-listen" id="quizListenBtn">🔊 발음 듣기</button>
+        <p class="quiz-pron">${quizCurrent.pron}</p>
+        <p class="quiz-jp">${quizCurrent.jp}</p>
+      </div>
+      <div class="quiz-opts">
+        ${quizOptions.map(opt => `<button class="quiz-opt" data-id="${opt.id}">${opt.mean}</button>`).join("")}
+      </div>
+      <div id="quizNextWrap"></div>
+    </div>
+  `;
+  document.getElementById("quizListenBtn").onclick = () => playPhrase(quizCurrent.id);
+  document.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.onclick = () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotal++;
+      const chosen = btn.dataset.id;
+      document.querySelectorAll(".quiz-opt").forEach(b => {
+        if (b.dataset.id === quizCurrent.id) b.classList.add("correct");
+        else if (b.dataset.id === chosen) b.classList.add("wrong");
+      });
+      if (chosen === quizCurrent.id) quizScore++;
+      document.querySelector(".quiz-head span:last-child").textContent = `정답 ${quizScore} / ${quizTotal}`;
+      document.getElementById("quizNextWrap").innerHTML = `<button class="quiz-next" id="quizNextBtn">다음 문제 →</button>`;
+      document.getElementById("quizNextBtn").onclick = () => {
+        setupQuizQuestion();
+        renderMain();
+        playPhrase(quizCurrent.id);
+      };
+    };
+  });
+}
+
+function setupQuizQuestion() {
+  quizAnswered = false;
+  const pool = [...TALK_PHRASES];
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = pool.filter(p => p.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  quizCurrent = target;
+  quizOptions = [target, ...distractors].sort(() => Math.random() - 0.5);
+}
+
+function startPlayAll() {
+  if (playAllActive) {
+    stopAllAudio();
+    return;
+  }
+  const list = (currentCat === "all") ? TALK_PHRASES : TALK_PHRASES.filter(p => p.cat === currentCat);
+  if (!list.length) return;
+  playAllActive = true;
+  const btn = document.getElementById("playAllBtn");
+  if (btn) {
+    btn.textContent = "⏹ 이어 듣기 멈춤";
+    btn.classList.add("playing");
+  }
+
+  let idx = 0;
+  function next() {
+    if (!playAllActive || idx >= list.length) {
+      stopAllAudio();
+      return;
+    }
+    const item = list[idx++];
+    const card = document.querySelector(`.card[data-id="${item.id}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    playPhrase(item.id, () => {
+      if (!playAllActive) return;
+      playAllTimer = setTimeout(next, 1100);
+    });
+  }
+  next();
+}
+
+// Master Render
+function render() {
+  renderHero();
+  renderSubtabs();
+  renderMain();
+}
+
+// --- 6. EVENT BINDINGS ---
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.onclick = () => {
+    stopAllAudio();
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    sessionStorage.setItem("fk_mode", currentMode);
+    render();
+  };
+});
+
+document.getElementById("subtabs").addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  stopAllAudio();
+  currentCat = tab.dataset.cat;
+  sessionStorage.setItem("fk_cat", currentCat);
+  renderSubtabs();
+  renderMain();
+});
+
+// Song Player Controls
+document.getElementById("songPlayBtn").onclick = toggleSongPlay;
+
+document.getElementById("songSeekSlider").oninput = (e) => {
+  const song = getActiveSong();
+  if (!song || !songAudio) return;
+  const dur = songAudio.duration || song.total;
+  const targetTime = (parseFloat(e.target.value) / 100) * dur;
+  songAudio.currentTime = targetTime;
+};
+
+document.querySelectorAll(".speed-btn[data-songrate]").forEach(btn => {
+  btn.onclick = () => {
+    songPlaybackRate = parseFloat(btn.dataset.songrate);
+    document.querySelectorAll(".speed-btn[data-songrate]").forEach(b => {
+      b.classList.remove("active");
+      b.textContent = b.dataset.label;
+    });
+    btn.classList.add("active");
+    btn.textContent = "✓ " + btn.dataset.label;
+    if (songAudio) songAudio.playbackRate = songPlaybackRate;
+  };
+});
+
+document.getElementById("autoScrollCheck").onchange = (e) => {
+  autoScroll = e.target.checked;
+};
+
+// Initial run
+render();
+</script>
 </body>
 </html>
