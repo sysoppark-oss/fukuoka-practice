@@ -29,5 +29,11 @@ git push origin main:gh-pages     # 배포 반영
 - `mini-apps/fukuoka-japanese/banner.png` 를 저장소 루트 `banner.png` 로 복사하고,
   index.html 의 `og:image:width/height` 를 실제 픽셀 크기로 맞출 것.
 
+## 오프라인(PWA) 캐시 — 2026-12-14 v7부터
+- `sw.js`의 `CACHE_NAME`(현재 `fukuoka-practice-20261214_v7`)을 올리면 다음 방문 때 새 캐시로 다시 저장되고 옛 캐시는 자동 삭제된다.
+- `audio/*.mp3`, `banner.png`, 아이콘을 바꿨다면 **`CACHE_NAME`도 함께 올릴 것** (안 올리면 폰에 옛 파일이 남는다).
+- `version.json`은 SW가 캐시하지 않고 항상 네트워크로 통과시킨다(자동 업데이트 확인용). index.html은 네트워크 우선이라 새 화면이 바로 반영된다.
+- 아이콘은 `python3 make_icons.py`로 다시 만든다(아이콘을 바꾸면 `CACHE_NAME`도 올릴 것).
+
 ## 카톡 미리보기 캐시
 - 이미 공유해 옛 미리보기가 캐시됐다면: https://developers.kakao.com/tool/clear/og 에서 URL 초기화.
