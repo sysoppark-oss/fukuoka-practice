@@ -330,6 +330,42 @@
   }
   .offline-tip strong { color: var(--ink); }
 
+  /* 📲 홈 화면에 앱으로 추가 버튼 */
+  .install-bar { margin-bottom: 12px; }
+  .install-bar[hidden] { display: none; }
+  .install-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(45, 90, 158, 0.22);
+  }
+  .install-btn[hidden] { display: none; }
+  .install-btn:active { transform: translateY(1px); }
+  .install-btn.subtle {
+    width: auto;
+    margin-top: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    .install-btn { color: #0c1524; }
+  }
+
   /* Progress & Speed for Conversation */
   .progress-row {
     display: flex;
@@ -656,6 +692,96 @@
     color: var(--ink-muted);
     text-align: center;
   }
+  /* 📲 설치 안내 모달 */
+  .install-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+  }
+  .install-overlay.show { display: flex; }
+  .install-card {
+    width: 100%;
+    max-width: 380px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 20px 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+  }
+  .install-title {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+  .install-lead {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .install-lead strong { color: var(--ink); }
+  .install-step {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    background: var(--surface-soft);
+  }
+  .install-step.current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .install-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .install-step-badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .install-step-badge[hidden] { display: none; }
+  .install-step p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+  .install-step p strong { color: var(--ink); }
+  .install-close-btn {
+    width: 100%;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px;
+    cursor: pointer;
+  }
+
   .notice-overlay {
     position: fixed;
     inset: 0;
@@ -714,6 +840,11 @@
   <div class="banner-box">
     <img src="banner.png" alt="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
   </div>
+  <!-- 📲 홈 화면에 앱으로 추가 (탭 바 위 상시 노출) -->
+  <div class="install-bar" id="installBar">
+    <button class="install-btn" id="installBtnTop" type="button">📲 홈 화면에 앱으로 추가</button>
+  </div>
+
   <!-- Top Major Navigation Bar -->
   <nav class="mode-nav" role="tablist">
     <button class="mode-btn active" data-mode="talk">🗣️ 기본회화 (24)</button>
@@ -767,6 +898,7 @@
       · 안드로이드: Chrome 오른쪽 위 <strong>⋮ → 홈 화면에 추가</strong><br />
       · 아이폰: 사파리 <strong>공유 → 홈 화면에 추가</strong>
     </p>
+    <button class="install-btn subtle" id="installBtnCard" type="button">📲 홈 화면에 앱으로 추가</button>
   </section>
 
   <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
@@ -1524,6 +1656,126 @@ document.getElementById("autoScrollCheck").onchange = (e) => {
 // Initial run
 render();
 
+// --- 📲 홈 화면에 앱으로 추가 (설치 버튼 상시 노출 + 안내 모달) ---
+// Chrome이 쏘는 beforeinstallprompt 를 붙잡아 두었다가 버튼에서 다시 띄웁니다.
+let deferredInstallPrompt = null;
+
+function isStandaloneApp() {
+  try {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  } catch (e) {
+    return false;
+  }
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  refreshInstallUI();
+});
+
+function refreshInstallUI() {
+  const hidden = isStandaloneApp();
+  const bar = document.getElementById("installBar");
+  const cardBtn = document.getElementById("installBtnCard");
+  if (bar) bar.hidden = hidden;
+  if (cardBtn) cardBtn.hidden = hidden;
+}
+
+let installGuideOpener = null;
+
+function openInstallGuide() {
+  const overlay = document.getElementById("installGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.add("show");
+  const closeBtn = document.getElementById("installGuideCloseBtn");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeInstallGuide() {
+  const overlay = document.getElementById("installGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("show");
+  if (installGuideOpener && typeof installGuideOpener.focus === "function") {
+    installGuideOpener.focus();
+  }
+  installGuideOpener = null;
+}
+
+async function handleInstallClick(ev) {
+  installGuideOpener = ev && ev.currentTarget ? ev.currentTarget : null;
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    // Chrome은 한 번 쓴 prompt 를 다시 쓸 수 없으므로 먼저 비워 둡니다.
+    deferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        refreshInstallUI();
+        return;
+      }
+    } catch (e) {}
+    // 이번에 닫았다면 다음에 버튼을 눌렀을 때 안내 모달로 이어집니다.
+    return;
+  }
+  openInstallGuide();
+}
+
+function initInstallUI() {
+  refreshInstallUI();
+
+  const topBtn = document.getElementById("installBtnTop");
+  const cardBtn = document.getElementById("installBtnCard");
+  if (topBtn) topBtn.addEventListener("click", handleInstallClick);
+  if (cardBtn) cardBtn.addEventListener("click", handleInstallClick);
+
+  const overlay = document.getElementById("installGuideOverlay");
+  const closeBtn = document.getElementById("installGuideCloseBtn");
+  if (!overlay || !closeBtn) return;
+
+  closeBtn.onclick = closeInstallGuide;
+  overlay.onclick = (e) => {
+    if (e.target === overlay) closeInstallGuide();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("show")) closeInstallGuide();
+  });
+
+  // 지금 쓰는 환경에 맞는 안내 한 칸만 강조합니다.
+  const ua = navigator.userAgent || "";
+  const isKakao = /KAKAOTALK/i.test(ua);
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const currentPlatform = isKakao ? "kakao" : isIOS ? "ios" : isAndroid ? "android" : null;
+  if (currentPlatform) {
+    const step = overlay.querySelector('.install-step[data-platform="' + currentPlatform + '"]');
+    if (step) {
+      step.classList.add("current");
+      const badge = step.querySelector(".install-step-badge");
+      if (badge) {
+        badge.textContent = isKakao ? "지금 여기" : "지금 이 기기";
+        badge.hidden = false;
+      }
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initInstallUI);
+} else {
+  initInstallUI();
+}
+
 // Update Notice Modal (shown once per device for this update)
 // (markup sits after this script, so wait until the document is parsed)
 function initNoticeModal() {
@@ -1551,7 +1803,7 @@ if (document.readyState === "loading") {
 }
 
 // Auto version checker: reload immediately with new ?v= when server version changes
-const APP_BUILD_VER = "20261214_v7";
+const APP_BUILD_VER = "20261214_v8";
 (function autoUpdateCheck() {
   function checkLiveVersion() {
     try {
@@ -1652,6 +1904,36 @@ if ("serviceWorker" in navigator) {
       <li><strong>📱 홈 화면에 추가</strong>하면 데이터가 없는 오프라인 현지에서도 찬양·회화가 재생됩니다. (안드로이드 Chrome ⋮ → 홈 화면에 추가 / 아이폰 사파리 공유 → 홈 화면에 추가)</li>
     </ul>
     <button class="notice-btn" id="noticeCloseBtn">확인</button>
+  </div>
+</div>
+<div class="install-overlay" id="installGuideOverlay" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+  <div class="install-card">
+    <h2 class="install-title" id="installGuideTitle">📲 홈 화면에 앱으로 추가</h2>
+    <p class="install-lead">
+      홈 화면에 넣어 두면 주소를 찾지 않아도 바로 열리고, 일본 현지에서 <strong>데이터·와이파이가 없어도</strong> 찬양 음원과 회화가 그대로 재생됩니다.
+    </p>
+    <div class="install-step" data-platform="kakao">
+      <div class="install-step-head">
+        <span>💬 카카오톡에서 열었을 때</span>
+        <span class="install-step-badge" hidden>지금 여기</span>
+      </div>
+      <p>오른쪽 아래(또는 위) <strong>⋮ / ⋯</strong> → <strong>다른 브라우저로 열기</strong>(Safari / Chrome)를 누른 뒤, 아래 방법으로 이어서 진행해 주세요.</p>
+    </div>
+    <div class="install-step" data-platform="ios">
+      <div class="install-step-head">
+        <span>🍎 아이폰 (Safari)</span>
+        <span class="install-step-badge" hidden>지금 이 기기</span>
+      </div>
+      <p>아래쪽 <strong>공유(□↑)</strong> → 목록에서 <strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong>를 누르면 끝.</p>
+    </div>
+    <div class="install-step" data-platform="android">
+      <div class="install-step-head">
+        <span>🤖 안드로이드 (Chrome)</span>
+        <span class="install-step-badge" hidden>지금 이 기기</span>
+      </div>
+      <p>오른쪽 위 <strong>⋮</strong> → <strong>홈 화면에 추가</strong>(또는 <strong>앱 설치</strong>) → <strong>설치</strong>를 누르면 끝.</p>
+    </div>
+    <button class="install-close-btn" id="installGuideCloseBtn" type="button">확인했어요</button>
   </div>
 </div>
 </body>
