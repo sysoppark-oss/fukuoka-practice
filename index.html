@@ -568,6 +568,57 @@
     color: var(--ink-muted);
     text-align: center;
   }
+  .notice-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+  }
+  .notice-overlay.show { display: flex; }
+  .notice-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 20px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+  }
+  .notice-title {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice-list {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+  .notice-list li + li { margin-top: 6px; }
+  .notice-list strong { color: var(--ink); }
+  .notice-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 11px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -1258,6 +1309,36 @@ document.getElementById("autoScrollCheck").onchange = (e) => {
 
 // Initial run
 render();
+
+// Update Notice Modal (shown once per device for this update)
+(function initNoticeModal() {
+  const NOTICE_KEY = "fk_notice_20261213_v4";
+  const overlay = document.getElementById("noticeOverlay");
+  const closeBtn = document.getElementById("noticeCloseBtn");
+  if (!overlay || !closeBtn) return;
+  if (!localStorage.getItem(NOTICE_KEY)) {
+    overlay.classList.add("show");
+  }
+  function closeNotice() {
+    overlay.classList.remove("show");
+    localStorage.setItem(NOTICE_KEY, "1");
+  }
+  closeBtn.onclick = closeNotice;
+  overlay.onclick = (e) => {
+    if (e.target === overlay) closeNotice();
+  };
+})();
 </script>
+<div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="notice-card">
+    <h2 class="notice-title" id="noticeTitle">📢 연습 화면 안내</h2>
+    <ul class="notice-list">
+      <li>기본 재생 속도가 <strong>🐇 보통(1.0배속)</strong>으로 조정되었습니다. (천천히 선택 가능)</li>
+      <li><strong>꽃들도 · 그리스도의 신부</strong> 전 소절 전체 가사가 끝까지 표시됩니다.</li>
+      <li>찬양 재생 중 언제든 <strong>⏸ 잠시 멈춤 / ▶ 이어 듣기</strong>를 누르실 수 있습니다.</li>
+    </ul>
+    <button class="notice-btn" id="noticeCloseBtn">확인</button>
+  </div>
+</div>
 </body>
 </html>
