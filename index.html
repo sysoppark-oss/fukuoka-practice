@@ -1293,11 +1293,27 @@ function stopAllAudio() {
     updateSongPlayBtnUI();
   }
   updatePhrasePlayingUI();
+  resetPlayAllBtn();
+}
+
+function resetPlayAllBtn() {
+  const btn = document.getElementById("playAllBtn");
+  if (!btn) return;
+  btn.textContent = "▶ 전체 이어 듣기";
+  btn.classList.remove("playing");
 }
 
 // Talk phrases audio
-function playPhrase(id, onEnd) {
-  stopAllAudio();
+function playPhrase(id, onEnd, keepSequence) {
+  // keepSequence: ‘전체 이어 듣기’가 다음 문장으로 넘어갈 때는 재생 상태를 지우지 않는다
+  if (keepSequence) {
+    if (phraseAudio) {
+      phraseAudio.pause();
+      phraseAudio = null;
+    }
+  } else {
+    stopAllAudio();
+  }
   phrasePlayingId = id;
   updatePhrasePlayingUI();
 
@@ -1410,6 +1426,7 @@ function playShowcase() {
   playAllActive = false;
   phrasePlayingId = null;
   updatePhrasePlayingUI();
+  resetPlayAllBtn();
 
   const btn = document.getElementById("showcasePlayBtn");
   const audio = new Audio(`audio/${p.id}.mp3`);
@@ -1904,6 +1921,7 @@ function startPlayAll() {
   }
   const list = currentPhraseList();
   if (!list.length) return;
+  stopAllAudio();
   playAllActive = true;
   const btn = document.getElementById("playAllBtn");
   if (btn) {
@@ -1923,7 +1941,7 @@ function startPlayAll() {
     playPhrase(item.id, () => {
       if (!playAllActive) return;
       playAllTimer = setTimeout(next, 1100);
-    });
+    }, true);
   }
   next();
 }
