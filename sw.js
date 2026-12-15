@@ -1,14 +1,14 @@
 /* 후쿠오카 아웃리치 찬양·언어 연습 — 오프라인 캐시 서비스 워커
  * 캐시 이름을 바꾸면 다음 방문 때 새 캐시로 통째로 다시 저장됩니다.
  */
-const CACHE_NAME = "fukuoka-practice-20261214_v9";
+const CACHE_NAME = "fukuoka-practice-20261216_v10";
 
-const AUDIO_FILES = Array.from({ length: 24 }, (_, i) => `./audio/p${String(i + 1).padStart(2, "0")}.mp3`).concat([
+const AUDIO_FILES = Array.from({ length: 39 }, (_, i) => `./audio/p${String(i + 1).padStart(2, "0")}.mp3`).concat([
   "./audio/song_hanamo.mp3",
   "./audio/song_cb.mp3"
 ]);
 
-// install 단계에서 미리 저장할 것들 (음원 26개 + 화면·아이콘)
+// install 단계에서 미리 저장할 것들 (음원 41개 + 화면·아이콘)
 const PRECACHE_URLS = [
   "./",
   "./index.html",

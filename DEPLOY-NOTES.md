@@ -43,3 +43,12 @@ git push origin main:gh-pages     # 배포 반영
 
 ## 카톡 미리보기 캐시
 - 이미 공유해 옛 미리보기가 캐시됐다면: https://developers.kakao.com/tool/clear/og 에서 URL 초기화.
+
+## 2026-12-16 v10 — 생활 일본어 15문장 · 큰 글씨 현장 대화판
+- 버전: `20261216_v10` (`version.json` · `APP_BUILD_VER`), 업데이트 안내 키 `fk_notice_20261216_v10`.
+- 회화 탭에 **`🍱 생활 일본어 (15)`** 서브탭 추가 — 식당·카페 / 편의점·가게 / 계산·결제 / 길찾기·화장실 / 사진 / 약국 / 감사.
+  - 데이터: `index.html` 의 `LIFE_PHRASES` (id `p25`~`p39`), 음성: `audio/p25.mp3`~`p39.mp3` (gTTS ja, 기존과 동일 64kbps).
+  - 음성을 다시 만들 때: `python3 make_life_audio.py` (문장 순서 = p25~p39 순서).
+- 문장 카드마다 **`🎴 보여주기`** 버튼 → 전체 화면 대화판(`#showcaseOverlay`). 큰 일본어 + 작은 한국어/발음, `🔊 일본어로 들려주기`, `◀ 이전 / 다음 ▶`, `✕ 닫기`.
+- `sw.js`: `CACHE_NAME` → `fukuoka-practice-20261216_v10`, `AUDIO_FILES` 24 → 39곡(음원 총 41개). index.html 오프라인 상태 표시도 41 기준.
+- 미니앱(`mini-apps/fukuoka-japanese/`)도 같은 화면·같은 음성을 씀(`audio/p25~p39.mp3` 복사 완료).

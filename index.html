@@ -7,13 +7,13 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <title>후쿠오카 선교 일본어 · 찬양 연습</title>
-<meta name="description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
+<meta name="description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요. 큰 글씨 대화판으로 일본인에게 화면을 그대로 보여 줄 수 있어요." />
 <meta name="theme-color" content="#1c2b4a" />
 
 <!-- 📱 홈 화면에 추가(PWA) -->
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" href="icon-192.png?v=20261214_v9" />
-<link rel="apple-touch-icon" href="icon-192.png?v=20261214_v9" />
+<link rel="icon" href="icon-192.png?v=20261216_v10" />
+<link rel="apple-touch-icon" href="icon-192.png?v=20261216_v10" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="후쿠오카 연습" />
 
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://sysoppark-oss.github.io/fukuoka-practice/" />
 <meta property="og:title" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
-<meta property="og:description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
+<meta property="og:description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡을 함께 연습하고, 큰 글씨 대화판으로 일본인에게 화면을 보여 줄 수 있어요." />
 <meta property="og:image" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
 <meta property="og:image:secure_url" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
 <meta property="og:image:type" content="image/png" />
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
-<meta name="twitter:description" content="일본어 기본회화 24문장과 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요." />
+<meta name="twitter:description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡을 함께 연습하고, 큰 글씨 대화판으로 일본인에게 화면을 보여 줄 수 있어요." />
 <meta name="twitter:image" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
 <style>
   :root {
@@ -834,6 +834,157 @@
     padding: 11px;
     cursor: pointer;
   }
+
+  /* 🍱 생활 일본어 탭 */
+  .tab.tab-life {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .tab.tab-life.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #ffffff;
+  }
+
+  /* 🎴 보여주기(대화판) 버튼 */
+  .btn-show {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-show:active { transform: translateY(1px); }
+
+  /* 🎴 현장 대화판 — 일본인에게 폰 화면 그대로 보여주기 */
+  .showcase-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0d1526;
+    color: #ffffff;
+    display: none;
+    flex-direction: column;
+    z-index: 1200;
+    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  .showcase-overlay.show { display: flex; }
+  .showcase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .showcase-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93a6c6;
+    letter-spacing: 0.04em;
+  }
+  .showcase-close {
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .showcase-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 12px 2px;
+    overflow-y: auto;
+  }
+  .showcase-cat {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #7fd3a8;
+    background: rgba(127, 211, 168, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .showcase-jp {
+    margin: 0;
+    font-size: clamp(30px, 8.6vw, 62px);
+    font-weight: 800;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  .showcase-ko {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a9b8d2;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .showcase-pron {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6f81a1;
+  }
+  .showcase-actions {
+    flex-shrink: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .showcase-play {
+    width: 100%;
+    border: 0;
+    background: #2f6fd0;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 15px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .showcase-play.playing { background: var(--rose); }
+  .showcase-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .showcase-nav button {
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 13px 10px;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+  .showcase-nav button:disabled { opacity: 0.32; cursor: default; }
+  .showcase-hint {
+    margin: 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #64769a;
+  }
 </style>
 </head>
 <body>
@@ -905,6 +1056,28 @@
   <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
 </div>
 
+<!-- 🎴 현장 대화판 (큰 글씨 — 일본인에게 폰 화면 그대로 보여주기) -->
+<div class="showcase-overlay" id="showcaseOverlay" role="dialog" aria-modal="true" aria-label="현장 대화판">
+  <div class="showcase-top">
+    <span class="showcase-counter" id="showcaseCounter">1 / 15</span>
+    <button class="showcase-close" id="showcaseCloseBtn" type="button">✕ 닫기</button>
+  </div>
+  <div class="showcase-body">
+    <span class="showcase-cat" id="showcaseCat">식당·카페</span>
+    <p class="showcase-jp" id="showcaseJp">メニューを見せていただけますか。</p>
+    <p class="showcase-ko" id="showcaseKo">메뉴판 좀 보여 주시겠어요?</p>
+    <p class="showcase-pron" id="showcasePron">메뉴-오 미세테 이타다케마스카</p>
+  </div>
+  <div class="showcase-actions">
+    <button class="showcase-play" id="showcasePlayBtn" type="button">🔊 일본어로 들려주기</button>
+    <div class="showcase-nav">
+      <button id="showcasePrevBtn" type="button">◀ 이전</button>
+      <button id="showcaseNextBtn" type="button">다음 ▶</button>
+    </div>
+    <p class="showcase-hint">이 화면을 그대로 상대방에게 보여 주세요</p>
+  </div>
+</div>
+
 <script>
 // --- 1. DATA DEFINITIONS ---
 const TALK_PHRASES = [
@@ -932,6 +1105,26 @@ const TALK_PHRASES = [
   { id: "p22", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じてください。", pron: "이에스사마오 신지테 쿠다사이", mean: "예수님을 믿어 주세요." },
   { id: "p23", cat: "gospel", catName: "복음 전하기", jp: "イエス様は私たちの罪のために十字架で死なれました。", pron: "이에스사마와 와타시타치노 츠미노 타메니 주지가데 시나레마시타", mean: "예수님은 우리의 죄를 위해 십자가에서 죽으셨습니다." },
   { id: "p24", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じるなら、救われます。", pron: "이에스사마오 신지레바 스쿠와레마스", mean: "예수님을 믿으면 구원을 얻습니다." }
+];
+
+// 🍱 현장 생활 일본어 15문장 (식당·카페·편의점·길찾기·약국·계산)
+// ⚠️ 문장 순서 = audio/p25.mp3 ~ audio/p39.mp3 순서
+const LIFE_PHRASES = [
+  { id: "p25", cat: "life", catName: "🍽 식당·카페", jp: "メニューを見せていただけますか。", pron: "메뉴-오 미세테 이타다케마스카", mean: "메뉴판 좀 보여 주시겠어요?" },
+  { id: "p26", cat: "life", catName: "🍽 식당·카페", jp: "おすすめはどれですか。", pron: "오스스메와 도레데스카", mean: "추천 메뉴는 어느 거예요?" },
+  { id: "p27", cat: "life", catName: "🍽 식당·카페", jp: "水をいただけますか。", pron: "미즈오 이타다케마스카", mean: "물 좀 주시겠어요?" },
+  { id: "p28", cat: "life", catName: "🍽 식당·카페", jp: "辛さは控えめにしてください。", pron: "카라사와 히카에메니 시테 쿠다사이", mean: "덜 맵게 해 주세요." },
+  { id: "p29", cat: "life", catName: "🏪 편의점·가게", jp: "袋をいただけますか。", pron: "후쿠로오 이타다케마스카", mean: "봉투 하나 주시겠어요?" },
+  { id: "p30", cat: "life", catName: "🏪 편의점·가게", jp: "温めていただけますか。", pron: "아타타메테 이타다케마스카", mean: "데워 주시겠어요?" },
+  { id: "p31", cat: "life", catName: "💳 계산·결제", jp: "お会計をお願いします。", pron: "오카이케이오 오네가이시마스", mean: "계산해 주세요." },
+  { id: "p32", cat: "life", catName: "💳 계산·결제", jp: "カードは使えますか。", pron: "카-도와 츠카에마스카", mean: "카드 결제 되나요?" },
+  { id: "p33", cat: "life", catName: "💳 계산·결제", jp: "レシートをお願いします。", pron: "레시-토오 오네가이시마스", mean: "영수증 주세요." },
+  { id: "p34", cat: "life", catName: "🚉 길찾기·화장실", jp: "トイレはどこですか。", pron: "토이레와 도코데스카", mean: "화장실이 어디예요?" },
+  { id: "p35", cat: "life", catName: "🚉 길찾기·화장실", jp: "駅へはどうやって行けばいいですか。", pron: "에키에와 도-얏테 이케바 이이데스카", mean: "역에 가려면 어떻게 가면 되나요?" },
+  { id: "p36", cat: "life", catName: "📷 사진", jp: "ここで写真を撮ってもいいですか。", pron: "코코데 샤신오 톳테모 이이데스카", mean: "여기서 사진 찍어도 될까요?" },
+  { id: "p37", cat: "life", catName: "💊 약국", jp: "風邪薬はありますか。", pron: "카제구스리와 아리마스카", mean: "감기약 있나요?" },
+  { id: "p38", cat: "life", catName: "💊 약국", jp: "アレルギーがあります。", pron: "아레루기-가 아리마스", mean: "알레르기가 있어요." },
+  { id: "p39", cat: "life", catName: "🙏 감사", jp: "本当にありがとうございます。", pron: "혼토-니 아리가토- 고자이마스", mean: "정말 감사합니다." }
 ];
 
 const SONG_HANAMO = {
@@ -1032,6 +1225,11 @@ let repeatSong = false;
 let repeatPhrase = false;
 let activePhraseIdx = null;
 
+// 🎴 현장 대화판 State
+let showcaseList = [];
+let showcaseIdx = 0;
+let showcaseAudio = null;
+
 // Quiz State
 let quizScore = 0;
 let quizTotal = 0;
@@ -1052,13 +1250,21 @@ function toggleDone(id) {
   updateProgress();
   render();
 }
+// 지금 화면에 보이는 문장 목록 (전체 / 카테고리 / 생활 일본어 / 퀴즈)
+function currentPhraseList() {
+  if (currentCat === "life") return LIFE_PHRASES;
+  if (currentCat === "all" || currentCat === "quiz") return TALK_PHRASES;
+  return TALK_PHRASES.filter(p => p.cat === currentCat);
+}
+
 function updateProgress() {
   const el = document.getElementById("progressText");
   const fill = document.getElementById("progressFill");
   if (!el || !fill) return;
-  const doneCount = TALK_PHRASES.filter(p => isDone(p.id)).length;
-  el.textContent = `${doneCount} / ${TALK_PHRASES.length} 문장`;
-  fill.style.width = `${Math.round((doneCount / TALK_PHRASES.length) * 100)}%`;
+  const list = currentPhraseList();
+  const doneCount = list.filter(p => isDone(p.id)).length;
+  el.textContent = `${doneCount} / ${list.length} 문장`;
+  fill.style.width = `${list.length ? Math.round((doneCount / list.length) * 100) : 0}%`;
 }
 
 // Format seconds into m:ss
@@ -1126,6 +1332,130 @@ function updatePhrasePlayingUI() {
       el.classList.remove("speaking");
       if (btn) { btn.classList.remove("playing"); btn.textContent = "🔊 듣기"; }
     }
+  });
+}
+
+// 🎴 현장 대화판 — 큰 글씨로 폰 화면 그대로 보여주기
+function openShowcase(id) {
+  const list = currentPhraseList();
+  const idx = list.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  const overlay = document.getElementById("showcaseOverlay");
+  if (!overlay) return;
+  showcaseList = list;
+  showcaseIdx = idx;
+  stopShowcaseAudio();
+  renderShowcase();
+  overlay.classList.add("show");
+  document.body.style.overflow = "hidden";
+  const closeBtn = document.getElementById("showcaseCloseBtn");
+  if (closeBtn) closeBtn.focus();
+}
+
+function renderShowcase() {
+  const p = showcaseList[showcaseIdx];
+  if (!p) return;
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText("showcaseCat", p.catName);
+  setText("showcaseJp", p.jp);
+  setText("showcaseKo", p.mean);
+  setText("showcasePron", p.pron);
+  setText("showcaseCounter", `${showcaseIdx + 1} / ${showcaseList.length}`);
+  const prev = document.getElementById("showcasePrevBtn");
+  const next = document.getElementById("showcaseNextBtn");
+  if (prev) prev.disabled = showcaseIdx <= 0;
+  if (next) next.disabled = showcaseIdx >= showcaseList.length - 1;
+  resetShowcasePlayBtn();
+}
+
+function moveShowcase(delta) {
+  const target = showcaseIdx + delta;
+  if (target < 0 || target >= showcaseList.length) return;
+  showcaseIdx = target;
+  stopShowcaseAudio();
+  renderShowcase();
+}
+
+function resetShowcasePlayBtn() {
+  const btn = document.getElementById("showcasePlayBtn");
+  if (!btn) return;
+  btn.classList.remove("playing");
+  btn.textContent = "🔊 일본어로 들려주기";
+}
+
+function stopShowcaseAudio() {
+  if (showcaseAudio) {
+    showcaseAudio.pause();
+    showcaseAudio = null;
+  }
+  resetShowcasePlayBtn();
+}
+
+function playShowcase() {
+  const p = showcaseList[showcaseIdx];
+  if (!p) return;
+  stopShowcaseAudio();
+  // 화면 안 카드에서 재생 중이던 소리는 멈춥니다
+  if (phraseAudio) {
+    phraseAudio.pause();
+    phraseAudio = null;
+  }
+  if (playAllTimer) {
+    clearTimeout(playAllTimer);
+    playAllTimer = null;
+  }
+  playAllActive = false;
+  phrasePlayingId = null;
+  updatePhrasePlayingUI();
+
+  const btn = document.getElementById("showcasePlayBtn");
+  const audio = new Audio(`audio/${p.id}.mp3`);
+  audio.playbackRate = playbackRate;
+  showcaseAudio = audio;
+  if (btn) {
+    btn.classList.add("playing");
+    btn.textContent = "🔊 재생 중…";
+  }
+  const done = () => {
+    if (showcaseAudio === audio) {
+      showcaseAudio = null;
+      resetShowcasePlayBtn();
+    }
+  };
+  audio.onended = done;
+  audio.onerror = done;
+  audio.play().catch(done);
+}
+
+function closeShowcase() {
+  stopShowcaseAudio();
+  const overlay = document.getElementById("showcaseOverlay");
+  if (overlay) overlay.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function initShowcase() {
+  const overlay = document.getElementById("showcaseOverlay");
+  if (!overlay) return;
+  const closeBtn = document.getElementById("showcaseCloseBtn");
+  const playBtn = document.getElementById("showcasePlayBtn");
+  const prevBtn = document.getElementById("showcasePrevBtn");
+  const nextBtn = document.getElementById("showcaseNextBtn");
+  if (closeBtn) closeBtn.onclick = closeShowcase;
+  if (playBtn) playBtn.onclick = playShowcase;
+  if (prevBtn) prevBtn.onclick = () => moveShowcase(-1);
+  if (nextBtn) nextBtn.onclick = () => moveShowcase(1);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeShowcase();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!overlay.classList.contains("show")) return;
+    if (e.key === "Escape") closeShowcase();
+    else if (e.key === "ArrowLeft") moveShowcase(-1);
+    else if (e.key === "ArrowRight") moveShowcase(1);
   });
 }
 
@@ -1356,13 +1686,16 @@ function toggleRepeatPhrase() {
 function renderHero() {
   const hero = document.getElementById("heroArea");
   if (currentMode === "talk") {
+    const isLife = currentCat === "life";
     hero.innerHTML = `
-      <div class="hero-badge">🇯🇵 2027 후쿠오카 아웃리치 · 1.18~1.22</div>
-      <h1>일본어 전도 기본회화 연습</h1>
-      <p class="hero-sub">일본어를 몰라도 괜찮아요! 큰 한글 발음을 보며 <strong>듣기</strong>를 눌러 따라 해 보세요.</p>
+      <div class="hero-badge">${isLife ? "🍱 후쿠오카 현장 · 4박 5일" : "🇯🇵 2027 후쿠오카 아웃리치 · 1.18~1.22"}</div>
+      <h1>${isLife ? "현장 생활 일본어 15문장" : "일본어 전도 기본회화 연습"}</h1>
+      <p class="hero-sub">${isLife
+        ? "식당·카페·편의점·길찾기·약국에서 <strong>바로 쓰는 15문장</strong>입니다. 카드의 <strong>🎴 보여주기</strong>를 누르면 큰 글씨 대화판이 열려 일본인에게 화면을 그대로 보여 줄 수 있어요."
+        : "일본어를 몰라도 괜찮아요! 큰 한글 발음을 보며 <strong>듣기</strong>를 눌러 따라 해 보세요. <strong>🎴 보여주기</strong>를 누르면 큰 글씨 대화판이 열립니다."}</p>
       <div class="progress-row">
         <span>연습 완료율</span>
-        <span id="progressText">0 / 24 문장</span>
+        <span id="progressText">0 / ${isLife ? LIFE_PHRASES.length : TALK_PHRASES.length} 문장</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
       <div class="controls">
@@ -1420,6 +1753,7 @@ function renderSubtabs() {
   wrap.style.display = "block";
   subtabs.innerHTML = `
     <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (24)</button>
+    <button class="tab tab-life ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
     <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
     <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
     <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
@@ -1438,7 +1772,7 @@ function renderMain() {
       renderQuiz();
       return;
     }
-    const list = (currentCat === "all") ? TALK_PHRASES : TALK_PHRASES.filter(p => p.cat === currentCat);
+    const list = currentPhraseList();
     main.innerHTML = `<div class="grid">${list.map(p => {
       const done = isDone(p.id);
       return `
@@ -1451,6 +1785,7 @@ function renderMain() {
           <p class="ko-mean">${p.mean}</p>
           <div class="card-actions">
             <button class="btn-listen" data-listen="${p.id}">🔊 듣기</button>
+            <button class="btn-show" data-show="${p.id}">🎴 보여주기</button>
             <button class="btn-done" data-done="${p.id}">${done ? "✓ 익힘" : "익혔어요"}</button>
           </div>
         </article>
@@ -1459,6 +1794,9 @@ function renderMain() {
 
     main.querySelectorAll("[data-listen]").forEach(btn => {
       btn.onclick = () => playPhrase(btn.dataset.listen);
+    });
+    main.querySelectorAll("[data-show]").forEach(btn => {
+      btn.onclick = () => openShowcase(btn.dataset.show);
     });
     main.querySelectorAll("[data-done]").forEach(btn => {
       btn.onclick = () => toggleDone(btn.dataset.done);
@@ -1564,7 +1902,7 @@ function startPlayAll() {
     stopAllAudio();
     return;
   }
-  const list = (currentCat === "all") ? TALK_PHRASES : TALK_PHRASES.filter(p => p.cat === currentCat);
+  const list = currentPhraseList();
   if (!list.length) return;
   playAllActive = true;
   const btn = document.getElementById("playAllBtn");
@@ -1615,8 +1953,7 @@ document.getElementById("subtabs").addEventListener("click", e => {
   stopAllAudio();
   currentCat = tab.dataset.cat;
   sessionStorage.setItem("fk_cat", currentCat);
-  renderSubtabs();
-  renderMain();
+  render();
 });
 
 // Song Player Controls
@@ -1656,6 +1993,7 @@ document.getElementById("autoScrollCheck").onchange = (e) => {
 
 // Initial run
 render();
+initShowcase();
 
 // --- 📲 홈 화면에 앱으로 추가 (설치 버튼 상시 노출 + 안내 모달) ---
 // Chrome이 쏘는 beforeinstallprompt 를 붙잡아 두었다가 버튼에서 다시 띄웁니다.
@@ -1780,7 +2118,7 @@ if (document.readyState === "loading") {
 // Update Notice Modal (shown once per device for this update)
 // (markup sits after this script, so wait until the document is parsed)
 function initNoticeModal() {
-  const NOTICE_KEY = "fk_notice_20261214_v7";
+  const NOTICE_KEY = "fk_notice_20261216_v10";
   const overlay = document.getElementById("noticeOverlay");
   const closeBtn = document.getElementById("noticeCloseBtn");
   if (!overlay || !closeBtn) return;
@@ -1804,7 +2142,7 @@ if (document.readyState === "loading") {
 }
 
 // Auto version checker: reload immediately with new ?v= when server version changes
-const APP_BUILD_VER = "20261214_v9";
+const APP_BUILD_VER = "20261216_v10";
 (function autoUpdateCheck() {
   function checkLiveVersion() {
     try {
@@ -1862,11 +2200,11 @@ async function watchOfflineCache() {
         const cache = await caches.open(name);
         const keys = await cache.keys();
         const audioCount = keys.filter(r => new URL(r.url).pathname.includes("/audio/")).length;
-        if (audioCount >= 26) {
+        if (audioCount >= 41) {
           setOfflineStatus(`✅ 오프라인 준비 완료 · 음원 ${audioCount}개`, true);
           done = true;
         } else {
-          setOfflineStatus(`⏳ 음원 저장 중… ${audioCount}/26`, false);
+          setOfflineStatus(`⏳ 음원 저장 중… ${audioCount}/41`, false);
         }
       }
     } catch (e) {}
@@ -1901,8 +2239,8 @@ if ("serviceWorker" in navigator) {
   <div class="notice-card">
     <h2 class="notice-title" id="noticeTitle">📢 업데이트 안내</h2>
     <ul class="notice-list">
-      <li><strong>🔁 찬양 1곡 반복 &amp; 🔂 한 소절 반복</strong> 기능이 추가되었습니다. 찬양 화면 위쪽 반복 버튼을 켜 두면 이동하면서 귀에 익힐 수 있어요.</li>
-      <li><strong>📱 홈 화면에 추가</strong>하면 데이터가 없는 오프라인 현지에서도 찬양·회화가 재생됩니다. (안드로이드 Chrome ⋮ → 홈 화면에 추가 / 아이폰 사파리 공유 → 홈 화면에 추가)</li>
+      <li><strong>🍱 생활 일본어 (15문장)</strong> 탭이 새로 생겼습니다. 식당·카페·편의점·길찾기·약국에서 바로 쓰는 15문장을 원어민 발음으로 듣고 따라 해 보세요.</li>
+      <li><strong>🎴 큰 글씨 현장 대화판</strong> — 문장 카드의 <strong>🎴 보여주기</strong>를 누르면 큰 일본어 화면이 열립니다. 그대로 일본인에게 보여 주고 <strong>🔊 일본어로 들려주기</strong>를 누르면 돼요.</li>
     </ul>
     <button class="notice-btn" id="noticeCloseBtn">확인</button>
   </div>
