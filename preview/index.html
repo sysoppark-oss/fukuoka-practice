@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>🧪 미리보기 · 후쿠오카 선교 일본어 · 찬양 연습</title>
+<meta name="description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡(꽃들도·그리스도의 신부)을 함께 연습해요. 큰 글씨 대화판으로 일본인에게 화면을 그대로 보여 줄 수 있어요." />
+<meta name="theme-color" content="#1c2b4a" />
+
+<!-- 🧪 미리보기판: 루트 앱의 설치·매니페스트와 섞이지 않도록 manifest는 연결하지 않습니다 -->
+<link rel="icon" href="../icon-192.png" />
+<link rel="apple-touch-icon" href="../icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="후쿠오카 연습" />
+
+<!-- 링크 미리보기(카카오톡·페이스북·X 등) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="후쿠오카 일본어·찬양 연습" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://sysoppark-oss.github.io/fukuoka-practice/preview/" />
+<meta property="og:title" content="🧪 미리보기(v13 후보) · 2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
+<meta property="og:description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡을 함께 연습하고, 큰 글씨 대화판으로 일본인에게 화면을 보여 줄 수 있어요." />
+<meta property="og:image" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
+<meta property="og:image:secure_url" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="2033" />
+<meta property="og:image:height" content="767" />
+<meta property="og:image:alt" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
+<meta name="twitter:description" content="일본어 기본회화 24문장 · 생활 일본어 15문장 · 찬양 2곡을 함께 연습하고, 큰 글씨 대화판으로 일본인에게 화면을 보여 줄 수 있어요." />
+<meta name="twitter:image" content="https://sysoppark-oss.github.io/fukuoka-practice/banner.png" />
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-soft: #eef2f9;
+    --ink: #1b2434;
+    --ink-muted: #5b677d;
+    --accent: #2d5a9e;
+    --accent-soft: #e3ecfa;
+    --rose: #c95b74;
+    --rose-soft: #fcebf0;
+    --done: #1f8a5b;
+    --done-soft: #e5f6ee;
+    --gold: #b37418;
+    --gold-soft: #fbf3e6;
+    --border: #dfe5f0;
+    --shadow: 0 4px 16px rgba(27, 36, 52, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111622;
+      --surface: #1a2232;
+      --surface-soft: #222c40;
+      --ink: #f0f4fa;
+      --ink-muted: #9aa7bd;
+      --accent: #7aa7f0;
+      --accent-soft: #1f314f;
+      --rose: #f08ca3;
+      --rose-soft: #3a202b;
+      --done: #52c991;
+      --done-soft: #163729;
+      --gold: #e5aa52;
+      --gold-soft: #382c1a;
+      --border: #2a354b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+  .banner-box {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    background: #ffffff;
+  }
+  .banner-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Top Mode Switch (기본회화 vs 꽃들도 vs 그리스도의 신부) */
+  .mode-nav {
+    display: flex;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mode-nav::-webkit-scrollbar { display: none; }
+  .mode-btn {
+    flex: 1 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  .mode-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(45, 90, 158, 0.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    .mode-btn.active { color: #0c1524; }
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+
+  /* Player Bar for Song Practice */
+  .player-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+  }
+  .player-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .btn-play-song {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-play-song.playing {
+    background: var(--rose);
+  }
+  .song-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .seek-slider {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    margin: 4px 0 8px;
+  }
+  .seek-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .player-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .autoscroll-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* 🔁 1곡 반복 · 🔂 소절 반복 */
+  .repeat-row {
+    display: flex;
+    gap: 6px;
+    margin: 2px 0 8px;
+  }
+  .repeat-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .repeat-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(45, 90, 158, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .repeat-btn.active { color: #0e1624; }
+  }
+  .repeat-hint {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .repeat-hint[hidden] { display: none; }
+
+  /* 📱 오프라인 저장 안내 */
+  .offline-box {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .offline-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .offline-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .offline-status.ready {
+    color: var(--done);
+    background: var(--done-soft);
+  }
+  .offline-tip {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .offline-tip strong { color: var(--ink); }
+
+  /* 📲 홈 화면에 앱으로 추가 버튼 — 탭과 구분되는 강조 색(따뜻한 오렌지~코랄) */
+  .install-bar { margin-bottom: 12px; }
+  .install-bar[hidden] { display: none; }
+  .install-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff9a3d 0%, #f2603a 52%, #dc3f24 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 13px 14px;
+    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(120, 32, 12, 0.35);
+    box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34);
+    animation: install-pulse 2.6s ease-in-out infinite;
+  }
+  .install-btn .install-label { white-space: nowrap; }
+  .install-btn .install-badge {
+    flex-shrink: 0;
+    background: #ffffff;
+    color: #c0321a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-shadow: none;
+    box-shadow: 0 1px 3px rgba(120, 32, 12, 0.25);
+  }
+  .install-btn[hidden] { display: none; }
+  .install-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b8341b, 0 4px 12px rgba(220, 63, 36, 0.3);
+  }
+  @keyframes install-pulse {
+    0%, 100% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 0 rgba(242, 96, 58, 0.5); }
+    55% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 8px rgba(242, 96, 58, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install-btn { animation: none; }
+  }
+  /* 하단 카드 안 버튼도 같은 강조 색 — 조금 작게 */
+  .install-btn.subtle {
+    margin-top: 12px;
+    padding: 12px 12px;
+    font-size: 14.5px;
+  }
+
+  /* Progress & Speed for Conversation */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--done));
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .speed-group {
+    display: inline-flex;
+    flex-shrink: 0;
+    background: var(--surface-soft);
+    border-radius: 11px;
+    padding: 3px;
+    border: 1.5px solid var(--border);
+    gap: 3px;
+  }
+  .speed-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .speed-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(45, 90, 158, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .speed-btn.active { color: #0e1624; }
+  }
+  .play-all-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .play-all-btn.playing { background: var(--rose); }
+
+  /* Sub Tabs */
+  .subtabs-wrap {
+    position: relative;
+    margin: 10px 0 12px;
+    min-width: 0;
+  }
+  .subtabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .subtabs::-webkit-scrollbar { display: none; }
+  /* 오른쪽에 메뉴가 더 있다는 힌트 — 오른쪽 끝 페이드 */
+  .subtabs-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 4px;
+    width: 58px;
+    border-radius: 0 999px 999px 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    background: linear-gradient(90deg, rgba(246, 247, 251, 0) 0%, var(--bg) 58%);
+    z-index: 1;
+  }
+  .subtabs-wrap.has-more::after { opacity: 1; }
+  /* 오른쪽에 메뉴가 더 있다는 힌트 — 둥근 › 버튼 */
+  .subtabs-arrow {
+    position: absolute;
+    top: 1px;
+    right: -1px;
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 2px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(45, 90, 158, 0.38), 0 0 0 3px var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    z-index: 2;
+  }
+  .subtabs-wrap.has-more .subtabs-arrow {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: subtabs-nudge 1.5s ease-in-out infinite;
+  }
+  @keyframes subtabs-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .subtabs-wrap.has-more .subtabs-arrow { animation: none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .subtabs-arrow { color: #0e1624; }
+  }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .tab.quiz-tab.active {
+    background: var(--rose);
+    border-color: var(--rose);
+  }
+
+  /* Cards Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .card.speaking, .card.current-playing-line {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent);
+    transform: scale(1.01);
+  }
+  .card.done {
+    border-color: rgba(31, 138, 91, 0.4);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cat-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .jp-orig {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .ko-pron {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--rose);
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    margin: 2px 0 0;
+  }
+  .ko-mean {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .card-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  .btn-listen {
+    flex: 1;
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .btn-listen.playing {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-done {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .card.done .btn-done {
+    background: var(--done-soft);
+    color: var(--done);
+    border-color: transparent;
+  }
+
+  /* Quiz Panel */
+  .quiz-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .quiz-prompt {
+    text-align: center;
+    background: var(--surface-soft);
+    border-radius: 16px;
+    padding: 16px 12px;
+    margin-bottom: 12px;
+  }
+  .quiz-pron {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--rose);
+    margin: 8px 0 4px;
+  }
+  .quiz-jp {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .quiz-listen {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 11px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .quiz-opt.correct {
+    background: var(--done-soft);
+    border-color: var(--done);
+    color: var(--done);
+  }
+  .quiz-opt.wrong {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .quiz-next {
+    margin-top: 12px;
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .note-small {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  /* 📲 설치 안내 모달 */
+  .install-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+  }
+  .install-overlay.show { display: flex; }
+  .install-card {
+    width: 100%;
+    max-width: 380px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 20px 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+  }
+  .install-title {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+  .install-lead {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+  .install-lead strong { color: var(--ink); }
+  .install-step {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    background: var(--surface-soft);
+  }
+  .install-step.current {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .install-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .install-step-badge {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .install-step-badge[hidden] { display: none; }
+  .install-step p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+  .install-step p strong { color: var(--ink); }
+  .install-close-btn {
+    width: 100%;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px;
+    cursor: pointer;
+  }
+
+  .notice-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+    backdrop-filter: blur(2px);
+  }
+  .notice-overlay.show { display: flex; }
+  .notice-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 20px 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+  }
+  .notice-title {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .notice-list {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+  .notice-list li + li { margin-top: 6px; }
+  .notice-list strong { color: var(--ink); }
+  .notice-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 11px;
+    cursor: pointer;
+  }
+
+  /* 🍱 생활 일본어 탭 — v11부터 별도 금색 없이 일반 .tab / .tab.active 와 같은 색을 씁니다 */
+
+  /* 🎴 보여주기(대화판) 버튼 */
+  .btn-show {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--gold);
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-show:active { transform: translateY(1px); }
+
+  /* 🎴 현장 대화판 — 일본인에게 폰 화면 그대로 보여주기 */
+  .showcase-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0d1526;
+    color: #ffffff;
+    display: none;
+    flex-direction: column;
+    z-index: 1200;
+    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  .showcase-overlay.show { display: flex; }
+  .showcase-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .showcase-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #93a6c6;
+    letter-spacing: 0.04em;
+  }
+  .showcase-close {
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .showcase-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 12px 2px;
+    overflow-y: auto;
+  }
+  .showcase-cat {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #7fd3a8;
+    background: rgba(127, 211, 168, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .showcase-jp {
+    margin: 0;
+    font-size: clamp(30px, 8.6vw, 62px);
+    font-weight: 800;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    line-break: strict;
+  }
+  .showcase-ko {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a9b8d2;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .showcase-pron {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6f81a1;
+  }
+  .showcase-actions {
+    flex-shrink: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .showcase-play {
+    width: 100%;
+    border: 0;
+    background: #2f6fd0;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 15px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .showcase-play.playing { background: var(--rose); }
+  .showcase-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .showcase-nav button {
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 13px 10px;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+  .showcase-nav button:disabled { opacity: 0.32; cursor: default; }
+  .showcase-hint {
+    margin: 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: #64769a;
+  }
+
+  /* 🧪 미리보기 테스트 배지 (v13 후보) */
+  .preview-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 6px 12px;
+    border: 1px dashed #d9a63c;
+    border-radius: 999px;
+    background: #fdf6e6;
+    color: #8a5a10;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-color-scheme: dark) {
+    .preview-badge { background: #2b2312; border-color: #7a611f; color: #f0c977; }
+  }
+
+  /* 🎙️ 통역기 화면 */
+  .tr-wrap { display: grid; gap: 12px; }
+  .tr-link {
+    display: block;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .tr-link:active { transform: scale(0.985); }
+  .tr-link.tr-google { border-left: 6px solid #4285f4; }
+  .tr-link.tr-papago { border-left: 6px solid #03c75a; }
+  .tr-title {
+    display: block;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .tr-sub {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tr-note {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+  .tr-tip {
+    background: var(--gold-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .tr-tip p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .tr-tip p + p { margin-top: 8px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner-box">
+    <img src="../banner.png" alt="2027 더열방교회 일본 후쿠오카 아웃리치 찬양·언어 연습" />
+  </div>
+  <!-- 📲 홈 화면에 앱으로 추가 (탭 바 위 상시 노출) -->
+  <div class="install-bar" id="installBar">
+    <button class="install-btn" id="installBtnTop" type="button">
+      <span class="install-label">📲 홈 화면에 앱으로 추가</span>
+      <span class="install-badge">오프라인 필수</span>
+    </button>
+  </div>
+
+  <!-- 🧪 미리보기 테스트 안내 -->
+  <p class="preview-badge">🧪 미리보기 테스트판 (v13 후보) · 팀 공유용 v12는 그대로입니다</p>
+
+  <!-- Top Major Navigation Bar -->
+  <nav class="mode-nav" role="tablist">
+    <button class="mode-btn active" data-mode="talk">🗣️ 회화 연습 (39)</button>
+    <button class="mode-btn" data-mode="hanamo">🎵 꽃들도 (花も)</button>
+    <button class="mode-btn" data-mode="cb">🎶 그리스도의 신부</button>
+    <button class="mode-btn" data-mode="translator">🎙️ 통역기</button>
+  </nav>
+
+  <!-- Hero Header -->
+  <section class="hero" id="heroArea"></section>
+
+  <!-- Sticky Player (Only visible in song practice modes) -->
+  <div class="player-box" id="playerBox" style="display: none;">
+    <div class="player-top">
+      <button class="btn-play-song" id="songPlayBtn">▶ 찬양 재생</button>
+      <span class="song-time" id="songTimeDisplay">0:00 / 0:00</span>
+    </div>
+    <input type="range" class="seek-slider" id="songSeekSlider" min="0" max="100" value="0" step="0.1" />
+    <div class="repeat-row" role="group" aria-label="반복 재생">
+      <button class="repeat-btn" id="repeatSongBtn" aria-pressed="false">🔁 1곡 반복</button>
+      <button class="repeat-btn" id="repeatPhraseBtn" aria-pressed="false">🔂 소절 반복</button>
+    </div>
+    <p class="repeat-hint" id="repeatHint" hidden></p>
+    <div class="player-options">
+      <div class="speed-group" role="group" aria-label="재생 속도">
+        <button class="speed-btn" data-songrate="0.75" data-label="🐢 천천히">🐢 천천히</button>
+        <button class="speed-btn active" data-songrate="1.0" data-label="🐇 보통">✓ 🐇 보통</button>
+      </div>
+      <label class="autoscroll-toggle">
+        <input type="checkbox" id="autoScrollCheck" checked />
+        <span>가사 자동 스크롤</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Subtabs (for conversation categories or quiz) -->
+  <div class="subtabs-wrap" id="subtabsWrap">
+    <div class="subtabs" id="subtabs"></div>
+    <button class="subtabs-arrow" id="subtabsArrow" type="button" aria-label="다음 메뉴 더 보기">›</button>
+  </div>
+
+  <!-- Main Content Grid -->
+  <main id="mainArea"></main>
+
+  <!-- 📱 오프라인 저장 상태 · 홈 화면에 추가 안내 -->
+  <section class="offline-box" id="offlineBox">
+    <div class="offline-head">
+      <span>📱 오프라인 저장</span>
+      <span class="offline-status" id="offlineStatus">확인 중…</span>
+    </div>
+    <p class="offline-tip">
+      한 번이라도 열어 두면 <strong>일본 현지에서 데이터가 없어도</strong> 찬양 음원과 회화가 그대로 재생됩니다.<br />
+      · 안드로이드: Chrome 오른쪽 위 <strong>⋮ → 홈 화면에 추가</strong><br />
+      · 아이폰: 사파리 <strong>공유 → 홈 화면에 추가</strong>
+    </p>
+    <button class="install-btn subtle" id="installBtnCard" type="button">
+      <span class="install-label">📲 홈 화면에 앱으로 추가</span>
+      <span class="install-badge">오프라인 필수</span>
+    </button>
+  </section>
+
+  <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
+</div>
+
+<!-- 🎴 현장 대화판 (큰 글씨 — 일본인에게 폰 화면 그대로 보여주기) -->
+<div class="showcase-overlay" id="showcaseOverlay" role="dialog" aria-modal="true" aria-label="현장 대화판">
+  <div class="showcase-top">
+    <span class="showcase-counter" id="showcaseCounter">1 / 15</span>
+    <button class="showcase-close" id="showcaseCloseBtn" type="button">✕ 닫기</button>
+  </div>
+  <div class="showcase-body">
+    <span class="showcase-cat" id="showcaseCat">식당·카페</span>
+    <p class="showcase-jp" id="showcaseJp">メニューを見せていただけますか。</p>
+    <p class="showcase-ko" id="showcaseKo">메뉴판 좀 보여 주시겠어요?</p>
+    <p class="showcase-pron" id="showcasePron">메뉴-오 미세테 이타다케마스카</p>
+  </div>
+  <div class="showcase-actions">
+    <button class="showcase-play" id="showcasePlayBtn" type="button">🔊 일본어로 들려주기</button>
+    <div class="showcase-nav">
+      <button id="showcasePrevBtn" type="button">◀ 이전</button>
+      <button id="showcaseNextBtn" type="button">다음 ▶</button>
+    </div>
+    <p class="showcase-hint">이 화면을 그대로 상대방에게 보여 주세요</p>
+  </div>
+</div>
+
+<script>
+// --- 1. DATA DEFINITIONS ---
+const TALK_PHRASES = [
+  { id: "p01", cat: "intro", catName: "인사·자기소개", jp: "こんにちは。", pron: "콘니치와", mean: "안녕하세요." },
+  { id: "p02", cat: "intro", catName: "인사·자기소개", jp: "はじめまして。", pron: "하지메마시테", mean: "처음 뵙겠습니다." },
+  { id: "p03", cat: "intro", catName: "인사·자기소개", jp: "私は韓国から来ました。", pron: "와타시와 칸코쿠카라 키마시타", mean: "저는 한국에서 왔습니다." },
+  { id: "p04", cat: "intro", catName: "인사·자기소개", jp: "私の名前は○○です。", pron: "와타시노 나마에와 ○○데스", mean: "제 이름은 ○○입니다." },
+  { id: "p05", cat: "intro", catName: "인사·자기소개", jp: "私は韓国から来た大学生です。", pron: "와타시와 칸코쿠카라 키타 다이가쿠세이데스", mean: "저는 한국에서 온 대학생입니다." },
+  { id: "p06", cat: "intro", catName: "인사·자기소개", jp: "お会いできて嬉しいです。", pron: "오아이데키테 우레시이데스", mean: "만나서 반갑습니다." },
+  { id: "p07", cat: "intro", catName: "인사·자기소개", jp: "私はクリスチャンです。", pron: "와타시와 쿠리스찬데스", mean: "저는 크리스천입니다." },
+  { id: "p08", cat: "invite", catName: "전도·초청", jp: "少しお時間よろしいですか。", pron: "스코시 오지칸 요로시이데스카", mean: "잠시 시간 괜찮으세요?" },
+  { id: "p09", cat: "invite", catName: "전도·초청", jp: "韓国料理を一緒に楽しみましょう。", pron: "칸코쿠 료오리오 잇쇼니 타노시미마쇼오", mean: "한국 음식을 함께 즐겨요." },
+  { id: "p10", cat: "invite", catName: "전도·초청", jp: "夜には韓国人による公演があります。", pron: "요루니와 칸코쿠진니 요루 코오엔가 아리마스", mean: "저녁에는 한국인들이 하는 공연이 있습니다." },
+  { id: "p11", cat: "invite", catName: "전도·초청", jp: "ぜひ来てください。", pron: "제히 키테 쿠다사이", mean: "꼭 초대하고 싶어요. (꼭 와주세요)" },
+  { id: "p12", cat: "invite", catName: "전도·초청", jp: "イエス様はあなたを愛しています。", pron: "이에스사마와 아나타오 아이시테이마스", mean: "예수님은 당신을 사랑하십니다." },
+  { id: "p13", cat: "invite", catName: "전도·초청", jp: "教会に来てください。", pron: "쿄카이니 키테 쿠다사이", mean: "교회에 와 주세요." },
+  { id: "p14", cat: "invite", catName: "전도·초청", jp: "神様の祝福がありますように。", pron: "카미사마노 슈쿠후쿠가 아리마스요-", mean: "하나님의 축복이 있기를 바랍니다." },
+  { id: "p15", cat: "talk", catName: "대화 표현", jp: "ありがとうございます。", pron: "아리가토- 고자이마스", mean: "감사합니다." },
+  { id: "p16", cat: "talk", catName: "대화 표현", jp: "すみません。", pron: "스미마센", mean: "실례합니다. / 죄송합니다." },
+  { id: "p17", cat: "talk", catName: "대화 표현", jp: "日本語があまり分かりません。", pron: "니혼고가 아마리 와카리마센", mean: "일본어를 잘 모릅니다." },
+  { id: "p18", cat: "talk", catName: "대화 표현", jp: "ゆっくり話してください。", pron: "윳쿠리 하나시테 쿠다사이", mean: "천천히 말씀해 주세요." },
+  { id: "p19", cat: "talk", catName: "대화 표현", jp: "分かりますか。", pron: "와카리마스카", mean: "이해되시나요?" },
+  { id: "p20", cat: "talk", catName: "대화 표현", jp: "またお会いしましょう。", pron: "마타 오아이시마쇼-", mean: "또 만나요." },
+  { id: "p21", cat: "talk", catName: "대화 표현", jp: "よい一日をお過ごしください。", pron: "요이 이치니치오 오스고시 쿠다사이", mean: "좋은 하루 보내세요." },
+  { id: "p22", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じてください。", pron: "이에스사마오 신지테 쿠다사이", mean: "예수님을 믿어 주세요." },
+  { id: "p23", cat: "gospel", catName: "복음 전하기", jp: "イエス様は私たちの罪のために十字架で死なれました。", pron: "이에스사마와 와타시타치노 츠미노 타메니 주지가데 시나레마시타", mean: "예수님은 우리의 죄를 위해 십자가에서 죽으셨습니다." },
+  { id: "p24", cat: "gospel", catName: "복음 전하기", jp: "イエス様を信じるなら、救われます。", pron: "이에스사마오 신지레바 스쿠와레마스", mean: "예수님을 믿으면 구원을 얻습니다." }
+];
+
+// 🍱 현장 생활 일본어 15문장 (식당·카페·편의점·길찾기·약국·계산)
+// ⚠️ 문장 순서 = audio/p25.mp3 ~ audio/p39.mp3 순서
+const LIFE_PHRASES = [
+  { id: "p25", cat: "life", catName: "🍽 식당·카페", jp: "メニューを見せていただけますか。", pron: "메뉴-오 미세테 이타다케마스카", mean: "메뉴판 좀 보여 주시겠어요?" },
+  { id: "p26", cat: "life", catName: "🍽 식당·카페", jp: "おすすめはどれですか。", pron: "오스스메와 도레데스카", mean: "추천 메뉴는 어느 거예요?" },
+  { id: "p27", cat: "life", catName: "🍽 식당·카페", jp: "水をいただけますか。", pron: "미즈오 이타다케마스카", mean: "물 좀 주시겠어요?" },
+  { id: "p28", cat: "life", catName: "🍽 식당·카페", jp: "辛さは控えめにしてください。", pron: "카라사와 히카에메니 시테 쿠다사이", mean: "덜 맵게 해 주세요." },
+  { id: "p29", cat: "life", catName: "🏪 편의점·가게", jp: "袋をいただけますか。", pron: "후쿠로오 이타다케마스카", mean: "봉투 하나 주시겠어요?" },
+  { id: "p30", cat: "life", catName: "🏪 편의점·가게", jp: "温めていただけますか。", pron: "아타타메테 이타다케마스카", mean: "데워 주시겠어요?" },
+  { id: "p31", cat: "life", catName: "💳 계산·결제", jp: "お会計をお願いします。", pron: "오카이케이오 오네가이시마스", mean: "계산해 주세요." },
+  { id: "p32", cat: "life", catName: "💳 계산·결제", jp: "カードは使えますか。", pron: "카-도와 츠카에마스카", mean: "카드 결제 되나요?" },
+  { id: "p33", cat: "life", catName: "💳 계산·결제", jp: "レシートをお願いします。", pron: "레시-토오 오네가이시마스", mean: "영수증 주세요." },
+  { id: "p34", cat: "life", catName: "🚉 길찾기·화장실", jp: "トイレはどこですか。", pron: "토이레와 도코데스카", mean: "화장실이 어디예요?" },
+  { id: "p35", cat: "life", catName: "🚉 길찾기·화장실", jp: "駅へはどうやって行けばいいですか。", pron: "에키에와 도-얏테 이케바 이이데스카", mean: "역에 가려면 어떻게 가면 되나요?" },
+  { id: "p36", cat: "life", catName: "📷 사진", jp: "ここで写真を撮ってもいいですか。", pron: "코코데 샤신오 톳테모 이이데스카", mean: "여기서 사진 찍어도 될까요?" },
+  { id: "p37", cat: "life", catName: "💊 약국", jp: "風邪薬はありますか。", pron: "카제구스리와 아리마스카", mean: "감기약 있나요?" },
+  { id: "p38", cat: "life", catName: "💊 약국", jp: "アレルギーがあります。", pron: "아레루기-가 아리마스", mean: "알레르기가 있어요." },
+  { id: "p39", cat: "life", catName: "🙏 감사", jp: "本当にありがとうございます。", pron: "혼토-니 아리가토- 고자이마스", mean: "정말 감사합니다." }
+];
+
+// v12: '전체' 탭·듣기 퀴즈가 쓰는 39문장 전체 목록 (기본회화 24 + 생활 일본어 15)
+const ALL_PHRASES = [...TALK_PHRASES, ...LIFE_PHRASES];
+
+const SONG_HANAMO = {
+  id: "hanamo",
+  title: "꽃들도 (花も)",
+  sub: "제이워십 스튜디오 정식 음원 · 전곡 일본어",
+  file: "../audio/song_hanamo.mp3",
+  total: 357.9,
+  lines: [
+    { id: "hn01", sec: "1절 1소절", t: 16.6, end: 28.5, pron: "코코 니 이즈미와 와쿠 나미다오 스기루 토키", jp: "ここに泉は湧く 涙を過ぎるとき", kr: "이곳에 생명샘 솟아나 눈물 골짝 지나갈 때에" },
+    { id: "hn02", sec: "1절 2소절", t: 31.4, end: 44.6, pron: "야가테 미오 무스비 와라이고에니 미치루", jp: "やがて実を結び 笑い声に満ちる", kr: "머잖아 열매 맺히고 웃음소리 넘쳐나리라" },
+    { id: "hn03", sec: "1절 다시 1소절", t: 62.9, end: 75.7, pron: "코코 니 이즈미와 와쿠 나미다오 스기루 토키", jp: "ここに泉は湧く 涙を過ぎるとき", kr: "이곳에 생명샘 솟아나 눈물 골짝 지나갈 때에" },
+    { id: "hn04", sec: "1절 다시 2소절", t: 77.8, end: 91.2, pron: "야가테 미오 무스비 와라이고에니 미치루", jp: "やがて実を結び 笑い声に満ちる", kr: "머잖아 열매 맺히고 웃음소리 넘쳐나리라" },
+    { id: "hn05", sec: "후렴 1줄", t: 97.0, end: 104.5, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn06", sec: "후렴 2줄", t: 104.7, end: 110.3, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn07", sec: "후렴 3줄", t: 112.5, end: 119.0, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn08", sec: "후렴 4줄", t: 120.3, end: 125.6, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn09", sec: "2절 1소절", t: 132.6, end: 145.2, pron: "아오게 텐와 히라키 보쿠라와 미루 다로우", jp: "仰げ天は開き 僕らは見るだろう", kr: "그 날에 하늘이 열리고 모든 이가 보게 되리라" },
+    { id: "hn10", sec: "2절 2소절", t: 147.0, end: 159.6, pron: "야가테 하나와 사키 에이코노 슈가 코라레루", jp: "やがて花は咲き 栄光の主が来られる", kr: "마침내 꽃들이 피고 영광의 주가 오시리라" },
+    { id: "hn11", sec: "후렴 2 (1줄)", t: 166.2, end: 172.7, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn12", sec: "후렴 2 (2줄)", t: 172.7, end: 178.6, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn13", sec: "후렴 2 (3줄)", t: 180.1, end: 187.0, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn14", sec: "후렴 2 (4줄)", t: 187.0, end: 192.6, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn15", sec: "후렴 3 (1줄)", t: 195.5, end: 203.0, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn16", sec: "후렴 3 (2줄)", t: 203.0, end: 208.7, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn17", sec: "후렴 3 (3줄)", t: 210.1, end: 217.6, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn18", sec: "후렴 3 (4줄)", t: 217.6, end: 222.8, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn19", sec: "후렴 4 (1줄)", t: 225.5, end: 232.8, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn20", sec: "후렴 4 (2줄)", t: 232.8, end: 238.8, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn21", sec: "후렴 4 (3줄)", t: 240.5, end: 247.6, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn22", sec: "후렴 4 (4줄)", t: 247.6, end: 252.8, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn23", sec: "후렴 5 (1줄)", t: 255.5, end: 262.8, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn24", sec: "후렴 5 (2줄)", t: 262.8, end: 268.7, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn25", sec: "후렴 5 (3줄)", t: 270.1, end: 277.6, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn26", sec: "후렴 5 (4줄)", t: 277.6, end: 282.8, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn27", sec: "후렴 6 (1줄)", t: 285.5, end: 293.0, pron: "하나모 쿠모모 카제모 오오우미모", jp: "花も雲も風も大海も", kr: "꽃들도 구름도 바람도 넓은 바다도" },
+    { id: "hn28", sec: "후렴 6 (2줄)", t: 293.0, end: 299.1, pron: "카나데요 카나데요 예수오", jp: "奏でよ 奏でよ イエスを", kr: "찬양하라 찬양하라 예수를" },
+    { id: "hn29", sec: "후렴 6 (3줄)", t: 300.3, end: 308.0, pron: "소라니 히비케 우타에 타마시이요", jp: "空に響け 歌え魂よ", kr: "하늘을 울리며 노래해 나의 영혼아" },
+    { id: "hn30", sec: "후렴 6 (4줄)", t: 308.0, end: 313.2, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn31", sec: "마침 (1줄)", t: 315.2, end: 322.5, pron: "메구미오 메구미오 메구미오", jp: "恵みを恵みを恵みを", kr: "은혜의 주 은혜의 주 은혜의 주" },
+    { id: "hn32", sec: "마침 (2줄)", t: 322.8, end: 331.0, pron: "메구미오 메구미오 이에스오", jp: "恵みを恵みをイエスを", kr: "은혜의 주 은혜의 주 예수를" }
+  ]
+};
+
+const SONG_CB = {
+  id: "cb",
+  title: "그리스도의 신부 (キリストの花嫁)",
+  sub: "서현실 스튜디오 음원 · A키 · 27마디",
+  file: "../audio/song_cb.mp3",
+  total: 341.2,
+  lines: [
+    { id: "cb01", sec: "도입 1절 (1소절)", t: 18.6, end: 30.1, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb02", sec: "도입 1절 (2소절)", t: 30.1, end: 46.0, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb03", sec: "1절 1소절", t: 46.0, end: 57.8, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb04", sec: "1절 2소절", t: 57.8, end: 74.4, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb05", sec: "1절 3소절", t: 74.4, end: 88.4, pron: "하나요메와 맛테이마스 하나무코가 코라레루노오", jp: "花嫁は 待っています 花婿が 来られるのを", kr: "신부인 나는 늘 기다립니다 신랑 예수가 돌아오기만을" },
+    { id: "cb06", sec: "1절 4소절", t: 88.4, end: 102.7, pron: "이츠노 히카 카오토 카오오 아와세 미소바니 유쿠 히마데", jp: "いつの日か 顔と顔を合わせ みそばに 行く日まで", kr: "어느 때엔가 얼굴과 얼굴을 맞대고 그의 곁에 돌아갈 날을" },
+    { id: "cb07", sec: "후렴 1소절", t: 102.7, end: 117.3, pron: "아나타오 아이시테이마스 아나타노 스베테가 이토시이", jp: "あなたを 愛しています あなたの すべてが いとしい", kr: "당신만을 진정 사모합니다 모든 것이 사랑스런 주님만을" },
+    { id: "cb08", sec: "후렴 2소절", t: 117.3, end: 127.7, pron: "코코로 츠쿠시 미타마모 하나요메모 마치노조무", jp: "こころつくし みたまも 花嫁も 待ち望む", kr: "온 마음 다하여 주 성령도 신부인 나도 갈망합니다" },
+    { id: "cb09", sec: "후렴 3소절", t: 127.7, end: 142.0, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb10", sec: "2절 1소절", t: 142.0, end: 153.6, pron: "와타시노 아이스루 카타 난토 우츠쿠시쿠", jp: "わたしの 愛する方 なんと美しく", kr: "내 영혼이 사모하는 주님 얼마나 사랑스럽고" },
+    { id: "cb11", sec: "2절 2소절", t: 153.6, end: 169.8, pron: "시타와시이 코노 미모 코노 코코로모 스베테 아나타노 모노", jp: "したわしい この身も このこころも すべて あなたのもの", kr: "아름다운지 나의 몸과 내 마음까지도 모두 다 당신 것입니다" },
+    { id: "cb12", sec: "2절 3소절", t: 169.8, end: 183.9, pron: "하나요메와 맛테이마스 하나무코가 코라레루노오", jp: "花嫁は 待っています 花婿が 来られるのを", kr: "신부인 나는 늘 기다립니다 신랑 예수가 돌아오기만을" },
+    { id: "cb13", sec: "2절 4소절", t: 183.9, end: 198.0, pron: "이츠노 히카 카오토 카오오 아와세 미소바니 유쿠 히마데", jp: "いつの日か 顔と顔を合わせ みそばに 行く日まで", kr: "어느 때엔가 얼굴과 얼굴을 맞대고 그의 곁에 돌아갈 날을" },
+    { id: "cb14", sec: "후렴 2 (1소절)", t: 198.0, end: 212.4, pron: "아나타오 아이시테이마스 아나타노 스베테가 이토시이", jp: "あなたを 愛しています あなたの すべてが いとしい", kr: "당신만을 진정 사모합니다 모든 것이 사랑스런 주님만을" },
+    { id: "cb15", sec: "후렴 2 (2소절)", t: 212.4, end: 223.3, pron: "코코로 츠쿠시 미타마모 하나요메모 마치노조무", jp: "こころつくし みたまも 花嫁も 待ち望む", kr: "온 마음 다하여 주 성령도 신부인 나도 갈망합니다" },
+    { id: "cb16", sec: "후렴 2 (3소절)", t: 223.3, end: 233.3, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb17", sec: "후렴 3 (1소절)", t: 233.3, end: 247.8, pron: "아나타오 아이시테이마스 아나타노 스베테가 이토시이", jp: "あなたを 愛しています あなたの すべてが いとしい", kr: "당신만을 진정 사모합니다 모든 것이 사랑스런 주님만을" },
+    { id: "cb18", sec: "후렴 3 (2소절)", t: 247.8, end: 259.0, pron: "코코로 츠쿠시 미타마모 하나요메모 마치노조무", jp: "こころつくし みたまも 花嫁も 待ち望む", kr: "온 마음 다하여 주 성령도 신부인 나도 갈망합니다" },
+    { id: "cb19", sec: "후렴 3 (3소절)", t: 259.0, end: 269.3, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb20", sec: "마지막 후렴 (1소절)", t: 269.3, end: 283.5, pron: "아나타오 아이시테이마스 아나타노 스베테가 이토시이", jp: "あなたを 愛しています あなたの すべてが いとしい", kr: "당신만을 진정 사모합니다 모든 것이 사랑스런 주님만을" },
+    { id: "cb21", sec: "마지막 후렴 (2소절)", t: 283.5, end: 300.5, pron: "코코로 츠쿠시 미타마모 하나요메모 마치노조무", jp: "こころつくし みたまも 花嫁も 待ち望む", kr: "온 마음 다하여 주 성령도 신부인 나도 갈망합니다" },
+    { id: "cb22", sec: "마무리 (한 번 더)", t: 300.5, end: 309.5, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb23", sec: "마무리 (두 번 더)", t: 309.5, end: 318.5, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" },
+    { id: "cb24", sec: "마무리 (세 번 더)", t: 318.5, end: 328.0, pron: "키테 쿠다사이 하나무코 슈 이에스요", jp: "来てください 花婿 主イエスよ", kr: "곧 오시옵소서 나의 신랑 주 예수여" }
+  ]
+};
+
+// --- 2. APP STATE ---
+// 🧪 미리보기판: 실서버(v12)와 탭 기억이 섞이지 않도록 저장 키를 따로 씁니다.
+let currentMode = sessionStorage.getItem("fk_preview_mode") || "talk";
+// 시작 화면은 항상 '전체' — 지난번에 고른 탭이 남아 있어도 첫 화면은 전체부터 보여 줍니다.
+let currentCat = "all";
+let playbackRate = 1.0;
+let songPlaybackRate = 1.0;
+
+// Audio instances
+let phraseAudio = null;
+let phrasePlayingId = null;
+let playAllActive = false;
+let playAllTimer = null;
+
+let songAudio = null;
+let songIsPlaying = false;
+let songCurrentId = null;
+let autoScroll = true;
+
+// 🔁 반복 모드 (1곡 반복 / 한 소절 반복)
+let repeatSong = false;
+let repeatPhrase = false;
+let activePhraseIdx = null;
+
+// 🎴 현장 대화판 State
+let showcaseList = [];
+let showcaseIdx = 0;
+let showcaseAudio = null;
+
+// Quiz State
+let quizScore = 0;
+let quizTotal = 0;
+let quizCurrent = null;
+let quizOptions = [];
+let quizAnswered = false;
+
+// --- 3. STORAGE HELPERS ---
+function isDone(id) {
+  return localStorage.getItem("fukuoka_done_" + id) === "1";
+}
+function toggleDone(id) {
+  if (isDone(id)) {
+    localStorage.removeItem("fukuoka_done_" + id);
+  } else {
+    localStorage.setItem("fukuoka_done_" + id, "1");
+  }
+  updateProgress();
+  render();
+}
+// 지금 화면에 보이는 문장 목록 (전체 / 카테고리 / 생활 일본어 / 퀴즈)
+function currentPhraseList() {
+  if (currentCat === "life") return LIFE_PHRASES;
+  // v12: '전체' 탭은 기본회화 24 + 생활 일본어 15 = 39문장을 모두 보여 줍니다.
+  if (currentCat === "all" || currentCat === "quiz") return ALL_PHRASES;
+  return TALK_PHRASES.filter(p => p.cat === currentCat);
+}
+
+function updateProgress() {
+  const el = document.getElementById("progressText");
+  const fill = document.getElementById("progressFill");
+  if (!el || !fill) return;
+  const list = currentPhraseList();
+  const doneCount = list.filter(p => isDone(p.id)).length;
+  el.textContent = `${doneCount} / ${list.length} 문장`;
+  fill.style.width = `${list.length ? Math.round((doneCount / list.length) * 100) : 0}%`;
+}
+
+// Format seconds into m:ss
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+// --- 4. AUDIO CONTROL ---
+function stopAllAudio() {
+  if (phraseAudio) {
+    phraseAudio.pause();
+    phraseAudio = null;
+  }
+  if (playAllTimer) {
+    clearTimeout(playAllTimer);
+    playAllTimer = null;
+  }
+  playAllActive = false;
+  phrasePlayingId = null;
+
+  if (songAudio) {
+    songAudio.pause();
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+  }
+  updatePhrasePlayingUI();
+  resetPlayAllBtn();
+}
+
+function resetPlayAllBtn() {
+  const btn = document.getElementById("playAllBtn");
+  if (!btn) return;
+  btn.textContent = "▶ 전체 이어 듣기";
+  btn.classList.remove("playing");
+}
+
+// Talk phrases audio
+function playPhrase(id, onEnd, keepSequence) {
+  // keepSequence: ‘전체 이어 듣기’가 다음 문장으로 넘어갈 때는 재생 상태를 지우지 않는다
+  if (keepSequence) {
+    if (phraseAudio) {
+      phraseAudio.pause();
+      phraseAudio = null;
+    }
+  } else {
+    stopAllAudio();
+  }
+  phrasePlayingId = id;
+  updatePhrasePlayingUI();
+
+  const audio = new Audio(`../audio/${id}.mp3`);
+  audio.playbackRate = playbackRate;
+  phraseAudio = audio;
+
+  audio.onended = () => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+    if (onEnd) onEnd();
+  };
+  audio.onerror = () => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+    if (onEnd) onEnd();
+  };
+  audio.play().catch(() => {
+    phrasePlayingId = null;
+    updatePhrasePlayingUI();
+  });
+}
+
+function updatePhrasePlayingUI() {
+  document.querySelectorAll(".card[data-id]").forEach(el => {
+    const id = el.dataset.id;
+    const btn = el.querySelector(".btn-listen");
+    if (id === phrasePlayingId) {
+      el.classList.add("speaking");
+      if (btn) { btn.classList.add("playing"); btn.textContent = "🔊 재생 중..."; }
+    } else {
+      el.classList.remove("speaking");
+      if (btn) { btn.classList.remove("playing"); btn.textContent = "🔊 듣기"; }
+    }
+  });
+}
+
+// 🎴 현장 대화판 — 큰 글씨로 폰 화면 그대로 보여주기
+function openShowcase(id) {
+  const list = currentPhraseList();
+  const idx = list.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  const overlay = document.getElementById("showcaseOverlay");
+  if (!overlay) return;
+  showcaseList = list;
+  showcaseIdx = idx;
+  stopShowcaseAudio();
+  renderShowcase();
+  overlay.classList.add("show");
+  document.body.style.overflow = "hidden";
+  const closeBtn = document.getElementById("showcaseCloseBtn");
+  if (closeBtn) closeBtn.focus();
+}
+
+function renderShowcase() {
+  const p = showcaseList[showcaseIdx];
+  if (!p) return;
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText("showcaseCat", p.catName);
+  setText("showcaseJp", p.jp);
+  setText("showcaseKo", p.mean);
+  setText("showcasePron", p.pron);
+  setText("showcaseCounter", `${showcaseIdx + 1} / ${showcaseList.length}`);
+  const prev = document.getElementById("showcasePrevBtn");
+  const next = document.getElementById("showcaseNextBtn");
+  if (prev) prev.disabled = showcaseIdx <= 0;
+  if (next) next.disabled = showcaseIdx >= showcaseList.length - 1;
+  resetShowcasePlayBtn();
+}
+
+function moveShowcase(delta) {
+  const target = showcaseIdx + delta;
+  if (target < 0 || target >= showcaseList.length) return;
+  showcaseIdx = target;
+  stopShowcaseAudio();
+  renderShowcase();
+}
+
+function resetShowcasePlayBtn() {
+  const btn = document.getElementById("showcasePlayBtn");
+  if (!btn) return;
+  btn.classList.remove("playing");
+  btn.textContent = "🔊 일본어로 들려주기";
+}
+
+function stopShowcaseAudio() {
+  if (showcaseAudio) {
+    showcaseAudio.pause();
+    showcaseAudio = null;
+  }
+  resetShowcasePlayBtn();
+}
+
+function playShowcase() {
+  const p = showcaseList[showcaseIdx];
+  if (!p) return;
+  stopShowcaseAudio();
+  // 화면 안 카드에서 재생 중이던 소리는 멈춥니다
+  if (phraseAudio) {
+    phraseAudio.pause();
+    phraseAudio = null;
+  }
+  if (playAllTimer) {
+    clearTimeout(playAllTimer);
+    playAllTimer = null;
+  }
+  playAllActive = false;
+  phrasePlayingId = null;
+  updatePhrasePlayingUI();
+  resetPlayAllBtn();
+
+  const btn = document.getElementById("showcasePlayBtn");
+  const audio = new Audio(`../audio/${p.id}.mp3`);
+  audio.playbackRate = playbackRate;
+  showcaseAudio = audio;
+  if (btn) {
+    btn.classList.add("playing");
+    btn.textContent = "🔊 재생 중…";
+  }
+  const done = () => {
+    if (showcaseAudio === audio) {
+      showcaseAudio = null;
+      resetShowcasePlayBtn();
+    }
+  };
+  audio.onended = done;
+  audio.onerror = done;
+  audio.play().catch(done);
+}
+
+function closeShowcase() {
+  stopShowcaseAudio();
+  const overlay = document.getElementById("showcaseOverlay");
+  if (overlay) overlay.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function initShowcase() {
+  const overlay = document.getElementById("showcaseOverlay");
+  if (!overlay) return;
+  const closeBtn = document.getElementById("showcaseCloseBtn");
+  const playBtn = document.getElementById("showcasePlayBtn");
+  const prevBtn = document.getElementById("showcasePrevBtn");
+  const nextBtn = document.getElementById("showcaseNextBtn");
+  if (closeBtn) closeBtn.onclick = closeShowcase;
+  if (playBtn) playBtn.onclick = playShowcase;
+  if (prevBtn) prevBtn.onclick = () => moveShowcase(-1);
+  if (nextBtn) nextBtn.onclick = () => moveShowcase(1);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeShowcase();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!overlay.classList.contains("show")) return;
+    if (e.key === "Escape") closeShowcase();
+    else if (e.key === "ArrowLeft") moveShowcase(-1);
+    else if (e.key === "ArrowRight") moveShowcase(1);
+  });
+}
+
+// Song Player
+function getActiveSong() {
+  if (currentMode === "hanamo") return SONG_HANAMO;
+  if (currentMode === "cb") return SONG_CB;
+  return null;
+}
+
+function initSongAudio(song) {
+  if (songAudio && songCurrentId === song.id) return;
+  if (songAudio) {
+    songAudio.pause();
+    songAudio = null;
+  }
+  songCurrentId = song.id;
+  activePhraseIdx = null;
+  songAudio = new Audio(song.file);
+  songAudio.playbackRate = songPlaybackRate;
+
+  songAudio.ontimeupdate = () => {
+    const cur = songAudio.currentTime;
+    const dur = songAudio.duration || song.total;
+    document.getElementById("songTimeDisplay").textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+    const slider = document.getElementById("songSeekSlider");
+    if (slider && !slider.matches(":active")) {
+      slider.value = (cur / dur) * 100;
+    }
+    // 🔂 소절 반복: 고른 소절의 끝에 닿으면 시작으로 되돌림
+    if (repeatPhrase && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      if (ph && cur >= ph.end) {
+        songAudio.currentTime = ph.t;
+        highlightCurrentSongLine(ph.t);
+        updateRepeatUI();
+        return;
+      }
+    }
+    highlightCurrentSongLine(cur);
+  };
+
+  songAudio.onplay = () => {
+    songIsPlaying = true;
+    updateSongPlayBtnUI();
+    highlightCurrentSongLine(songAudio.currentTime);
+  };
+
+  songAudio.onpause = () => {
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+    highlightCurrentSongLine(songAudio.currentTime);
+  };
+
+  songAudio.onended = () => {
+    // 🔂 소절 반복 중이면 곡이 끝나도 그 소절만 계속
+    if (repeatPhrase && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      if (ph) {
+        songAudio.currentTime = ph.t;
+        highlightCurrentSongLine(ph.t);
+        songAudio.play().catch(() => {});
+        return;
+      }
+    }
+    // 🔁 1곡 반복이면 처음부터 다시
+    if (repeatSong) {
+      songAudio.currentTime = 0;
+      highlightCurrentSongLine(0);
+      songAudio.play().catch(() => {});
+      return;
+    }
+    songIsPlaying = false;
+    updateSongPlayBtnUI();
+    highlightCurrentSongLine(-1);
+  };
+}
+
+function toggleSongPlay() {
+  const song = getActiveSong();
+  if (!song) return;
+  if (phraseAudio) stopAllAudio();
+
+  if (!songAudio || songCurrentId !== song.id) {
+    initSongAudio(song);
+  }
+
+  if (!songAudio.paused) {
+    songAudio.pause();
+  } else {
+    songAudio.play().catch(err => {
+      console.log("play blocked", err);
+      songIsPlaying = false;
+      updateSongPlayBtnUI();
+    });
+  }
+}
+
+function seekSongTo(timeSec) {
+  const song = getActiveSong();
+  if (!song) return;
+  if (!songAudio || songCurrentId !== song.id) {
+    initSongAudio(song);
+  }
+  songAudio.currentTime = timeSec;
+  if (songAudio.paused) {
+    songAudio.play().catch(err => {
+      console.log("play blocked", err);
+    });
+  }
+}
+
+function updateSongPlayBtnUI() {
+  const btn = document.getElementById("songPlayBtn");
+  if (!btn) return;
+  if (songIsPlaying) {
+    btn.textContent = "⏸ 잠시 멈춤";
+    btn.classList.add("playing");
+  } else if (songAudio && songCurrentId === getActiveSong()?.id && songAudio.currentTime > 0 && !songAudio.ended) {
+    btn.textContent = "▶ 이어 듣기";
+    btn.classList.remove("playing");
+  } else {
+    btn.textContent = "▶ 찬양 재생";
+    btn.classList.remove("playing");
+  }
+}
+
+function highlightCurrentSongLine(curTime) {
+  const song = getActiveSong();
+  if (!song) return;
+
+  let activeIdx = -1;
+  for (let i = 0; i < song.lines.length; i++) {
+    const l = song.lines[i];
+    if (curTime >= l.t && curTime < l.end) {
+      activeIdx = i;
+      break;
+    }
+  }
+  // 마지막으로 재생 중이던(또는 고른) 소절을 기억해 두었다가 반복 대상으로 사용
+  if (activeIdx >= 0) activePhraseIdx = activeIdx;
+
+  document.querySelectorAll(".song-line-card").forEach((card, idx) => {
+    const lineBtn = card.querySelector(".btn-listen");
+    if (idx === activeIdx) {
+      if (!card.classList.contains("current-playing-line")) {
+        card.classList.add("current-playing-line");
+        if (autoScroll && document.getElementById("autoScrollCheck")?.checked) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      if (lineBtn) {
+        lineBtn.textContent = songIsPlaying ? "⏸ 잠시 멈춤" : "▶ 이어 듣기";
+      }
+    } else {
+      card.classList.remove("current-playing-line");
+      if (lineBtn) {
+        lineBtn.textContent = "▶ 이 소절 듣기";
+      }
+    }
+  });
+}
+
+// 🔁 반복 모드 UI · 동작
+function nearestPhraseIdx(song, timeSec) {
+  if (!song) return 0;
+  let idx = 0;
+  for (let i = 0; i < song.lines.length; i++) {
+    if (song.lines[i].t <= timeSec + 0.01) idx = i;
+  }
+  return idx;
+}
+
+function updateRepeatUI() {
+  const songBtn = document.getElementById("repeatSongBtn");
+  const phraseBtn = document.getElementById("repeatPhraseBtn");
+  const hint = document.getElementById("repeatHint");
+  if (songBtn) {
+    songBtn.classList.toggle("active", repeatSong);
+    songBtn.setAttribute("aria-pressed", repeatSong ? "true" : "false");
+    songBtn.textContent = repeatSong ? "✓ 🔁 1곡 반복" : "🔁 1곡 반복";
+  }
+  if (phraseBtn) {
+    phraseBtn.classList.toggle("active", repeatPhrase);
+    phraseBtn.setAttribute("aria-pressed", repeatPhrase ? "true" : "false");
+    phraseBtn.textContent = repeatPhrase ? "✓ 🔂 소절 반복" : "🔂 소절 반복";
+  }
+  if (hint) {
+    const song = getActiveSong();
+    if (repeatPhrase && song && activePhraseIdx != null) {
+      const ph = song.lines[activePhraseIdx];
+      hint.hidden = false;
+      hint.textContent = `↺ ${ph.sec}만 반복 중 (${fmtTime(ph.t)} – ${fmtTime(ph.end)}) · 다른 소절 카드를 누르면 그 소절로 이동해요`;
+    } else {
+      hint.hidden = true;
+      hint.textContent = "";
+    }
+  }
+}
+
+function toggleRepeatSong() {
+  repeatSong = !repeatSong;
+  updateRepeatUI();
+}
+
+function toggleRepeatPhrase() {
+  repeatPhrase = !repeatPhrase;
+  if (repeatPhrase) {
+    const song = getActiveSong();
+    if (song) {
+      if (activePhraseIdx == null) {
+        activePhraseIdx = nearestPhraseIdx(song, songAudio ? songAudio.currentTime : 0);
+      }
+      // 재생 위치가 그 소절 밖이면 소절 시작으로 이동
+      if (songAudio && songCurrentId === song.id) {
+        const ph = song.lines[activePhraseIdx];
+        if (ph && (songAudio.currentTime < ph.t || songAudio.currentTime >= ph.end)) {
+          songAudio.currentTime = ph.t;
+          if (songAudio.paused) songAudio.play().catch(() => {});
+        }
+      }
+    }
+  }
+  updateRepeatUI();
+}
+
+// --- 5. RENDER FUNCTIONS ---
+function renderHero() {
+  const hero = document.getElementById("heroArea");
+  if (currentMode === "talk") {
+    const isLife = currentCat === "life";
+    const isAll = currentCat === "all";
+    const isQuiz = currentCat === "quiz";
+    // v12: 탭마다 화면 위쪽 안내 문구 (전체·퀴즈는 39문장 기준)
+    const heroInfo = isLife
+      ? { badge: "🍱 후쿠오카 현장 · 4박 5일", title: "현장 생활 일본어 15문장",
+          sub: "식당·카페·편의점·길찾기·약국에서 <strong>바로 쓰는 15문장</strong>입니다. 카드의 <strong>🎴 보여주기</strong>를 누르면 큰 글씨 대화판이 열려 일본인에게 화면을 그대로 보여 줄 수 있어요." }
+      : isQuiz
+        ? { badge: "🎯 듣기 퀴즈 · 전체 39문장", title: "일본어 듣고 뜻 맞히기",
+            sub: "기본회화 24문장과 생활 일본어 15문장, <strong>39문장 전체</strong>에서 문제가 나옵니다. <strong>🔊 발음 듣기</strong>를 누르고 뜻을 골라 보세요." }
+        : isAll
+          ? { badge: "🇯🇵 2027 후쿠오카 아웃리치 · 전체 39문장", title: "일본어 회화 전체 39문장",
+              sub: "전도 기본회화 24문장과 현장 생활 일본어 15문장을 <strong>한 번에 39문장</strong>으로 봅니다. 카드마다 카테고리 뱃지가 붙어 있고, <strong>🎴 보여주기</strong>를 누르면 큰 글씨 대화판이 열립니다." }
+          : { badge: "🇯🇵 2027 후쿠오카 아웃리치 · 1.18~1.22", title: "일본어 전도 기본회화 연습",
+              sub: "일본어를 몰라도 괜찮아요! 큰 한글 발음을 보며 <strong>듣기</strong>를 눌러 따라 해 보세요. <strong>🎴 보여주기</strong>를 누르면 큰 글씨 대화판이 열립니다." };
+    hero.innerHTML = `
+      <div class="hero-badge">${heroInfo.badge}</div>
+      <h1>${heroInfo.title}</h1>
+      <p class="hero-sub">${heroInfo.sub}</p>
+      <div class="progress-row">
+        <span>연습 완료율</span>
+        <span id="progressText">0 / ${currentPhraseList().length} 문장</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="controls">
+        <div class="speed-group" role="group" aria-label="재생 속도">
+          <button class="speed-btn ${playbackRate === 0.75 ? 'active' : ''}" data-rate="0.75" data-label="🐢 천천히">${playbackRate === 0.75 ? '✓ 🐢 천천히' : '🐢 천천히'}</button>
+          <button class="speed-btn ${playbackRate === 1.0 ? 'active' : ''}" data-rate="1.0" data-label="🐇 보통">${playbackRate === 1.0 ? '✓ 🐇 보통' : '🐇 보통'}</button>
+        </div>
+        <button class="play-all-btn" id="playAllBtn">▶ 전체 이어 듣기</button>
+      </div>
+    `;
+    updateProgress();
+    bindHeroControls();
+  } else if (currentMode === "hanamo") {
+    hero.innerHTML = `
+      <div class="hero-badge">🎵 일본어 찬양 연습 1</div>
+      <h1>꽃들도 (花も · 하나모)</h1>
+      <p class="hero-sub">제이워십 정식 스튜디오 음원입니다. 소절 카드를 누르면 <strong>해당 소절부터 바로 재생</strong>됩니다.</p>
+    `;
+  } else if (currentMode === "cb") {
+    hero.innerHTML = `
+      <div class="hero-badge">🎶 일본어 찬양 연습 2</div>
+      <h1>그리스도의 신부 (キリストの花嫁)</h1>
+      <p class="hero-sub">서현실 피처링 정식 스튜디오 음원입니다. 소절 카드를 누르면 <strong>해당 소절부터 바로 재생</strong>됩니다.</p>
+    `;
+  } else if (currentMode === "translator") {
+    hero.innerHTML = `
+      <div class="hero-badge">🎙️ 통역 · 한국어 ↔ 일본어</div>
+      <h1>일본어 통역기</h1>
+      <p class="hero-sub">말이 막힐 때 아래 번역 창을 바로 엽니다. 다 쓰신 뒤 <strong>✕(닫기)나 뒤로가기</strong>로 이 화면에 돌아오세요.</p>
+    `;
+  }
+}
+
+function bindHeroControls() {
+  document.querySelectorAll(".speed-btn[data-rate]").forEach(btn => {
+    btn.onclick = () => {
+      playbackRate = parseFloat(btn.dataset.rate);
+      document.querySelectorAll(".speed-btn[data-rate]").forEach(b => {
+        b.classList.remove("active");
+        b.textContent = b.dataset.label;
+      });
+      btn.classList.add("active");
+      btn.textContent = "✓ " + btn.dataset.label;
+      if (phraseAudio) phraseAudio.playbackRate = playbackRate;
+    };
+  });
+
+  const playAllBtn = document.getElementById("playAllBtn");
+  if (playAllBtn) {
+    playAllBtn.onclick = startPlayAll;
+  }
+}
+
+function renderSubtabs() {
+  const wrap = document.getElementById("subtabsWrap");
+  const subtabs = document.getElementById("subtabs");
+  if (currentMode !== "talk") {
+    wrap.style.display = "none";
+    wrap.classList.remove("has-more");
+    return;
+  }
+  wrap.style.display = "block";
+  subtabs.innerHTML = `
+    <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (${ALL_PHRASES.length})</button>
+    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
+    <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
+    <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
+    <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
+    <button class="tab ${currentCat === 'gospel' ? 'active' : ''}" data-cat="gospel">4. 복음 전하기</button>
+    <button class="tab quiz-tab ${currentCat === 'quiz' ? 'active' : ''}" data-cat="quiz">🎯 듣기 퀴즈</button>
+  `;
+  // 새 목록이 그려진 뒤 오른쪽 메뉴 힌트를 다시 계산합니다.
+  requestAnimationFrame(updateSubtabsHint);
+}
+
+function renderMain() {
+  const main = document.getElementById("mainArea");
+  const playerBox = document.getElementById("playerBox");
+
+  if (currentMode === "translator") {
+    playerBox.style.display = "none";
+    main.innerHTML = `
+      <div class="tr-wrap">
+        <a class="tr-link tr-google" href="https://translate.google.com/?sl=ko&tl=ja&op=translate" target="_blank" rel="noopener">
+          <span class="tr-title">🌐 구글 번역 열기</span>
+          <span class="tr-sub">웹 창 · 한국어 ↔ 일본어</span>
+          <span class="tr-note">홈 화면 앱이나 크롬·사파리에서 열면 왼쪽 위 ✕(닫기)나 뒤로가기로 바로 돌아옵니다.</span>
+        </a>
+        <a class="tr-link tr-papago" href="https://papago.naver.com/?sk=ko&tk=ja" target="_blank" rel="noopener">
+          <span class="tr-title">🟢 네이버 파파고 열기</span>
+          <span class="tr-sub">웹 창 · 한국어 ↔ 일본어</span>
+          <span class="tr-note">높임말과 어감이 자연스러워요. 다 쓰신 뒤 ✕(닫기)나 뒤로가기로 돌아오세요.</span>
+        </a>
+        <div class="tr-tip">
+          <p><strong>💡</strong> 카톡 안에서 열면 다른 창 이동 시 돌아오기 번거로울 수 있어요. '홈 화면에 앱으로 추가'하거나 크롬·사파리에서 여시는 걸 추천해요.</p>
+          <p>파파고 앱의 1:1 대화 모드를 쓰실 때는 최근 앱 버튼(ㅁ)으로 돌아오시면 됩니다.</p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentMode === "talk") {
+    playerBox.style.display = "none";
+    if (currentCat === "quiz") {
+      renderQuiz();
+      return;
+    }
+    const list = currentPhraseList();
+    main.innerHTML = `<div class="grid">${list.map(p => {
+      const done = isDone(p.id);
+      return `
+        <article class="card ${done ? "done" : ""}" data-id="${p.id}">
+          <div class="card-top">
+            <span class="cat-pill">${p.catName}</span>
+            <span class="jp-orig">${p.jp}</span>
+          </div>
+          <p class="ko-pron">${p.pron}</p>
+          <p class="ko-mean">${p.mean}</p>
+          <div class="card-actions">
+            <button class="btn-listen" data-listen="${p.id}">🔊 듣기</button>
+            <button class="btn-show" data-show="${p.id}">🎴 보여주기</button>
+            <button class="btn-done" data-done="${p.id}">${done ? "✓ 익힘" : "익혔어요"}</button>
+          </div>
+        </article>
+      `;
+    }).join("")}</div>`;
+
+    main.querySelectorAll("[data-listen]").forEach(btn => {
+      btn.onclick = () => playPhrase(btn.dataset.listen);
+    });
+    main.querySelectorAll("[data-show]").forEach(btn => {
+      btn.onclick = () => openShowcase(btn.dataset.show);
+    });
+    main.querySelectorAll("[data-done]").forEach(btn => {
+      btn.onclick = () => toggleDone(btn.dataset.done);
+    });
+    updatePhrasePlayingUI();
+    return;
+  }
+
+  // SONG PRACTICE MODES
+  playerBox.style.display = "block";
+  const song = getActiveSong();
+  initSongAudio(song);
+  updateSongPlayBtnUI();
+  updateRepeatUI();
+  document.getElementById("songTimeDisplay").textContent = `0:00 / ${fmtTime(song.total)}`;
+  document.getElementById("songSeekSlider").value = 0;
+
+  main.innerHTML = `<div class="grid">${song.lines.map((l, idx) => {
+    return `
+      <article class="card song-line-card" data-idx="${idx}" data-time="${l.t}" style="cursor: pointer;">
+        <div class="card-top">
+          <span class="cat-pill">${l.sec}</span>
+          <span class="time-pill">▶ ${fmtTime(l.t)}</span>
+        </div>
+        <p class="ko-pron">${l.pron}</p>
+        <p class="jp-orig">${l.jp}</p>
+        <p class="ko-mean">${l.kr}</p>
+        <div class="card-actions">
+          <button class="btn-listen" data-seek="${l.t}">▶ 이 소절 듣기</button>
+        </div>
+      </article>
+    `;
+  }).join("")}</div>`;
+
+  main.querySelectorAll(".song-line-card").forEach(c => {
+    c.onclick = (e) => {
+      if (c.classList.contains("current-playing-line") && songAudio && songCurrentId === song.id) {
+        toggleSongPlay();
+      } else {
+        const t = parseFloat(c.dataset.time);
+        activePhraseIdx = parseInt(c.dataset.idx, 10);
+        seekSongTo(t);
+        updateRepeatUI();
+      }
+    };
+  });
+}
+
+function renderQuiz() {
+  const main = document.getElementById("mainArea");
+  if (!quizCurrent) setupQuizQuestion();
+  main.innerHTML = `
+    <div class="quiz-box">
+      <div class="quiz-head">
+        <span>🎯 일본어 듣고 뜻 맞히기</span>
+        <span>정답 ${quizScore} / ${quizTotal}</span>
+      </div>
+      <div class="quiz-prompt">
+        <button class="quiz-listen" id="quizListenBtn">🔊 발음 듣기</button>
+        <p class="quiz-pron">${quizCurrent.pron}</p>
+        <p class="quiz-jp">${quizCurrent.jp}</p>
+      </div>
+      <div class="quiz-opts">
+        ${quizOptions.map(opt => `<button class="quiz-opt" data-id="${opt.id}">${opt.mean}</button>`).join("")}
+      </div>
+      <div id="quizNextWrap"></div>
+    </div>
+  `;
+  document.getElementById("quizListenBtn").onclick = () => playPhrase(quizCurrent.id);
+  document.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.onclick = () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotal++;
+      const chosen = btn.dataset.id;
+      document.querySelectorAll(".quiz-opt").forEach(b => {
+        if (b.dataset.id === quizCurrent.id) b.classList.add("correct");
+        else if (b.dataset.id === chosen) b.classList.add("wrong");
+      });
+      if (chosen === quizCurrent.id) quizScore++;
+      document.querySelector(".quiz-head span:last-child").textContent = `정답 ${quizScore} / ${quizTotal}`;
+      document.getElementById("quizNextWrap").innerHTML = `<button class="quiz-next" id="quizNextBtn">다음 문제 →</button>`;
+      document.getElementById("quizNextBtn").onclick = () => {
+        setupQuizQuestion();
+        renderMain();
+        playPhrase(quizCurrent.id);
+      };
+    };
+  });
+}
+
+function setupQuizQuestion() {
+  quizAnswered = false;
+  // v12: 기본회화 24 + 생활 일본어 15 = 39문장 전체에서 출제합니다.
+  const pool = ALL_PHRASES;
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  // 보기 4개가 서로 다른 뜻이 되도록 고릅니다.
+  const usedMeans = new Set([target.mean]);
+  const distractors = [];
+  for (const p of pool.slice().sort(() => Math.random() - 0.5)) {
+    if (distractors.length >= 3) break;
+    if (usedMeans.has(p.mean)) continue;
+    usedMeans.add(p.mean);
+    distractors.push(p);
+  }
+  quizCurrent = target;
+  quizOptions = [target, ...distractors].sort(() => Math.random() - 0.5);
+}
+
+function startPlayAll() {
+  if (playAllActive) {
+    stopAllAudio();
+    return;
+  }
+  const list = currentPhraseList();
+  if (!list.length) return;
+  stopAllAudio();
+  playAllActive = true;
+  const btn = document.getElementById("playAllBtn");
+  if (btn) {
+    btn.textContent = "⏹ 이어 듣기 멈춤";
+    btn.classList.add("playing");
+  }
+
+  let idx = 0;
+  function next() {
+    if (!playAllActive || idx >= list.length) {
+      stopAllAudio();
+      return;
+    }
+    const item = list[idx++];
+    const card = document.querySelector(`.card[data-id="${item.id}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    playPhrase(item.id, () => {
+      if (!playAllActive) return;
+      playAllTimer = setTimeout(next, 1100);
+    }, true);
+  }
+  next();
+}
+
+// Master Render
+function render() {
+  renderHero();
+  renderSubtabs();
+  renderMain();
+}
+
+// --- 6. EVENT BINDINGS ---
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.onclick = () => {
+    stopAllAudio();
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+    sessionStorage.setItem("fk_preview_mode", currentMode);
+    render();
+  };
+});
+
+document.getElementById("subtabs").addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  stopAllAudio();
+  currentCat = tab.dataset.cat;
+  render();
+});
+
+// 🔎 서브탭 오른쪽 메뉴 힌트 (오른쪽 끝 페이드 + › 버튼)
+function updateSubtabsHint() {
+  const wrap = document.getElementById("subtabsWrap");
+  const subtabs = document.getElementById("subtabs");
+  if (!wrap || !subtabs) return;
+  const remaining = subtabs.scrollWidth - subtabs.clientWidth - subtabs.scrollLeft;
+  // 오른쪽에 아직 넘길 메뉴가 있으면 힌트를 보이고, 끝까지 오면 사라집니다.
+  wrap.classList.toggle("has-more", remaining > 8);
+}
+
+function scrollSubtabsNext() {
+  const subtabs = document.getElementById("subtabs");
+  if (!subtabs) return;
+  subtabs.scrollBy({
+    left: Math.max(180, Math.round(subtabs.clientWidth * 0.72)),
+    behavior: "smooth"
+  });
+}
+
+(function initSubtabsHint() {
+  const subtabs = document.getElementById("subtabs");
+  const arrow = document.getElementById("subtabsArrow");
+  if (arrow) arrow.addEventListener("click", scrollSubtabsNext);
+  if (subtabs) subtabs.addEventListener("scroll", updateSubtabsHint, { passive: true });
+  window.addEventListener("resize", updateSubtabsHint);
+  window.addEventListener("orientationchange", () => setTimeout(updateSubtabsHint, 260));
+  // 첫 로딩·글꼴 적용 뒤에도 다시 확인 (탭 너비가 늦게 정해지는 경우)
+  setTimeout(updateSubtabsHint, 60);
+  setTimeout(updateSubtabsHint, 520);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(updateSubtabsHint).catch(() => {});
+  }
+  window.addEventListener("load", updateSubtabsHint);
+})();
+
+// Song Player Controls
+document.getElementById("songPlayBtn").onclick = toggleSongPlay;
+
+document.getElementById("repeatSongBtn").onclick = toggleRepeatSong;
+document.getElementById("repeatPhraseBtn").onclick = toggleRepeatPhrase;
+
+document.getElementById("songSeekSlider").oninput = (e) => {
+  const song = getActiveSong();
+  if (!song || !songAudio) return;
+  const dur = songAudio.duration || song.total;
+  const targetTime = (parseFloat(e.target.value) / 100) * dur;
+  songAudio.currentTime = targetTime;
+  if (repeatPhrase && songCurrentId === song.id) {
+    activePhraseIdx = nearestPhraseIdx(song, targetTime);
+    updateRepeatUI();
+  }
+};
+
+document.querySelectorAll(".speed-btn[data-songrate]").forEach(btn => {
+  btn.onclick = () => {
+    songPlaybackRate = parseFloat(btn.dataset.songrate);
+    document.querySelectorAll(".speed-btn[data-songrate]").forEach(b => {
+      b.classList.remove("active");
+      b.textContent = b.dataset.label;
+    });
+    btn.classList.add("active");
+    btn.textContent = "✓ " + btn.dataset.label;
+    if (songAudio) songAudio.playbackRate = songPlaybackRate;
+  };
+});
+
+document.getElementById("autoScrollCheck").onchange = (e) => {
+  autoScroll = e.target.checked;
+};
+
+// Initial run
+render();
+initShowcase();
+
+// --- 📲 홈 화면에 앱으로 추가 (설치 버튼 상시 노출 + 안내 모달) ---
+// Chrome이 쏘는 beforeinstallprompt 를 붙잡아 두었다가 버튼에서 다시 띄웁니다.
+let deferredInstallPrompt = null;
+
+function isStandaloneApp() {
+  try {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true
+    );
+  } catch (e) {
+    return false;
+  }
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  refreshInstallUI();
+});
+
+function refreshInstallUI() {
+  const hidden = isStandaloneApp();
+  const bar = document.getElementById("installBar");
+  const cardBtn = document.getElementById("installBtnCard");
+  if (bar) bar.hidden = hidden;
+  if (cardBtn) cardBtn.hidden = hidden;
+}
+
+let installGuideOpener = null;
+
+function openInstallGuide() {
+  const overlay = document.getElementById("installGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.add("show");
+  const closeBtn = document.getElementById("installGuideCloseBtn");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeInstallGuide() {
+  const overlay = document.getElementById("installGuideOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("show");
+  if (installGuideOpener && typeof installGuideOpener.focus === "function") {
+    installGuideOpener.focus();
+  }
+  installGuideOpener = null;
+}
+
+async function handleInstallClick(ev) {
+  installGuideOpener = ev && ev.currentTarget ? ev.currentTarget : null;
+  if (deferredInstallPrompt) {
+    const promptEvent = deferredInstallPrompt;
+    // Chrome은 한 번 쓴 prompt 를 다시 쓸 수 없으므로 먼저 비워 둡니다.
+    deferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        refreshInstallUI();
+        return;
+      }
+    } catch (e) {}
+    // 이번에 닫았다면 다음에 버튼을 눌렀을 때 안내 모달로 이어집니다.
+    return;
+  }
+  openInstallGuide();
+}
+
+function initInstallUI() {
+  refreshInstallUI();
+
+  const topBtn = document.getElementById("installBtnTop");
+  const cardBtn = document.getElementById("installBtnCard");
+  if (topBtn) topBtn.addEventListener("click", handleInstallClick);
+  if (cardBtn) cardBtn.addEventListener("click", handleInstallClick);
+
+  const overlay = document.getElementById("installGuideOverlay");
+  const closeBtn = document.getElementById("installGuideCloseBtn");
+  if (!overlay || !closeBtn) return;
+
+  closeBtn.onclick = closeInstallGuide;
+  overlay.onclick = (e) => {
+    if (e.target === overlay) closeInstallGuide();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("show")) closeInstallGuide();
+  });
+
+  // 지금 쓰는 환경에 맞는 안내 한 칸만 강조합니다.
+  const ua = navigator.userAgent || "";
+  const isKakao = /KAKAOTALK/i.test(ua);
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const currentPlatform = isKakao ? "kakao" : isIOS ? "ios" : isAndroid ? "android" : null;
+  if (currentPlatform) {
+    const step = overlay.querySelector('.install-step[data-platform="' + currentPlatform + '"]');
+    if (step) {
+      step.classList.add("current");
+      const badge = step.querySelector(".install-step-badge");
+      if (badge) {
+        badge.textContent = isKakao ? "지금 여기" : "지금 이 기기";
+        badge.hidden = false;
+      }
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initInstallUI);
+} else {
+  initInstallUI();
+}
+
+// Update Notice Modal (shown once per device for this update)
+// (markup sits after this script, so wait until the document is parsed)
+function initNoticeModal() {
+  const NOTICE_KEY = "fk_notice_20261217_v12";
+  const overlay = document.getElementById("noticeOverlay");
+  const closeBtn = document.getElementById("noticeCloseBtn");
+  if (!overlay || !closeBtn) return;
+  if (!localStorage.getItem(NOTICE_KEY)) {
+    overlay.classList.add("show");
+  }
+  function closeNotice() {
+    overlay.classList.remove("show");
+    localStorage.setItem(NOTICE_KEY, "1");
+  }
+  closeBtn.onclick = closeNotice;
+  overlay.onclick = (e) => {
+    if (e.target === overlay) closeNotice();
+  };
+}
+
+// 🧪 미리보기판: v12 업데이트 안내 팝업은 띄우지 않습니다(실서버 안내 상태를 건드리지 않게).
+// if (document.readyState === "loading") {
+//   document.addEventListener("DOMContentLoaded", initNoticeModal);
+// } else {
+//   initNoticeModal();
+// }
+
+// Auto version checker: reload immediately with new ?v= when server version changes
+// 🧪 미리보기판: 루트 실서버의 version.json·?v= 자동 새로고침을 쓰지 않습니다.
+//    (미리보기 화면이 루트 주소로 튀거나 루트 v12 캐시를 건드리지 않게 하기 위함)
+const APP_BUILD_VER = "20261217_v13_preview";
+(function autoUpdateCheck() {
+  if (true) return; // 미리보기판에서는 버전 확인·자동 리다이렉트를 끕니다.
+  function checkLiveVersion() {
+    try {
+      fetch("version.json?_t=" + Date.now(), { cache: "no-store" })
+        .then(res => (res.ok ? res.json() : null))
+        .then(data => {
+          if (data && data.version && data.version !== APP_BUILD_VER) {
+            if (sessionStorage.getItem("fk_reloaded_ver") === data.version) return;
+            sessionStorage.setItem("fk_reloaded_ver", data.version);
+            const u = new URL(window.location.href);
+            u.searchParams.set("v", data.version);
+            window.location.replace(u.toString());
+          } else if (data && data.version === APP_BUILD_VER) {
+            // 예전 링크(?v=20261213_v6 등)로 들어와도 현재 버전 주소로 한 번만 맞춥니다.
+            const u = new URL(window.location.href);
+            const urlVer = u.searchParams.get("v");
+            if (urlVer && urlVer !== APP_BUILD_VER && sessionStorage.getItem("fk_urlver_synced") !== APP_BUILD_VER) {
+              sessionStorage.setItem("fk_urlver_synced", APP_BUILD_VER);
+              u.searchParams.set("v", APP_BUILD_VER);
+              window.location.replace(u.toString());
+            }
+          }
+        })
+        .catch(() => {});
+    } catch (e) {}
+  }
+  checkLiveVersion();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkLiveVersion();
+  });
+})();
+
+// --- 7. OFFLINE (PWA + Service Worker) ---
+function setOfflineStatus(text, ready) {
+  const el = document.getElementById("offlineStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle("ready", !!ready);
+}
+
+let offlineWatchTimer = null;
+
+async function watchOfflineCache() {
+  clearTimeout(offlineWatchTimer);
+  let tries = 0;
+  const tick = async () => {
+    tries++;
+    let done = false;
+    try {
+      const names = await caches.keys();
+      const name = names.filter(n => n.startsWith("fukuoka-practice-")).sort().pop();
+      if (!name) {
+        setOfflineStatus("⏳ 저장 준비 중…", false);
+      } else {
+        const cache = await caches.open(name);
+        const keys = await cache.keys();
+        const audioCount = keys.filter(r => new URL(r.url).pathname.includes("/audio/")).length;
+        if (audioCount >= 41) {
+          setOfflineStatus(`✅ 오프라인 준비 완료 · 음원 ${audioCount}개`, true);
+          done = true;
+        } else {
+          setOfflineStatus(`⏳ 음원 저장 중… ${audioCount}/41`, false);
+        }
+      }
+    } catch (e) {}
+    if (done) return;
+    if (tries < 40) {
+      offlineWatchTimer = setTimeout(tick, 2500);
+    } else {
+      setOfflineStatus("⏳ 저장이 끝나지 않았어요 · 새로고침해 주세요", false);
+    }
+  };
+  tick();
+}
+
+// 🧪 미리보기판: 서비스 워커를 새로 등록하지 않습니다 (루트 v12 캐시와 섞이지 않게).
+setOfflineStatus("🧪 미리보기판 · 오프라인 저장은 실서버 v12에서 그대로 씁니다", false);
+</script>
+<div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="notice-card">
+    <h2 class="notice-title" id="noticeTitle">📢 업데이트 안내</h2>
+    <ul class="notice-list">
+      <li><strong>전체 (39)</strong> — '전체' 탭에서 기본회화 24문장과 생활 일본어 15문장을 한 번에 봅니다. 진행률과 <strong>▶ 전체 이어 듣기</strong>도 39문장 기준입니다.</li>
+      <li><strong>듣기 퀴즈에 생활 일본어 추가</strong> — 이제 식당·편의점·길찾기 문장까지 39문장 전체에서 문제가 나옵니다.</li>
+    </ul>
+    <button class="notice-btn" id="noticeCloseBtn">확인</button>
+  </div>
+</div>
+<div class="install-overlay" id="installGuideOverlay" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+  <div class="install-card">
+    <h2 class="install-title" id="installGuideTitle">📲 홈 화면에 앱으로 추가</h2>
+    <p class="install-lead">
+      홈 화면에 넣어 두면 주소를 찾지 않아도 바로 열리고, 일본 현지에서 <strong>데이터·와이파이가 없어도</strong> 찬양 음원과 회화가 그대로 재생됩니다.
+    </p>
+    <div class="install-step" data-platform="kakao">
+      <div class="install-step-head">
+        <span>💬 카카오톡에서 열었을 때</span>
+        <span class="install-step-badge" hidden>지금 여기</span>
+      </div>
+      <p>오른쪽 아래(또는 위) <strong>⋮ / ⋯</strong> → <strong>다른 브라우저로 열기</strong>(Safari / Chrome)를 누른 뒤, 아래 방법으로 이어서 진행해 주세요.</p>
+    </div>
+    <div class="install-step" data-platform="ios">
+      <div class="install-step-head">
+        <span>🍎 아이폰 (Safari)</span>
+        <span class="install-step-badge" hidden>지금 이 기기</span>
+      </div>
+      <p>아래쪽 <strong>공유(□↑)</strong> → 목록에서 <strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong>를 누르면 끝.</p>
+    </div>
+    <div class="install-step" data-platform="android">
+      <div class="install-step-head">
+        <span>🤖 안드로이드 (Chrome)</span>
+        <span class="install-step-badge" hidden>지금 이 기기</span>
+      </div>
+      <p>오른쪽 위 <strong>⋮</strong> → <strong>홈 화면에 추가</strong>(또는 <strong>앱 설치</strong>) → <strong>설치</strong>를 누르면 끝.</p>
+    </div>
+    <button class="install-close-btn" id="installGuideCloseBtn" type="button">확인했어요</button>
+  </div>
+</div>
+</body>
+</html>
