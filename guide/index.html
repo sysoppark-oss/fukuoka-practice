@@ -5,125 +5,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b64f2">
 <title>후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)</title>
-<meta name="description" content="2027년 1월 18일~22일 후쿠오카 선교팀 구글 지도 위치 공유 안내. 한 화면에 한 단계씩, 큰 ‘다음’ 버튼만 누르면 끝납니다.">
+<meta name="description" content="2027년 1월 18일~22일 후쿠오카 선교팀 구글 지도 위치 공유 안내. 폰 화면 그림을 보며 한 단계씩 누르고, 구글 지도·주소록은 버튼으로 바로 엽니다.">
 <link rel="canonical" href="https://sysoppark-oss.github.io/fukuoka-practice/guide/">
 <link rel="icon" href="./icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="맑은물속교회 · 후쿠오카 선교팀">
 <meta property="og:title" content="후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)">
-<meta property="og:description" content="구글 지도로 5일 동안만 서로의 위치를 봅니다. 링크를 누르면 한 화면에 한 단계씩, 큰 ‘다음’ 버튼만 누르면 끝납니다.">
+<meta property="og:description" content="폰 화면 그림대로 한 단계씩 누르면 끝. 구글 지도·주소록 바로 열기 버튼도 들어 있습니다.">
 <meta property="og:url" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/">
 <meta property="og:image" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)">
-<meta name="twitter:description" content="한 화면에 한 단계씩. 큰 ‘다음’ 버튼만 누르면 끝.">
+<meta name="twitter:description" content="화면 그림을 보며 한 단계씩. 구글 지도·주소록 바로 열기.">
 <meta name="twitter:image" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/og.png">
 <style>
   :root{
     --blue:#1b64f2; --blue-dark:#1349b8; --ink:#101418; --muted:#5b6470;
     --line:#e3e7ee; --soft:#f3f6ff; --warn:#8a4b00; --warnbg:#fff6e5; --ok:#0b7a3b;
+    --red:#e11d48;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  h1,h2,p,li,.act,.tip,.note,.card,.k,.s{word-break:keep-all; overflow-wrap:break-word;}
+  h1,h2,p,li,.act,.tip,.note,.card,.k,.s,.action{word-break:keep-all; overflow-wrap:break-word;}
   html,body{margin:0; padding:0;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
-    color:var(--ink); background:#fff; font-size:20px; line-height:1.5;
+    color:var(--ink); background:#fff; font-size:20px; line-height:1.45;
     -webkit-text-size-adjust:100%; overflow:hidden;
   }
+  a{color:inherit;}
   .app{height:100vh; height:100dvh; display:flex; flex-direction:column;}
   header{flex:0 0 auto; border-bottom:1px solid var(--line); background:#fff;}
-  .brand{font-size:16px; color:var(--muted); padding:10px 20px 8px; letter-spacing:-.2px;}
+  .brand{font-size:15px; color:var(--muted); padding:8px 16px 6px; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .brand b{color:var(--blue);}
-  .bar{display:flex; align-items:center; justify-content:space-between; padding:0 12px 10px; gap:8px;}
+  .bar{display:flex; align-items:center; justify-content:space-between; padding:0 10px 5px; gap:8px;}
   .bar[hidden]{display:none;}
   .prog{
-    font-size:19px; font-weight:800; color:var(--blue); background:var(--soft);
-    padding:6px 14px; border-radius:999px; min-width:78px; text-align:center;
+    font-size:17px; font-weight:800; color:var(--blue); background:var(--soft);
+    padding:3px 12px; border-radius:999px; min-width:70px; text-align:center;
   }
   .linkbtn{
-    background:none; border:0; font:inherit; font-size:17px; color:var(--muted);
-    padding:10px 8px; text-decoration:underline; cursor:pointer;
+    background:none; border:0; font:inherit; font-size:16px; color:var(--muted);
+    padding:7px 8px; text-decoration:underline; cursor:pointer;
   }
-  main{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:18px 20px 28px;}
+  main{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 16px 18px;}
   footer{
     flex:0 0 auto; border-top:1px solid var(--line); background:#fff;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    display:flex; gap:10px; align-items:stretch;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    display:flex; gap:8px; align-items:stretch;
   }
   footer[hidden]{display:none;}
   .next{
-    flex:1 1 auto; min-height:78px; border:0; border-radius:18px; background:var(--blue);
-    color:#fff; font-family:inherit; font-size:27px; font-weight:900; letter-spacing:-.3px; padding:0 14px;
+    flex:1 1 auto; min-height:66px; border:0; border-radius:16px; background:var(--blue);
+    color:#fff; font-family:inherit; font-size:24px; font-weight:900; letter-spacing:-.3px; padding:0 12px;
     box-shadow:0 4px 0 var(--blue-dark); cursor:pointer;
   }
   .next:active{transform:translateY(2px); box-shadow:0 2px 0 var(--blue-dark);}
-  .next.ghost{background:#fff; color:var(--blue); border:2px solid var(--blue); box-shadow:none; font-size:21px;}
+  .next.ghost{background:#fff; color:var(--blue); border:2px solid var(--blue); box-shadow:none; font-size:20px;}
   .prevbtn{
-    flex:0 0 auto; min-width:92px; min-height:78px; border:2px solid var(--line); border-radius:18px;
-    background:#fff; color:var(--muted); font-family:inherit; font-size:18px; font-weight:700; cursor:pointer;
+    flex:0 0 auto; min-width:80px; min-height:66px; border:2px solid var(--line); border-radius:16px;
+    background:#fff; color:var(--muted); font-family:inherit; font-size:17px; font-weight:700; cursor:pointer;
   }
   .prevbtn[hidden]{display:none;}
 
   /* 표지 */
-  .eyebrow{font-size:17px; color:var(--blue); font-weight:800; letter-spacing:-.2px;}
-  h1{font-size:31px; line-height:1.26; margin:6px 0 8px; letter-spacing:-.8px;}
-  .dates{font-size:20px; font-weight:800; margin:0 0 10px; color:#2a323c;}
-  .lead{font-size:20px; line-height:1.45; margin:0 0 18px;}
+  .eyebrow{font-size:15px; color:var(--blue); font-weight:800; letter-spacing:-.2px;}
+  h1{font-size:29px; line-height:1.22; margin:4px 0 6px; letter-spacing:-.7px;}
+  .dates{font-size:18px; font-weight:800; margin:0 0 8px; color:#2a323c;}
+  .lead{font-size:18px; line-height:1.42; margin:0 0 12px;}
+  .lead b{color:#b91c1c;}
   .startbtn{
-    display:block; width:100%; border:0; border-radius:20px; background:var(--blue); color:#fff;
-    font-family:inherit; font-size:28px; font-weight:900; letter-spacing:-.4px;
-    padding:24px 20px; margin:6px 0 14px; box-shadow:0 5px 0 var(--blue-dark); cursor:pointer;
+    display:block; width:100%; border:0; border-radius:18px; background:var(--blue); color:#fff;
+    font-family:inherit; font-size:25px; font-weight:900; letter-spacing:-.4px;
+    padding:17px 16px; margin:2px 0 10px; box-shadow:0 5px 0 var(--blue-dark); cursor:pointer;
   }
   .startbtn:active{transform:translateY(2px); box-shadow:0 3px 0 var(--blue-dark);}
-  .startbtn small{display:block; font-size:16px; font-weight:600; opacity:.9; margin-top:6px; letter-spacing:0;}
+  .startbtn small{display:block; font-size:15px; font-weight:600; opacity:.9; margin-top:3px; letter-spacing:0;}
+  .prep{
+    border:2px solid #d8e4ff; border-radius:15px; padding:9px 10px 10px; margin:0 0 8px; background:#f8faff;
+  }
+  .prep-t{font-size:15px; color:#26303a; margin:0 0 7px; line-height:1.35;}
+  .prep-t b{color:var(--blue);}
   .note{
-    font-size:17px; line-height:1.4; background:var(--warnbg); color:var(--warn);
-    border-left:6px solid #f0b323; border-radius:10px; padding:11px 14px; margin:0 0 14px;
+    font-size:15px; line-height:1.38; background:var(--warnbg); color:var(--warn);
+    border-left:5px solid #f0b323; border-radius:10px; padding:8px 11px; margin:0 0 6px;
   }
   .note b{color:#6b3a00;}
-  .mini{font-size:16px; color:var(--muted); text-align:center; margin:16px 0 0; line-height:1.7;}
+  .mini{font-size:14px; color:var(--muted); text-align:center; margin:8px 0 0; line-height:1.55;}
   .mini a{color:var(--blue);}
 
   /* 단계 */
   .stepwrap{display:flex; flex-direction:column; min-height:100%;}
-  .num{font-size:84px; font-weight:900; line-height:.95; color:var(--blue); letter-spacing:-3px; margin:2px 0 2px;}
-  .icon{font-size:52px; line-height:1.1; margin:0 0 4px;}
-  h2.step{font-size:29px; line-height:1.26; margin:6px 0 14px; letter-spacing:-.6px; font-weight:900;}
-  .act{font-size:24px; line-height:1.5; margin:0 0 16px; letter-spacing:-.3px;}
+  .step-head{display:flex; align-items:flex-start; gap:9px; margin-bottom:4px;}
+  .numbadge{
+    flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:21px; font-weight:900; margin-top:1px;
+  }
+  h2.step{font-size:23px; line-height:1.22; margin:2px 0 0; letter-spacing:-.5px; font-weight:900;}
+  .act{font-size:18px; line-height:1.38; margin:2px 0 7px; letter-spacing:-.2px; color:#25303b;}
   .act b{color:#0d3fa8; font-weight:900;}
-  .tip{font-size:19px; line-height:1.45; background:var(--soft); color:#17325f; border-radius:12px; padding:13px 15px; margin:0;}
+  .mockwrap{margin:3px 0 7px; display:flex; justify-content:center;}
+  .phone-svg{width:100%; max-width:326px; height:auto; display:block; filter:drop-shadow(0 7px 12px rgba(15,23,42,.13));}
+  .action{
+    display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:55px;
+    border-radius:15px; background:var(--blue); color:#fff; font-family:inherit;
+    font-size:21px; font-weight:900; text-decoration:none; letter-spacing:-.3px;
+    box-shadow:0 4px 0 var(--blue-dark); border:0; margin:2px 0 7px; padding:7px 10px; cursor:pointer;
+  }
+  .action:active{transform:translateY(2px); box-shadow:0 2px 0 var(--blue-dark);}
+  .action.secondary{background:#fff; color:var(--blue); border:2px solid var(--blue); box-shadow:none; font-size:18px; min-height:48px;}
+  .action.contacts{background:#0b7a3b; box-shadow:0 4px 0 #065c2b;}
+  .action.contacts:active{box-shadow:0 2px 0 #065c2b;}
+  .smalllink{
+    display:inline-flex; align-items:center; justify-content:center; align-self:center;
+    background:none; border:0; padding:5px 8px; margin:0 0 3px; font-family:inherit; font-size:15px;
+    color:var(--blue); text-decoration:underline; cursor:pointer;
+  }
+  .tip{font-size:15.5px; line-height:1.36; background:var(--soft); color:#17325f; border-radius:11px; padding:7px 10px; margin:0;}
   .tip b{font-weight:900;}
-  .spacer{flex:1 1 auto; min-height:8px;}
+  .tip.warn{background:var(--warnbg); color:var(--warn);}
+  .spacer{flex:1 1 auto; min-height:2px;}
 
   /* 완료 */
-  .done-badge{font-size:52px; line-height:1; margin:2px 0 4px;}
-  h2.done{font-size:29px; margin:0 0 10px; letter-spacing:-.6px;}
-  .checklist{list-style:none; padding:0; margin:0 0 14px;}
-  .checklist li{font-size:19px; line-height:1.42; padding:10px 0 10px 38px; position:relative; border-bottom:1px solid var(--line);}
-  .checklist li:before{content:"✔"; position:absolute; left:6px; top:11px; color:var(--ok); font-weight:900;}
-  .sect-h{font-size:20px; font-weight:900; margin:16px 0 8px; color:var(--blue);}
-  .card{background:#fafbfd; border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:19px; line-height:1.55;}
-  .card b{color:#111;}
+  .donewrap{display:flex; flex-direction:column; min-height:100%;}
+  .done-badge{font-size:32px; line-height:1; margin:0 0 2px;}
+  h2.done{font-size:25px; margin:0 0 3px; letter-spacing:-.5px;}
+  .done-lead{font-size:18px; margin:0 0 5px;}
+  .checklist{list-style:none; padding:0; margin:0 0 4px;}
+  .checklist li{font-size:15.5px; line-height:1.32; padding:3px 0 3px 24px; position:relative;}
+  .checklist li:before{content:"✔"; position:absolute; left:2px; top:4px; color:var(--ok); font-weight:900;}
+  .stopmark{font-size:17px; font-weight:900; color:#be123c; margin:2px 0 1px; text-align:center; letter-spacing:-.2px;}
+  .done-card{
+    background:#fff7f8; border:1.5px solid #ffd5de; border-radius:12px; padding:8px 10px;
+    font-size:15px; line-height:1.35; margin:4px 0 0; color:#5c1828;
+  }
+  .done-card b{color:#9f1239;}
 
   /* 안내·근거 */
-  .help h2{font-size:26px; margin:4px 0 12px;}
-  .help h3{font-size:20px; margin:20px 0 6px; color:var(--blue);}
-  .help p, .help li{font-size:18px; line-height:1.55;}
-  .help ul{padding-left:22px; margin:6px 0;}
+  .help h2{font-size:25px; margin:2px 0 8px;}
+  .help h3{font-size:19px; margin:14px 0 4px; color:var(--blue);}
+  .help p, .help li{font-size:16.5px; line-height:1.48;}
+  .help ul{padding-left:20px; margin:4px 0;}
   .help a{color:var(--blue); word-break:break-all;}
-  .help .fine{font-size:16px; color:var(--muted);}
+  .help .fine{font-size:14.5px; color:var(--muted);}
+  .help .fact{background:var(--soft); border-radius:10px; padding:8px 10px; margin:6px 0;}
+  .help .limit{background:var(--warnbg); color:var(--warn); border-radius:10px; padding:8px 10px; margin:6px 0;}
 
   @media (min-width:600px){
     body{background:#eef1f5;}
     .app{max-width:480px; margin:0 auto; box-shadow:0 0 0 1px var(--line), 0 8px 30px rgba(0,0,0,.08); background:#fff;}
   }
-
-  @media (max-height:640px){
-    .num{font-size:64px;} h2.step{font-size:25px;} .act{font-size:21px;}
+  @media (max-height:700px){
+    .brand{font-size:14px; padding-top:6px;}
+    main{padding-top:8px;}
+    .phone-svg{max-width:290px;}
+    h2.step{font-size:21px;}
+    .act{font-size:17px;}
+    .next,.prevbtn{min-height:58px;}
   }
 </style>
 </head>
@@ -150,26 +190,208 @@
   "use strict";
 
   var PRACTICE_URL = "https://sysoppark-oss.github.io/fukuoka-practice/";
+  var MAPS_URL = "https://maps.google.com/?hl=ko";
+  var CONTACTS_URL = "https://contacts.google.com/";
 
+  /* ---------- 폰 화면 그림(SVG) 공통 ---------- */
+  function phone(id, inner, label){
+    return '<svg class="phone-svg" viewBox="0 0 320 330" role="img" aria-label="' + label + '">' +
+      '<defs><clipPath id="' + id + '"><rect x="25" y="7" width="270" height="316" rx="24"/></clipPath></defs>' +
+      '<rect x="18" y="0" width="284" height="330" rx="34" fill="#14181f"/>' +
+      '<rect x="23" y="5" width="274" height="320" rx="29" fill="#dfe5ee"/>' +
+      '<rect x="25" y="7" width="270" height="316" rx="24" fill="#ffffff"/>' +
+      '<g clip-path="url(#' + id + ')">' + inner + '</g>' +
+      '<circle cx="160" cy="18" r="4" fill="#14181f"/>' +
+    '</svg>';
+  }
+
+  function redRing(cx, cy, r){
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#ffffff" stroke-width="9"/>' +
+           '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#e11d48" stroke-width="4.5"/>';
+  }
+
+  function redEllipse(cx, cy, rx, ry){
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="#ffffff" stroke-width="9"/>' +
+           '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="#e11d48" stroke-width="4.5"/>';
+  }
+
+  function finger(x, y, size, rotate){
+    var tr = 'translate(' + x + ' ' + y + ')' + (rotate ? ' rotate(' + rotate + ')' : '');
+    return '<text x="0" y="0" font-size="' + (size || 32) + '" text-anchor="middle" transform="' + tr + '">👆</text>';
+  }
+
+  function mapBase(){
+    return '<rect x="25" y="7" width="270" height="316" fill="#e9f0e6"/>' +
+      '<rect x="42" y="92" width="82" height="58" rx="7" fill="#d9ead4"/>' +
+      '<rect x="196" y="86" width="88" height="54" rx="7" fill="#d9ead4"/>' +
+      '<rect x="70" y="208" width="92" height="72" rx="8" fill="#d9ead4"/>' +
+      '<path d="M25 268 C86 250 118 236 166 226 C211 217 252 191 295 184" fill="none" stroke="#b9d7f5" stroke-width="15"/>' +
+      '<path d="M25 176 C86 158 142 163 194 141 C236 123 265 112 295 105" fill="none" stroke="#ffffff" stroke-width="11"/>' +
+      '<path d="M92 7 C104 77 123 142 145 196 C164 243 186 284 207 323" fill="none" stroke="#ffffff" stroke-width="12"/>' +
+      '<path d="M219 7 C208 76 204 137 213 200 C221 252 241 289 258 323" fill="none" stroke="#fff2bd" stroke-width="7"/>' +
+      '<path d="M25 128 C90 119 153 122 222 104 C251 97 276 88 295 82" fill="none" stroke="#f6f8f7" stroke-width="7"/>' +
+      '<path d="M25 241 C88 226 132 205 183 192" fill="none" stroke="#fff2bd" stroke-width="6"/>';
+  }
+
+  function mapsTopBar(){
+    return '<rect x="36" y="38" width="212" height="34" rx="17" fill="#ffffff" stroke="#d8dee8"/>' +
+      '<path d="M48 50 H60 M48 55 H60 M48 60 H60" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<text x="69" y="60" font-size="11.5" fill="#5f6368">Google 지도 검색</text>' +
+      '<circle cx="272" cy="55" r="17" fill="#1a73e8"/>' +
+      '<text x="272" y="60.5" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">나</text>';
+  }
+
+  function svgMapHome(id, label, ringProfile){
+    var inner = mapBase() + mapsTopBar() +
+      '<rect x="42" y="245" width="44" height="44" rx="12" fill="#ffffff" stroke="#d8dee8"/>' +
+      '<path d="M64 257 L64 277 M54 267 L64 257 L74 267" fill="none" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="159" cy="194" r="7" fill="#1a73e8" stroke="#ffffff" stroke-width="3"/>' +
+      (ringProfile ? redRing(272, 55, 24) + finger(250, 103, 33) : '') +
+      '<rect x="38" y="84" width="128" height="25" rx="12.5" fill="#ffffff" fill-opacity=".96" stroke="#d8dee8"/>' +
+      '<text x="102" y="100.5" font-size="10.5" font-weight="800" fill="#1a73e8" text-anchor="middle">' +
+        (ringProfile ? '앱을 열면 오른쪽 위' : '지도 앱 첫 화면') + '</text>';
+    return phone(id, inner, label);
+  }
+
+  function svgProfileMenu(){
+    var inner = mapBase() +
+      '<rect x="25" y="7" width="270" height="316" fill="#0f172a" fill-opacity=".18"/>' +
+      '<path d="M25 164 Q25 140 49 140 H271 Q295 140 295 164 V323 H25 Z" fill="#ffffff"/>' +
+      '<rect x="144" y="149" width="32" height="4" rx="2" fill="#d7dce5"/>' +
+      '<circle cx="52" cy="177" r="15" fill="#1a73e8"/>' +
+      '<text x="52" y="182" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">나</text>' +
+      '<text x="76" y="175" font-size="12" font-weight="800" fill="#202124">내 Google 계정</text>' +
+      '<text x="76" y="189" font-size="9.5" fill="#5f6368">로그인됨</text>' +
+      '<line x1="38" y1="201" x2="282" y2="201" stroke="#e7eaf0" stroke-width="1"/>' +
+      '<rect x="38" y="209" width="244" height="40" rx="11" fill="#eef4ff"/>' +
+      '<circle cx="58" cy="229" r="9" fill="#1a73e8"/>' +
+      '<path d="M54 229 L57 232 L63 225" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="77" y="234.5" font-size="15" font-weight="900" fill="#0d47c4">위치 공유</text>' +
+      redEllipse(127, 229, 78, 25) + finger(247, 286, 31) +
+      '<text x="47" y="278" font-size="11.5" fill="#9aa2ad">타임라인</text>' +
+      '<text x="47" y="305" font-size="11.5" fill="#9aa2ad">설정</text>';
+    return phone('p3', inner, '구글 지도 프로필 메뉴에서 위치 공유를 누르는 위치');
+  }
+
+  function svgLocationShare(){
+    var inner = mapBase() +
+      '<rect x="25" y="7" width="270" height="316" fill="#0f172a" fill-opacity=".10"/>' +
+      '<rect x="25" y="7" width="270" height="66" fill="#ffffff"/>' +
+      '<path d="M48 43 L40 51 L48 59" fill="none" stroke="#3c4652" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="58" y="56" font-size="16" font-weight="900" fill="#202124">위치 공유</text>' +
+      '<path d="M40 110 Q40 88 62 88 H258 Q280 88 280 110 V323 H40 Z" fill="#ffffff" transform="translate(-15 0)"/>' +
+      '<rect x="144" y="100" width="32" height="4" rx="2" fill="#d7dce5"/>' +
+      '<text x="160" y="139" font-size="11" fill="#5f6368" text-anchor="middle">내 위치를 공유 중인 사람이 없습니다</text>' +
+      '<rect x="76" y="230" width="168" height="50" rx="25" fill="#1a73e8"/>' +
+      '<text x="160" y="261.5" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">＋ 새 공유</text>' +
+      redEllipse(160, 255, 94, 32) + finger(103, 314, 32);
+    return phone('p4', inner, '위치 공유 화면에서 파란 새 공유 버튼을 누르는 위치');
+  }
+
+  function svgDuration(){
+    var inner = mapBase() +
+      '<rect x="25" y="7" width="270" height="316" fill="#0f172a" fill-opacity=".20"/>' +
+      '<rect x="28" y="87" width="264" height="226" rx="20" fill="#ffffff" stroke="#d8dee8" stroke-width="1.5"/>' +
+      '<text x="47" y="116" font-size="12.5" font-weight="900" fill="#202124">내 실시간 위치 공유</text>' +
+      '<rect x="40" y="130" width="240" height="40" rx="11" fill="#f6f8fb"/>' +
+      '<text x="60" y="155" font-size="12.5" fill="#5f6368">1시간</text>' +
+      '<circle cx="233" cy="150" r="11" fill="#ffffff" stroke="#c8d0db"/>' +
+      '<text x="233" y="154.5" font-size="15" fill="#5f6368" text-anchor="middle">−</text>' +
+      '<circle cx="261" cy="150" r="11" fill="#ffffff" stroke="#c8d0db"/>' +
+      '<text x="261" y="154.5" font-size="15" fill="#5f6368" text-anchor="middle">＋</text>' +
+      '<rect x="40" y="181" width="240" height="54" rx="11" fill="#eef4ff"/>' +
+      '<circle cx="59" cy="208" r="8" fill="#ffffff" stroke="#1a73e8" stroke-width="2.5"/>' +
+      '<text x="78" y="213" font-size="11.2" font-weight="900" fill="#0d47c4">이 기능을 사용 중지할 때까지</text>' +
+      redEllipse(160, 208, 124, 32) + finger(96, 290, 34) +
+      '<text x="160" y="256" font-size="10.5" fill="#7a8491" text-anchor="middle">직접 끌 때까지 계속 공유</text>';
+    return phone('p5', inner, '위치 공유 기간 목록에서 이 기능을 사용 중지할 때까지를 고르는 위치');
+  }
+
+  function svgPickPerson(){
+    var inner = '<rect x="25" y="7" width="270" height="316" fill="#f9fbff"/>' +
+      '<path d="M49 49 L41 57 L49 65" fill="none" stroke="#3c4652" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="60" y="62" font-size="16" font-weight="900" fill="#202124">공유 대상</text>' +
+      '<text x="42" y="92" font-size="10.5" fill="#5f6368">함께 볼 사람을 고르세요</text>' +
+      '<rect x="38" y="107" width="244" height="58" rx="14" fill="#eef4ff" stroke="#bfd3ff" stroke-width="1.5"/>' +
+      '<circle cx="67" cy="136" r="18" fill="#0b8043"/>' +
+      '<text x="67" y="142" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">짝</text>' +
+      '<text x="94" y="132" font-size="12.5" font-weight="900" fill="#15213a">함께 갈 팀원</text>' +
+      '<text x="94" y="148" font-size="9.5" fill="#5f6368">Gmail 주소가 주소록에 있음</text>' +
+      '<circle cx="256" cy="136" r="11" fill="#1a73e8"/>' +
+      '<path d="M251 136 L255 140 L262 132" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="38" y="174" width="244" height="48" rx="13" fill="#ffffff" stroke="#e3e7ee"/>' +
+      '<circle cx="67" cy="198" r="15" fill="#c5ccd6"/>' +
+      '<text x="67" y="203" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">팀</text>' +
+      '<text x="94" y="203" font-size="11.5" fill="#7b8491">다른 팀원</text>' +
+      '<rect x="40" y="246" width="240" height="50" rx="25" fill="#1a73e8"/>' +
+      '<text x="160" y="278" font-size="16.5" font-weight="900" fill="#ffffff" text-anchor="middle">공유</text>' +
+      redEllipse(160, 270, 130, 32) + finger(95, 314, 33);
+    return phone('p6', inner, '공유할 상대를 고른 뒤 파란 공유 버튼을 누르는 위치');
+  }
+
+  function svgStop(){
+    var inner = '<rect x="25" y="7" width="270" height="316" fill="#f9fbff"/>' +
+      '<path d="M49 49 L41 57 L49 65" fill="none" stroke="#3c4652" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<text x="60" y="62" font-size="16" font-weight="900" fill="#202124">위치 공유</text>' +
+      '<text x="42" y="94" font-size="10.5" fill="#5f6368">내 위치를 공유 중</text>' +
+      '<rect x="38" y="107" width="244" height="69" rx="14" fill="#ffffff" stroke="#e1e6ee"/>' +
+      '<circle cx="67" cy="136" r="18" fill="#1a73e8"/>' +
+      '<text x="67" y="142" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">짝</text>' +
+      '<text x="94" y="133" font-size="12.5" font-weight="900" fill="#15213a">함께 갈 팀원</text>' +
+      '<text x="94" y="149" font-size="9.5" fill="#5f6368">내 위치를 보고 있음</text>' +
+      '<rect x="96" y="188" width="128" height="24" rx="12" fill="#fff1f2"/>' +
+      '<text x="160" y="204.5" font-size="10.5" font-weight="900" fill="#be123c" text-anchor="middle">1월 23일에 누르기</text>' +
+      '<rect x="95" y="222" width="130" height="48" rx="24" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>' +
+      '<text x="160" y="252.5" font-size="17" font-weight="900" fill="#e11d48" text-anchor="middle">중지</text>' +
+      redEllipse(160, 246, 84, 32) + finger(160, 311, 34);
+    return phone('p7', inner, '위치 공유를 끌 때 상대 옆의 중지 버튼을 누르는 위치');
+  }
+
+  /* ---------- 단계 데이터 ---------- */
   var STEPS = [
-    { icon:"🗺️", title:"구글 지도 앱을 엽니다",
-      act:"휴대폰에서 <b>지도(Google Maps)</b> 앱을 여세요.",
-      tip:"<b>구글 계정 로그인이 필요합니다.</b> 출국 전에 집에서 미리 로그인해 두세요." },
-    { icon:"👤", title:"오른쪽 위 동그란 내 사진을 누릅니다",
-      act:"지도 화면 <b>오른쪽 위</b>의 동그란 사진을 누르세요.",
-      tip:"사진이 없으면 내 이름 첫 글자가 든 동그라미가 보입니다." },
-    { icon:"📋", title:"목록에서 ‘위치 공유’를 누릅니다",
-      act:"사진을 누르면 열리는 목록에서 <b>위치 공유</b>를 찾아 누르세요.",
-      tip:"목록이 길면 조금 내려가면 있습니다." },
-    { icon:"➕", title:"‘새 공유’를 누릅니다",
-      act:"지도 아래쪽에 뜬 <b>새 공유</b>를 누르세요.",
-      tip:"" },
-    { icon:"⏱️", title:"‘중지할 때까지’를 고릅니다",
-      act:"기간 칸을 눌러 맨 끝의 <b>이 기능을 사용 중지할 때까지</b>를 고르세요.",
-      tip:"시간으로 정하는 방식은 최대 24시간(하루)이라 5일을 덮지 못합니다. 그래서 이것을 고르세요." },
-    { icon:"🤝", title:"함께 볼 사람을 고르고 ‘공유’",
-      act:"목록에서 함께 볼 <b>짝</b>을 고른 뒤 <b>공유</b>를 누르세요.",
-      tip:"상대의 Gmail 주소가 내 구글 주소록에 있어야 목록에 나옵니다." }
+    {
+      title: "구글 지도 앱을 엽니다",
+      act: "아래 <b>파란 버튼</b>을 눌러 지도 앱을 여세요.",
+      mock: function(){ return svgMapHome('p1', '구글 지도 첫 화면. 오른쪽 위에 동그란 프로필이 있습니다.', true); },
+      action: '<a class="action" href="' + MAPS_URL + '" target="_blank" rel="noopener">🗺️ 구글 지도 앱 바로 열기</a>',
+      tip: "<b>구글 계정 로그인</b>이 필요합니다. 출국 전에 집에서 미리 로그인해 두세요."
+    },
+    {
+      title: "오른쪽 위 내 사진을 누릅니다",
+      act: "지도 화면 <b>맨 오른쪽 위</b>의 동그란 내 사진을 누르세요.",
+      mock: function(){ return svgMapHome('p2', '구글 지도 오른쪽 위 동그란 프로필을 빨간 동그라미로 표시한 그림.', true); },
+      action: '<a class="action secondary" href="' + MAPS_URL + '" target="_blank" rel="noopener">🗺️ 구글 지도 앱 열기</a>',
+      tip: "사진이 없으면 내 이름 첫 글자가 든 동그라미가 보입니다."
+    },
+    {
+      title: "‘위치 공유’를 누릅니다",
+      act: "프로필을 누르면 열리는 메뉴에서 <b>위치 공유</b>를 누르세요.",
+      mock: svgProfileMenu,
+      action: '<a class="smalllink" href="' + MAPS_URL + '" target="_blank" rel="noopener">↗ 구글 지도 앱으로 돌아가기</a>',
+      tip: "목록이 길면 조금 내려가며 <b>위치 공유</b>를 찾으면 됩니다."
+    },
+    {
+      title: "‘새 공유’를 누릅니다",
+      act: "위치 공유 화면 <b>아래쪽 파란 버튼</b>을 누르세요.",
+      mock: svgLocationShare,
+      action: '<a class="smalllink" href="' + MAPS_URL + '" target="_blank" rel="noopener">↗ 구글 지도 앱으로 돌아가기</a>',
+      tip: "파란 <b>‘＋ 새 공유’</b> 버튼을 찾으세요."
+    },
+    {
+      title: "‘이 기능을 사용 중지할 때까지’를 고릅니다",
+      act: "기간 목록에서 <b>‘이 기능을 사용 중지할 때까지’</b>를 누르세요.",
+      mock: svgDuration,
+      action: '<a class="smalllink" href="' + MAPS_URL + '" target="_blank" rel="noopener">↗ 구글 지도 앱으로 돌아가기</a>',
+      tip: "시간 지정은 최대 24시간이라 5일을 덮지 못합니다. <b>이 항목</b>을 골라야 22일까지 계속됩니다."
+    },
+    {
+      title: "상대를 고르고 ‘공유’를 누릅니다",
+      act: "함께 볼 사람을 누른 뒤 <b>파란 ‘공유’</b>를 누르세요.",
+      mock: svgPickPerson,
+      action: '<a class="action contacts" href="' + CONTACTS_URL + '" target="_blank" rel="noopener">👤 구글 주소록 바로 열기</a>' +
+              '<a class="smalllink" href="' + MAPS_URL + '" target="_blank" rel="noopener">↗ 구글 지도 앱 열기</a>',
+      tip: "상대 Gmail 주소가 <b>내 구글 주소록</b>에 있어야 목록에 나옵니다. 목록에 없으면 먼저 주소록에 추가하세요."
+    }
   ];
 
   var state = { screen:"cover", idx:0 };
@@ -192,10 +414,14 @@
         '<div class="eyebrow">더열방교회와 함께 가는 맑은물속교회</div>' +
         '<h1>후쿠오카 선교팀<br>위치 공유 안내</h1>' +
         '<p class="dates">2027년 1월 18일 ~ 22일 · 4박 5일</p>' +
-        '<p class="lead">구글 지도로 이 5일 동안만<br>서로의 위치를 봅니다.<br>23일에는 <b>꼭 꺼 주세요</b>.</p>' +
-        '<button class="startbtn" type="button" id="startBtn">구글 지도로 시작하기 ▶' +
-          '<small>6단계 · 한 화면에 한 동작</small>' +
+        '<p class="lead">구글 지도로 이 5일 동안만 서로의 위치를 봅니다. <b>23일에는 꼭 끄세요.</b></p>' +
+        '<button class="startbtn" type="button" id="startBtn">화면 그림 보며 시작하기 ▶' +
+          '<small>6단계 · 누를 곳을 그림으로 표시</small>' +
         '</button>' +
+        '<div class="prep">' +
+          '<div class="prep-t"><b>미리 준비</b> · 상대 Gmail 주소를 구글 주소록에 추가</div>' +
+          '<a class="action contacts" href="' + CONTACTS_URL + '" target="_blank" rel="noopener">👤 구글 주소록 바로 열기</a>' +
+        '</div>' +
         '<div class="note"><b>준비물은 두 가지뿐입니다.</b> 구글 지도 앱과 <b>구글 계정 로그인</b>. 출국 전에 집에서 미리 로그인해 두세요.</div>' +
         '<p class="mini">일본어·찬양 연습 앱 → <a href="' + PRACTICE_URL + '">fukuoka-practice</a><br>' +
         '<a href="#" data-go="help">안내·공식 근거 보기</a></p>' +
@@ -216,10 +442,11 @@
 
     main.innerHTML =
       '<div class="stepwrap">' +
-        '<div class="num">' + (state.idx + 1) + '</div>' +
-        '<div class="icon" aria-hidden="true">' + s.icon + '</div>' +
-        '<h2 class="step">' + s.title + '</h2>' +
+        '<div class="step-head"><div class="numbadge" aria-hidden="true">' + (state.idx + 1) + '</div>' +
+        '<h2 class="step">' + s.title + '</h2></div>' +
         '<p class="act">' + s.act + '</p>' +
+        '<div class="mockwrap">' + s.mock() + '</div>' +
+        (s.action || '') +
         (s.tip ? '<p class="tip">' + s.tip + '</p>' : '') +
         '<div class="spacer"></div>' +
       '</div>';
@@ -236,17 +463,17 @@
     nextBtn.textContent = "안내·근거 보기";
     switchBtn.textContent = "처음으로";
     main.innerHTML =
-      '<div>' +
+      '<div class="donewrap">' +
         '<div class="done-badge" aria-hidden="true">✅</div>' +
         '<h2 class="done">이제 끝났습니다</h2>' +
-        '<p class="act"><b>상대</b>가 보이면 켜진 것입니다.</p>' +
+        '<p class="done-lead"><b>상대</b>가 지도에 보이면 켜진 것입니다.</p>' +
         '<ul class="checklist">' +
-          '<li>상대가 안 보이면 서로 <b>공유</b>를 눌렀는지 확인하세요.</li>' +
-          '<li>화면이 꺼져 있어도 위치는 계속 갱신됩니다. (구글 지도 공식 안내)</li>' +
+          '<li>상대가 안 보이면 서로 <b>‘공유’</b>를 눌렀는지 확인하세요.</li>' +
           '<li>위치는 <b>동의한 사람에게만</b> 보입니다. 끄면 바로 사라집니다.</li>' +
         '</ul>' +
-        '<div class="sect-h">1월 23일, 귀국한 뒤에 꼭</div>' +
-        '<div class="card"><b>구글 지도 → 오른쪽 위 내 사진 →<br>위치 공유 → 상대 이름 → ‘중지’</b><br>23일에 한 번 더 확인해 주세요.</div>' +
+        '<div class="stopmark">1월 23일, 여기를 눌러 끄세요</div>' +
+        '<div class="mockwrap">' + svgStop() + '</div>' +
+        '<div class="done-card"><b>1월 23일</b> · 구글 지도 → 오른쪽 위 내 사진 → 위치 공유 → 상대 → <b>‘중지’</b></div>' +
       '</div>';
   }
 
@@ -261,23 +488,34 @@
     main.innerHTML =
       '<div class="help">' +
         '<h2>안내와 공식 근거</h2>' +
-        '<h3>기간</h3>' +
-        '<p>2027년 1월 18일(출발) ~ 22일(귀국), 4박 5일. 23일부터는 공유를 끕니다.</p>' +
-        '<h3>구글 지도 위치 공유</h3>' +
+        '<h3>바로 열기 버튼</h3>' +
+        '<div class="fact">' +
+          '<b>🗺️ 구글 지도 앱 열기</b> → <a href="' + MAPS_URL + '" target="_blank" rel="noopener">' + MAPS_URL + '</a><br>' +
+          '구글 지도 공식 주소입니다. 지도 앱이 설치되어 있으면 앱으로, 없으면 지도 웹으로 열립니다.<br>' +
+          '<b>👤 구글 주소록 열기</b> → <a href="' + CONTACTS_URL + '" target="_blank" rel="noopener">' + CONTACTS_URL + '</a><br>' +
+          '구글 주소록 웹 화면입니다. 구글 계정 로그인이 필요할 수 있습니다.' +
+        '</div>' +
+        '<div class="limit">' +
+          '<b>확인한 한계 — 위치 공유 화면으로 곧장 가는 공식 링크는 없습니다.</b><br>' +
+          '구글 공식 지도 URL 문서에는 지도·검색·길찾기·거리뷰만 있습니다. 그래서 이 페이지의 버튼은 <b>지도 앱까지만</b> 열고, 위치 공유 메뉴는 화면 그림을 보며 직접 누릅니다.' +
+        '</div>' +
+        '<h3>위치 공유 순서 (구글 고객센터 기준)</h3>' +
         '<ul>' +
-          '<li>시작: 프로필 사진 → <b>위치 공유</b> → <b>새 공유</b> → 기간 → 사람 → <b>공유</b>.</li>' +
-          '<li>기간: <b>‘이 기능을 사용 중지할 때까지’</b>를 고르면 직접 끌 때까지 계속됩니다. 시간으로 정하는 방식은 최대 24시간이라 5일을 덮지 못합니다.</li>' +
+          '<li>프로필 사진 또는 이니셜 → <b>위치 공유</b> → <b>새 공유</b></li>' +
+          '<li>기간: <b>‘이 기능을 사용 중지할 때까지’</b>를 고르면 직접 끌 때까지 계속됩니다. 시간 지정은 최대 24시간입니다.</li>' +
           '<li>상대의 <b>Gmail 계정</b>이 필요하고, 그 주소가 내 Google 주소록에 있어야 합니다.</li>' +
-          '<li>화면이 꺼져 있어도 상대는 내 최근 위치를 봅니다. 구글 도움말: “기기의 최근 위치(Google 앱을 사용하고 있지 않을 때도 확인 가능)”.</li>' +
           '<li>끝내기: 프로필 → 위치 공유 → 상대 → <b>중지</b>.</li>' +
         '</ul>' +
-        '<p class="fine">근거: Google 지도 고객센터 「내 실시간 위치를 다른 사용자에게 공유하기」 (Android·iOS 한국어 문서) — https://support.google.com/maps/answer/15437054</p>' +
-        '<h3>확인하지 못한 것 (추측하지 않았습니다)</h3>' +
+        '<h3>공식 근거</h3>' +
+        '<p class="fine">Google 지도 고객센터 「Google 지도에서 내 실시간 위치를 다른 사용자에게 공유하기」 (Android·iOS 한국어) — <a href="https://support.google.com/maps/answer/15437054?hl=ko" target="_blank" rel="noopener">support.google.com/maps/answer/15437054</a><br>' +
+        'Google Maps URLs 공식 문서 — <a href="https://developers.google.com/maps/documentation/urls/get-started" target="_blank" rel="noopener">developers.google.com/maps/documentation/urls/get-started</a></p>' +
+        '<h3>확인하지 못한 것</h3>' +
         '<ul>' +
-          '<li>기간 화면에 뜨는 항목의 <b>정확한 이름</b> — 앱 화면을 직접 보지 못했습니다. 구글 안내(도움말·android.com)로는 ‘시간 지정은 최대 1일, 또는 중지할 때까지’입니다.</li>' +
+          '<li>안드로이드·아이폰 <b>앱 버전에 따라</b> 메뉴 이름과 화면 배치가 조금 다를 수 있습니다. 버튼이나 문구가 다르면 비슷한 이름의 항목을 찾아 주세요. (폰 안의 실제 앱 화면을 직접 캡처해 확인하지는 못했습니다.)</li>' +
+          '<li>기간 선택 화면의 모든 시간 항목 이름 — 공식 도움말에 나온 <b>‘이 기능을 사용 중지할 때까지’</b> 기준으로 안내했습니다.</li>' +
         '</ul>' +
         '<h3>개인정보</h3>' +
-        '<p>위치는 본인이 동의한 사람에게만 보입니다. 공유를 끄면 상대 화면에서 즉시 사라집니다. 5일이 끝나면 반드시 꺼 주세요.</p>' +
+        '<p>위치는 본인이 동의한 사람에게만 보입니다. 공유를 끄면 상대 화면에서 바로 사라집니다. 5일이 끝나면 반드시 꺼 주세요.</p>' +
         '<p><a href="' + PRACTICE_URL + '">일본어·찬양 연습 앱 열기</a></p>' +
       '</div>';
   }
