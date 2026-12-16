@@ -115,6 +115,11 @@
   .help a{color:var(--blue); word-break:break-all;}
   .help .fine{font-size:16px; color:var(--muted);}
 
+  @media (min-width:600px){
+    body{background:#eef1f5;}
+    .app{max-width:480px; margin:0 auto; box-shadow:0 0 0 1px var(--line), 0 8px 30px rgba(0,0,0,.08); background:#fff;}
+  }
+
   @media (max-height:640px){
     .num{font-size:64px;} h2.step{font-size:25px;} .act{font-size:21px;}
   }
