@@ -53,6 +53,16 @@ git push origin main:gh-pages     # 배포 반영
 - `sw.js`: `CACHE_NAME` → `fukuoka-practice-20261216_v10`, `AUDIO_FILES` 24 → 39곡(음원 총 41개). index.html 오프라인 상태 표시도 41 기준.
 - 미니앱(`mini-apps/fukuoka-japanese/`)도 같은 화면·같은 음성을 씀(`audio/p25~p39.mp3` 복사 완료).
 
+## 2026-12-17 v11 — 서브탭 오른쪽 힌트 · 탭 색 통일 · 홈화면 추가 버튼 강조
+- 버전: `20261217_v11` (`version.json` · `APP_BUILD_VER` · `CACHE_NAME`), 업데이트 안내 키 `fk_notice_20261217_v11`.
+- 일본어 연습 서브탭(`.subtabs-wrap`)에 **오른쪽 끝 페이드 + 둥근 `›` 버튼**(`#subtabsArrow`) 추가.
+  - `has-more` 클래스로 표시. `scroll`·`resize`·`orientationchange`·첫 로딩(60ms·520ms·load·fonts.ready)에서 재계산.
+  - 버튼을 누르면 `scrollBy`(뷰포트의 72%, 최소 180px)로 부드럽게 넘기고, 오른쪽 끝(남은 거리 8px 이하)에선 자동으로 숨긴다.
+- 생활 일본어 탭의 별도 금색 스타일(`.tab.tab-life`)을 없애 일반 `.tab` / `.tab.active`와 색을 통일.
+- 상단·하단 `📲 홈 화면에 앱으로 추가` 버튼을 오렌지~코랄 그라데이션 + `오프라인 필수` 배지 + 그림자/펄스로 강조(다크모드도 흰 글자 유지).
+- `currentCat` 기본값을 항상 `all`(전체)로 — 지난번 선택(sessionStorage `fk_cat`)은 더 이상 복원하지 않음.
+- 검증: 390×844 Playwright 스크린샷 `reports/fukuoka_v11/` (`01`~`11`), `?v=3` → `?v=20261217_v11` 자동 전환 확인.
+
 ## 2026-12-16 — guide/ : 팀 위치 공유 안내 (별도 페이지)
 - URL: https://sysoppark-oss.github.io/fukuoka-practice/guide/
 - 원본: `work_gh_team_guide/` (index.html, make_images.py → og.png·icon-*.png). 고칠 때는 원본을 고쳐 `guide/` 로 복사 후 main·gh-pages 둘 다 푸시.

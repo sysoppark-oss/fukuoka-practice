@@ -12,8 +12,8 @@
 
 <!-- 📱 홈 화면에 추가(PWA) -->
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" href="icon-192.png?v=20261216_v10" />
-<link rel="apple-touch-icon" href="icon-192.png?v=20261216_v10" />
+<link rel="icon" href="icon-192.png?v=20261217_v11" />
+<link rel="apple-touch-icon" href="icon-192.png?v=20261217_v11" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="후쿠오카 연습" />
 
@@ -331,40 +331,60 @@
   }
   .offline-tip strong { color: var(--ink); }
 
-  /* 📲 홈 화면에 앱으로 추가 버튼 */
+  /* 📲 홈 화면에 앱으로 추가 버튼 — 탭과 구분되는 강조 색(따뜻한 오렌지~코랄) */
   .install-bar { margin-bottom: 12px; }
   .install-bar[hidden] { display: none; }
   .install-btn {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 8px;
     width: 100%;
-    border: 1.5px solid var(--accent);
-    border-radius: 14px;
-    background: var(--accent);
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff9a3d 0%, #f2603a 52%, #dc3f24 100%);
     color: #ffffff;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 800;
-    padding: 12px 14px;
+    letter-spacing: -0.01em;
+    padding: 13px 14px;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(45, 90, 158, 0.22);
+    text-shadow: 0 1px 2px rgba(120, 32, 12, 0.35);
+    box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34);
+    animation: install-pulse 2.6s ease-in-out infinite;
+  }
+  .install-btn .install-label { white-space: nowrap; }
+  .install-btn .install-badge {
+    flex-shrink: 0;
+    background: #ffffff;
+    color: #c0321a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-shadow: none;
+    box-shadow: 0 1px 3px rgba(120, 32, 12, 0.25);
   }
   .install-btn[hidden] { display: none; }
-  .install-btn:active { transform: translateY(1px); }
-  .install-btn.subtle {
-    width: auto;
-    margin-top: 10px;
-    padding: 10px 14px;
-    font-size: 13px;
-    background: var(--accent-soft);
-    border-color: var(--accent-soft);
-    color: var(--accent);
-    box-shadow: none;
+  .install-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b8341b, 0 4px 12px rgba(220, 63, 36, 0.3);
   }
-  @media (prefers-color-scheme: dark) {
-    .install-btn { color: #0c1524; }
+  @keyframes install-pulse {
+    0%, 100% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 0 rgba(242, 96, 58, 0.5); }
+    55% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 8px rgba(242, 96, 58, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install-btn { animation: none; }
+  }
+  /* 하단 카드 안 버튼도 같은 강조 색 — 조금 작게 */
+  .install-btn.subtle {
+    margin-top: 12px;
+    padding: 12px 12px;
+    font-size: 14.5px;
   }
 
   /* Progress & Speed for Conversation */
@@ -449,6 +469,7 @@
 
   /* Sub Tabs */
   .subtabs-wrap {
+    position: relative;
     margin: 10px 0 12px;
     min-width: 0;
   }
@@ -458,8 +479,68 @@
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
   .subtabs::-webkit-scrollbar { display: none; }
+  /* 오른쪽에 메뉴가 더 있다는 힌트 — 오른쪽 끝 페이드 */
+  .subtabs-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 4px;
+    width: 46px;
+    border-radius: 0 999px 999px 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    background: linear-gradient(90deg, rgba(246, 247, 251, 0) 0%, var(--bg) 74%);
+    z-index: 1;
+  }
+  .subtabs-wrap.has-more::after { opacity: 1; }
+  /* 오른쪽에 메뉴가 더 있다는 힌트 — 둥근 › 버튼 */
+  .subtabs-arrow {
+    position: absolute;
+    top: 1px;
+    right: -1px;
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 2px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(45, 90, 158, 0.38), 0 0 0 3px var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+    z-index: 2;
+  }
+  .subtabs-wrap.has-more .subtabs-arrow {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: subtabs-nudge 1.5s ease-in-out infinite;
+  }
+  @keyframes subtabs-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .subtabs-wrap.has-more .subtabs-arrow { animation: none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .subtabs-arrow { color: #0e1624; }
+  }
   .tab {
     flex: 0 0 auto;
     border: 1px solid var(--border);
@@ -835,17 +916,7 @@
     cursor: pointer;
   }
 
-  /* 🍱 생활 일본어 탭 */
-  .tab.tab-life {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: var(--gold-soft);
-  }
-  .tab.tab-life.active {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #ffffff;
-  }
+  /* 🍱 생활 일본어 탭 — v11부터 별도 금색 없이 일반 .tab / .tab.active 와 같은 색을 씁니다 */
 
   /* 🎴 보여주기(대화판) 버튼 */
   .btn-show {
@@ -994,7 +1065,10 @@
   </div>
   <!-- 📲 홈 화면에 앱으로 추가 (탭 바 위 상시 노출) -->
   <div class="install-bar" id="installBar">
-    <button class="install-btn" id="installBtnTop" type="button">📲 홈 화면에 앱으로 추가</button>
+    <button class="install-btn" id="installBtnTop" type="button">
+      <span class="install-label">📲 홈 화면에 앱으로 추가</span>
+      <span class="install-badge">오프라인 필수</span>
+    </button>
   </div>
 
   <!-- Top Major Navigation Bar -->
@@ -1034,6 +1108,7 @@
   <!-- Subtabs (for conversation categories or quiz) -->
   <div class="subtabs-wrap" id="subtabsWrap">
     <div class="subtabs" id="subtabs"></div>
+    <button class="subtabs-arrow" id="subtabsArrow" type="button" aria-label="다음 메뉴 더 보기">›</button>
   </div>
 
   <!-- Main Content Grid -->
@@ -1050,7 +1125,10 @@
       · 안드로이드: Chrome 오른쪽 위 <strong>⋮ → 홈 화면에 추가</strong><br />
       · 아이폰: 사파리 <strong>공유 → 홈 화면에 추가</strong>
     </p>
-    <button class="install-btn subtle" id="installBtnCard" type="button">📲 홈 화면에 앱으로 추가</button>
+    <button class="install-btn subtle" id="installBtnCard" type="button">
+      <span class="install-label">📲 홈 화면에 앱으로 추가</span>
+      <span class="install-badge">오프라인 필수</span>
+    </button>
   </section>
 
   <p class="note-small" id="footerNote">※ 일본어 발음은 한국어로 표기한 참고용이며, 실제 억양과 조금 다를 수 있습니다.</p>
@@ -1205,7 +1283,8 @@ const SONG_CB = {
 
 // --- 2. APP STATE ---
 let currentMode = sessionStorage.getItem("fk_mode") || "talk";
-let currentCat = sessionStorage.getItem("fk_cat") || "all";
+// 시작 화면은 항상 '전체' — 지난번에 고른 탭이 남아 있어도 첫 화면은 전체부터 보여 줍니다.
+let currentCat = "all";
 let playbackRate = 1.0;
 let songPlaybackRate = 1.0;
 
@@ -1765,18 +1844,21 @@ function renderSubtabs() {
   const subtabs = document.getElementById("subtabs");
   if (currentMode !== "talk") {
     wrap.style.display = "none";
+    wrap.classList.remove("has-more");
     return;
   }
   wrap.style.display = "block";
   subtabs.innerHTML = `
     <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (24)</button>
-    <button class="tab tab-life ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
+    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
     <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
     <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
     <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
     <button class="tab ${currentCat === 'gospel' ? 'active' : ''}" data-cat="gospel">4. 복음 전하기</button>
     <button class="tab quiz-tab ${currentCat === 'quiz' ? 'active' : ''}" data-cat="quiz">🎯 듣기 퀴즈</button>
   `;
+  // 새 목록이 그려진 뒤 오른쪽 메뉴 힌트를 다시 계산합니다.
+  requestAnimationFrame(updateSubtabsHint);
 }
 
 function renderMain() {
@@ -1970,9 +2052,43 @@ document.getElementById("subtabs").addEventListener("click", e => {
   if (!tab) return;
   stopAllAudio();
   currentCat = tab.dataset.cat;
-  sessionStorage.setItem("fk_cat", currentCat);
   render();
 });
+
+// 🔎 서브탭 오른쪽 메뉴 힌트 (오른쪽 끝 페이드 + › 버튼)
+function updateSubtabsHint() {
+  const wrap = document.getElementById("subtabsWrap");
+  const subtabs = document.getElementById("subtabs");
+  if (!wrap || !subtabs) return;
+  const remaining = subtabs.scrollWidth - subtabs.clientWidth - subtabs.scrollLeft;
+  // 오른쪽에 아직 넘길 메뉴가 있으면 힌트를 보이고, 끝까지 오면 사라집니다.
+  wrap.classList.toggle("has-more", remaining > 8);
+}
+
+function scrollSubtabsNext() {
+  const subtabs = document.getElementById("subtabs");
+  if (!subtabs) return;
+  subtabs.scrollBy({
+    left: Math.max(180, Math.round(subtabs.clientWidth * 0.72)),
+    behavior: "smooth"
+  });
+}
+
+(function initSubtabsHint() {
+  const subtabs = document.getElementById("subtabs");
+  const arrow = document.getElementById("subtabsArrow");
+  if (arrow) arrow.addEventListener("click", scrollSubtabsNext);
+  if (subtabs) subtabs.addEventListener("scroll", updateSubtabsHint, { passive: true });
+  window.addEventListener("resize", updateSubtabsHint);
+  window.addEventListener("orientationchange", () => setTimeout(updateSubtabsHint, 260));
+  // 첫 로딩·글꼴 적용 뒤에도 다시 확인 (탭 너비가 늦게 정해지는 경우)
+  setTimeout(updateSubtabsHint, 60);
+  setTimeout(updateSubtabsHint, 520);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(updateSubtabsHint).catch(() => {});
+  }
+  window.addEventListener("load", updateSubtabsHint);
+})();
 
 // Song Player Controls
 document.getElementById("songPlayBtn").onclick = toggleSongPlay;
@@ -2136,7 +2252,7 @@ if (document.readyState === "loading") {
 // Update Notice Modal (shown once per device for this update)
 // (markup sits after this script, so wait until the document is parsed)
 function initNoticeModal() {
-  const NOTICE_KEY = "fk_notice_20261216_v10";
+  const NOTICE_KEY = "fk_notice_20261217_v11";
   const overlay = document.getElementById("noticeOverlay");
   const closeBtn = document.getElementById("noticeCloseBtn");
   if (!overlay || !closeBtn) return;
@@ -2160,7 +2276,7 @@ if (document.readyState === "loading") {
 }
 
 // Auto version checker: reload immediately with new ?v= when server version changes
-const APP_BUILD_VER = "20261216_v10";
+const APP_BUILD_VER = "20261217_v11";
 (function autoUpdateCheck() {
   function checkLiveVersion() {
     try {
@@ -2257,8 +2373,8 @@ if ("serviceWorker" in navigator) {
   <div class="notice-card">
     <h2 class="notice-title" id="noticeTitle">📢 업데이트 안내</h2>
     <ul class="notice-list">
-      <li><strong>🍱 생활 일본어 (15문장)</strong> 탭이 새로 생겼습니다. 식당·카페·편의점·길찾기·약국에서 바로 쓰는 15문장을 원어민 발음으로 듣고 따라 해 보세요.</li>
-      <li><strong>🎴 큰 글씨 현장 대화판</strong> — 문장 카드의 <strong>🎴 보여주기</strong>를 누르면 큰 일본어 화면이 열립니다. 그대로 일본인에게 보여 주고 <strong>🔊 일본어로 들려주기</strong>를 누르면 돼요.</li>
+      <li><strong>오른쪽 › 메뉴 힌트</strong> — 일본어 탭이 화면 밖으로 이어집니다. 오른쪽 동그라미 <strong>›</strong> 버튼을 누르면 다음 탭으로 넘어가요.</li>
+      <li><strong>📲 홈 화면에 앱으로 추가</strong> 버튼을 찾기 쉽게 바꿨습니다. 지금 한 번만 눌러 두면 일본 현지에서 데이터 없이도 열립니다.</li>
     </ul>
     <button class="notice-btn" id="noticeCloseBtn">확인</button>
   </div>
