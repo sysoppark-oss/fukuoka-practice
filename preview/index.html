@@ -2332,11 +2332,11 @@ function renderSubtabs() {
   wrap.style.display = "block";
   subtabs.innerHTML = `
     <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (${ALL_PHRASES.length})</button>
-    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
     <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
     <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
     <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
     <button class="tab ${currentCat === 'gospel' ? 'active' : ''}" data-cat="gospel">4. 복음 전하기</button>
+    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">5. 생활 일본어 (15)</button>
     <button class="tab quiz-tab ${currentCat === 'quiz' ? 'active' : ''}" data-cat="quiz">🎯 듣기 퀴즈</button>
   `;
   // 새 목록이 그려진 뒤 오른쪽 메뉴 힌트를 다시 계산합니다.
