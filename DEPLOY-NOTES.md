@@ -63,6 +63,16 @@ git push origin main:gh-pages     # 배포 반영
 - `currentCat` 기본값을 항상 `all`(전체)로 — 지난번 선택(sessionStorage `fk_cat`)은 더 이상 복원하지 않음.
 - 검증: 390×844 Playwright 스크린샷 `reports/fukuoka_v11/` (`01`~`11`), `?v=3` → `?v=20261217_v11` 자동 전환 확인.
 
+## 2026-12-17 v12 — 전체 탭 39문장 통합 · 듣기 퀴즈 생활 일본어 추가
+- 버전: `20261217_v12` (`version.json` · `APP_BUILD_VER` · `CACHE_NAME`), 업데이트 안내 키 `fk_notice_20261217_v12`.
+- `ALL_PHRASES = [...TALK_PHRASES, ...LIFE_PHRASES]`(39문장) 추가.
+  - `'전체 (39)'` 탭에서 기본회화 24 + 생활 일본어 15가 순서대로 모두 보이고, 카드마다 카테고리 뱃지(인사·자기소개 / 🍽 식당·카페 …)가 그대로 붙는다.
+  - 진행률(`0 / 39 문장`)과 `▶ 전체 이어 듣기`, `🎴 보여주기` 넘김도 39문장 기준.
+  - `currentPhraseList()`는 `all`·`quiz`에서 `ALL_PHRASES`를 돌려준다. 개별 탭(생활 일본어 15 / 1~4장)은 그대로.
+- `🎯 듣기 퀴즈` 출제·오답 풀을 39문장 전체로 확장. 보기 4개는 뜻이 서로 겹치지 않도록 고른다(중복 뜻 제외).
+- 퀴즈 탭 위쪽 안내도 39문장 기준으로 바꿈. 모드 버튼 라벨 `🗣️ 기본회화 (24)` → `🗣️ 회화 연습 (39)`.
+- 검증: 로컬 file:// + 실서버 390×844 Playwright, `reports/fukuoka_v12/` · `reports/fukuoka_v12_local/`.
+
 ## 2026-12-16 — guide/ : 팀 위치 공유 안내 (별도 페이지)
 - URL: https://sysoppark-oss.github.io/fukuoka-practice/guide/
 - 원본: `work_gh_team_guide/` (index.html, make_images.py → og.png·icon-*.png). 고칠 때는 원본을 고쳐 `guide/` 로 복사 후 main·gh-pages 둘 다 푸시.
