@@ -1080,6 +1080,11 @@
     .mode-nav { flex-wrap: wrap; overflow-x: visible; }
     .mode-btn { flex: 1 1 calc(50% - 6px); font-size: 13px; padding: 9px 6px; }
   }
+  /* 🧪 미리보기판: 오프라인 안내 줄에서 상태 문구가 길어져도 제목이 세로로 짜부라지지 않게 */
+  @media (max-width: 460px) {
+    .offline-head { flex-wrap: wrap; row-gap: 4px; }
+    .offline-status { white-space: normal; flex-shrink: 1; }
+  }
 
   /* 🎙️ 통역기 화면 */
   .tr-wrap { display: grid; gap: 12px; }
@@ -2493,7 +2498,7 @@ async function watchOfflineCache() {
 }
 
 // 🧪 미리보기판: 서비스 워커를 새로 등록하지 않습니다 (루트 v12 캐시와 섞이지 않게).
-setOfflineStatus("🧪 미리보기판 · 오프라인 저장은 실서버 v12에서 그대로 씁니다", false);
+setOfflineStatus("🧪 미리보기판 · 오프라인 저장 없음", false);
 </script>
 <div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="notice-card">
