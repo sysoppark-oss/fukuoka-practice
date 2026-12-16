@@ -2220,11 +2220,13 @@ function renderGuide() {
     dayNav.scrollLeft = Math.max(0, activeChip.offsetLeft - (dayNav.clientWidth - activeChip.offsetWidth) / 2);
   }
   // 1~5일차 탭 오른쪽 `›` 화살표 힌트 — 일정·안내 탭을 열 때마다 다시 계산합니다.
-  const dayArrow = document.getElementById("dayTabsArrow");
+  // (재렌더 뒤에도 확실히 잡히도록 id 대신 그려진 요소를 직접 찾아 씀니다)
+  const dayWrap = main.querySelector(".daytabs-wrap");
+  const dayArrow = dayWrap ? dayWrap.querySelector(".daytabs-arrow") : null;
   if (dayArrow) dayArrow.onclick = scrollDayTabsNext;
-  if (dayNav) dayNav.addEventListener("scroll", updateDayTabsHint, { passive: true });
-  requestAnimationFrame(updateDayTabsHint);
-  setTimeout(updateDayTabsHint, 80);
+  if (dayNav) dayNav.addEventListener("scroll", () => updateDayTabsHint(dayWrap), { passive: true });
+  requestAnimationFrame(() => updateDayTabsHint(dayWrap));
+  setTimeout(() => updateDayTabsHint(dayWrap), 80);
   main.querySelectorAll(".check-item input").forEach(cb => {
     cb.onchange = () => {
       const st = loadPack();
@@ -2570,7 +2572,7 @@ function scrollSubtabsNext() {
 }
 
 function scrollDayTabsNext() {
-  const wrap = document.getElementById("daytabsWrap");
+  const wrap = document.querySelector(".daytabs-wrap");
   const dayNav = wrap && wrap.querySelector(".day-nav");
   if (!dayNav) return;
   dayNav.scrollBy({
@@ -2580,10 +2582,11 @@ function scrollDayTabsNext() {
 }
 
 // 📅 일정표 1~5일차 탭 오른쪽 날짜 힌트 (오른쪽 끝 페이드 + › 버튼)
-function updateDayTabsHint() {
-  const wrap = document.getElementById("daytabsWrap");
-  const dayNav = wrap && wrap.querySelector(".day-nav");
-  if (!wrap || !dayNav) return;
+function updateDayTabsHint(wrapEl) {
+  const wrap = wrapEl || document.querySelector(".daytabs-wrap");
+  if (!wrap) return;
+  const dayNav = wrap.querySelector(".day-nav");
+  if (!dayNav) return;
   const remaining = dayNav.scrollWidth - dayNav.clientWidth - dayNav.scrollLeft;
   wrap.classList.toggle("has-more", remaining > 8);
 }
