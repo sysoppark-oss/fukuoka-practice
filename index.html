@@ -12,8 +12,8 @@
 
 <!-- 📱 홈 화면에 추가(PWA) -->
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" href="icon-192.png?v=20261217_v12" />
-<link rel="apple-touch-icon" href="icon-192.png?v=20261217_v12" />
+<link rel="icon" href="icon-192.png?v=20261217_v13" />
+<link rel="apple-touch-icon" href="icon-192.png?v=20261217_v13" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="후쿠오카 연습" />
 
@@ -331,7 +331,7 @@
   }
   .offline-tip strong { color: var(--ink); }
 
-  /* 📲 홈 화면에 앱으로 추가 버튼 — 탭과 구분되는 강조 색(따뜻한 오렌지~코랄) */
+  /* 📲 홈 화면에 앱으로 추가 버튼 — 앱의 파스텔·네이비 톤에 맞춘 차분한 웜 테라코타 */
   .install-bar { margin-bottom: 12px; }
   .install-bar[hidden] { display: none; }
   .install-btn {
@@ -339,52 +339,51 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
     border: 0;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #ff9a3d 0%, #f2603a 52%, #dc3f24 100%);
+    border-radius: 11px;
+    background: linear-gradient(180deg, #d96b38 0%, #c45728 100%);
     color: #ffffff;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    padding: 13px 14px;
+    padding: 8px 12px;
     cursor: pointer;
-    text-shadow: 0 1px 2px rgba(120, 32, 12, 0.35);
-    box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34);
-    animation: install-pulse 2.6s ease-in-out infinite;
+    /* 펄스 애니메이션 없이 은은한 그림자로만 존재감을 줍니다 */
+    box-shadow: 0 2px 6px rgba(180, 76, 34, 0.22), 0 1px 2px rgba(27, 36, 52, 0.08);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
   }
   .install-btn .install-label { white-space: nowrap; }
   .install-btn .install-badge {
     flex-shrink: 0;
-    background: #ffffff;
-    color: #c0321a;
-    font-size: 11px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #b0471c;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    text-shadow: none;
-    box-shadow: 0 1px 3px rgba(120, 32, 12, 0.25);
+    box-shadow: 0 1px 2px rgba(120, 32, 12, 0.16);
   }
   .install-btn[hidden] { display: none; }
   .install-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #b8341b, 0 4px 12px rgba(220, 63, 36, 0.3);
+    background: #b94f24;
+    box-shadow: 0 1px 3px rgba(180, 76, 34, 0.24);
   }
-  @keyframes install-pulse {
-    0%, 100% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 0 rgba(242, 96, 58, 0.5); }
-    55% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 8px rgba(242, 96, 58, 0); }
+  @media (prefers-color-scheme: dark) {
+    .install-btn {
+      background: linear-gradient(180deg, #bd5f31 0%, #a04a22 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+    }
+    .install-btn .install-badge { background: rgba(255, 255, 255, 0.9); color: #8f3c17; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .install-btn { animation: none; }
-  }
-  /* 하단 카드 안 버튼도 같은 강조 색 — 조금 작게 */
+  /* 하단 카드 안 버튼도 같은 톤 — 한 단계 더 작게 */
   .install-btn.subtle {
     margin-top: 12px;
-    padding: 12px 12px;
-    font-size: 14.5px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
 
   /* Progress & Speed for Conversation */
@@ -1056,6 +1055,205 @@
     font-size: 11.5px;
     color: #64769a;
   }
+
+  /* 📱 탭 4개(회화·꽃들도·그리스도의 신부·일정·안내)가 폰(390px)에서 2×2로 균형 있게 보이도록 두 줄로 접습니다. */
+  @media (max-width: 460px) {
+    .mode-nav { flex-wrap: wrap; overflow-x: visible; }
+    .mode-btn { flex: 1 1 calc(50% - 2px); font-size: 13px; padding: 9px 6px; }
+  }
+  /* 📱 오프라인 안내 줄에서 상태 문구가 길어져도 제목이 세로로 짜부라지지 않게 */
+  @media (max-width: 460px) {
+    .offline-head { flex-wrap: wrap; row-gap: 4px; }
+    .offline-status { white-space: normal; flex-shrink: 1; }
+  }
+
+  /* 📅 일정·안내 화면 */
+  .guide-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .guide-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .guide-card h2 {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0 0 2px;
+    letter-spacing: -0.02em;
+  }
+  .gc-sub { margin: 0 0 10px; font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+  .day-nav {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .day-nav::-webkit-scrollbar { display: none; }
+  /* 일정표 1~5일차 탭 — 오른쪽에 날짜가 더 있다는 힌트 (회화 서브탭과 같은 방식) */
+  .daytabs-wrap { position: relative; min-width: 0; }
+  .daytabs-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 8px;
+    width: 70px;
+    border-radius: 0 12px 12px 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--surface) 64%);
+    z-index: 1;
+  }
+  .daytabs-wrap.has-more::after { opacity: 1; }
+  .daytabs-wrap .subtabs-arrow {
+    top: 0;
+    right: -2px;
+    box-shadow: 0 3px 10px rgba(45, 90, 158, 0.34), 0 0 0 3px var(--surface);
+  }
+  .daytabs-wrap.has-more .subtabs-arrow {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: subtabs-nudge 1.5s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daytabs-wrap.has-more .subtabs-arrow { animation: none; }
+  }
+  .day-chip {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .day-chip .day-date { font-weight: 700; opacity: 0.85; }
+  .day-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .today-flag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+  .day-chip.active .today-flag { background: #fff; color: var(--rose); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--border);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .tl-item:first-child { border-top: 0; padding-top: 2px; }
+  .tl-time {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    padding-top: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-item.hl .tl-body { font-weight: 800; }
+  .tl-item.hl .tl-time { color: var(--rose); }
+  .tl-note { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+  .map-list { display: grid; gap: 8px; }
+  .map-row {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .map-row:active { transform: scale(0.99); }
+  .map-row b { display: block; font-size: 14px; line-height: 1.35; }
+  .map-row span { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
+  .map-row em {
+    display: inline-block;
+    margin-top: 7px;
+    font-style: normal;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .check-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #packProgress {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--done);
+    background: var(--done-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .check-list { display: grid; gap: 2px; margin: 8px 0 0; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .check-item:active { background: var(--surface-soft); }
+  .check-item input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: 0 0 auto;
+    accent-color: var(--accent);
+  }
+  .check-item.done span { color: var(--ink-muted); text-decoration: line-through; }
+  .check-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .check-reset {
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .info-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .info-list li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .info-list li::before {
+    content: "·";
+    position: absolute;
+    left: 4px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .info-list b { font-weight: 800; }
+  .warn { color: var(--rose); font-weight: 800; }
+  .kv { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; letter-spacing: -0.02em; }
 </style>
 </head>
 <body>
@@ -1076,6 +1274,7 @@
     <button class="mode-btn active" data-mode="talk">🗣️ 회화 연습 (39)</button>
     <button class="mode-btn" data-mode="hanamo">🎵 꽃들도 (花も)</button>
     <button class="mode-btn" data-mode="cb">🎶 그리스도의 신부</button>
+    <button class="mode-btn" data-mode="guide">📅 일정·안내</button>
   </nav>
 
   <!-- Hero Header -->
@@ -1285,7 +1484,14 @@ const SONG_CB = {
 };
 
 // --- 2. APP STATE ---
+// 탭 기억 키는 v11·v12와 같은 fk_mode를 그대로 씁니다.
+// 없어진 탭(예전 통역기 등)이 저장돼 있으면 기본(회화)으로 되돌립니다.
+const APP_MODES = ["talk", "hanamo", "cb", "guide"];
 let currentMode = sessionStorage.getItem("fk_mode") || "talk";
+if (!APP_MODES.includes(currentMode)) {
+  currentMode = "talk";
+  try { sessionStorage.setItem("fk_mode", "talk"); } catch (e) {}
+}
 // 시작 화면은 항상 '전체' — 지난번에 고른 탭이 남아 있어도 첫 화면은 전체부터 보여 줍니다.
 let currentCat = "all";
 let playbackRate = 1.0;
@@ -1782,6 +1988,239 @@ function toggleRepeatPhrase() {
   updateRepeatUI();
 }
 
+// --- 4-B. 📅 2027 후쿠오카 아웃리치 일정·안내 (핸디북 기준) ---
+const TRIP_DAYS = [
+  { no: 1, date: "2027-01-18", dow: "월", title: "인천 출발 · 후쿠오카 도착", items: [
+    { t: "12:30", txt: "교회 집합" },
+    { t: "13:00", txt: "인천공항 출발" },
+    { t: "15:00", txt: "인천공항 1터미널 3층 출국장 B카운터 집결", note: "트리니티항공 TW207", hl: true },
+    { t: "17:50~19:20", txt: "후쿠오카 도착" },
+    { t: "", txt: "숙소 이동" },
+    { t: "", txt: "저녁식사 (스시)" },
+    { t: "", txt: "소그룹 모임" },
+    { t: "22:00", txt: "취침" }
+  ] },
+  { no: 2, date: "2027-01-19", dow: "화", title: "신생그리스도교회 · K-FOOD · Korean Night", items: [
+    { t: "", txt: "아침식사" },
+    { t: "", txt: "신생그리스도교회 이동" },
+    { t: "", txt: "선교 준비 및 기도회" },
+    { t: "10:00~12:30", txt: "K-FOOD (김치·수육) · 일본성도 교제 및 전도", hl: true },
+    { t: "", txt: "점심식사" },
+    { t: "13:00~14:00", txt: "노방전도 (청장년·다음세대)" },
+    { t: "", txt: "휴식" },
+    { t: "", txt: "저녁사역 준비" },
+    { t: "18:00", txt: "저녁식사 (국수)" },
+    { t: "19:30~20:30", txt: "Korean Night", hl: true },
+    { t: "22:00", txt: "숙소 이동 · 취침" }
+  ] },
+  { no: 3, date: "2027-01-20", dow: "수", title: "후쿠오카교회 · K-FOOD · Korean Night", items: [
+    { t: "오전", txt: "조별 자유여행", note: "아침·점심 포함" },
+    { t: "15:00", txt: "후쿠오카교회로 조별 이동 (15:00까지 도착)", hl: true },
+    { t: "", txt: "K-FOOD 준비(장년) · 노방전도 초대장(청년·다음세대)" },
+    { t: "17:00", txt: "K-FOOD (김치·국수)", hl: true },
+    { t: "18:00", txt: "저녁식사" },
+    { t: "19:30~20:30", txt: "Korean Night", hl: true },
+    { t: "22:00", txt: "선교팀 모임 & 나눔 · 취침" }
+  ] },
+  { no: 4, date: "2027-01-21", dow: "목", title: "나가사키 성지순례", items: [
+    { t: "종일", txt: "나가사키 성지순례 (대형버스)", note: "오우라 천주당 · 26성인 순교지 · 우라카미 천주당 · 소토메 지역 등 · 아침·점심 포함", hl: true },
+    { t: "19:00", txt: "저녁식사" },
+    { t: "20:00~22:00", txt: "온천 및 돈키호테 쇼핑" },
+    { t: "22:00", txt: "취침" }
+  ] },
+  { no: 5, date: "2027-01-22", dow: "금", title: "귀국", items: [
+    { t: "06:30", txt: "공항으로 출발" },
+    { t: "", txt: "아침식사" },
+    { t: "09:20~10:50", txt: "귀국편 탑승 · 귀가", note: "트리니티항공 TW294", hl: true }
+  ] }
+];
+
+const TRIP_PLACES = [
+  {
+    name: "🏨 숙소 · HOTEL Lumia HAKATA (호텔 루미아 하카타)",
+    sub: "8-29 Tsunabamachi, Hakata Ward, Fukuoka 812-0024 · 전화 +81 92-409-4892",
+    url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("HOTEL Lumia HAKATA 福岡市博多区綱場町8-29")
+  },
+  {
+    name: "⛪ 신생그리스도교회 (福岡新生キリスト教会)",
+    sub: "화요일 사역 · 다케다 준세이 목사 · 福岡市南区三宅3-33-1 (오하시역·이지리역 인근)",
+    url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("福岡新生キリスト教会 福岡市南区三宅3-33-1")
+  },
+  {
+    name: "⛪ 후쿠오카교회 (福岡教会 · 재일대한기독교)",
+    sub: "수요일 사역 · 임명기 목사 · 福岡市博多区千代5-11-48 (하코자키선 치요켄초구치역 3번 출구 도보 10분)",
+    url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("福岡教会 福岡市博多区千代5-11-48")
+  },
+  {
+    name: "🛫 인천공항 제1여객터미널 3층 B카운터",
+    sub: "1/18(월) 15:00 집결 · 트리니티항공 TW207",
+    url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("인천국제공항 제1여객터미널")
+  }
+];
+
+const PACK_LIST = [
+  "여권 · 항공권",
+  "비짓재팬웹(Visit Japan Web) QR 캡처",
+  "로밍 / 유심 / eSIM",
+  "100V 어댑터",
+  "보조배터리 (기내만!)",
+  "개인 수건 · 위생용품 (호텔은 수건·칫솔 1세트만 제공)",
+  "개인 상비약 · 복용약",
+  "성경책 · 필기도구",
+  "편한 신발 · 의류",
+  "사역 의상",
+  "개인 용돈 / 해외결제 카드"
+];
+const PACK_KEY = "fk_pack_v1";
+let guideDay = null;
+
+function tripTodayYmd() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function tripAutoIndex() {
+  const i = TRIP_DAYS.findIndex(d => d.date === tripTodayYmd());
+  return i >= 0 ? i : 0;
+}
+function loadPack() {
+  try { const raw = localStorage.getItem(PACK_KEY); return raw ? JSON.parse(raw) : {}; }
+  catch (e) { return {}; }
+}
+function savePack(state) {
+  try { localStorage.setItem(PACK_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function renderGuide() {
+  const main = document.getElementById("mainArea");
+  const today = tripTodayYmd();
+  const autoIdx = tripAutoIndex();
+  const onTrip = TRIP_DAYS[autoIdx].date === today;
+  if (guideDay === null || guideDay >= TRIP_DAYS.length) guideDay = autoIdx;
+  const day = TRIP_DAYS[guideDay];
+  const ymd = day.date.split("-");
+  const pack = loadPack();
+  const packDone = PACK_LIST.filter((_, i) => pack[i]).length;
+
+  const chips = TRIP_DAYS.map((d, i) => {
+    const p = d.date.split("-");
+    return '<button class="day-chip ' + (i === guideDay ? "active" : "") + '" data-day="' + i + '" role="tab" aria-selected="' + (i === guideDay) + '">'
+      + d.no + '일차 <span class="day-date">' + Number(p[1]) + "/" + Number(p[2]) + "(" + d.dow + ")" + '</span>'
+      + (d.date === today ? '<span class="today-flag">오늘</span>' : "")
+      + '</button>';
+  }).join("");
+
+  const timeline = day.items.map(it =>
+    '<li class="tl-item ' + (it.hl ? "hl" : "") + '">'
+    + '<span class="tl-time">' + (it.t || "·") + '</span>'
+    + '<span class="tl-body">' + it.txt + (it.note ? '<span class="tl-note">' + it.note + '</span>' : "") + '</span>'
+    + '</li>'
+  ).join("");
+
+  const maps = TRIP_PLACES.map(p =>
+    '<a class="map-row" href="' + p.url + '" target="_blank" rel="noopener">'
+    + '<b>' + p.name + '</b><span>' + p.sub + '</span><em>📍 구글 지도 열기</em></a>'
+  ).join("");
+
+  const checks = PACK_LIST.map((label, i) =>
+    '<label class="check-item ' + (pack[i] ? "done" : "") + '">'
+    + '<input type="checkbox" value="' + i + '"' + (pack[i] ? " checked" : "") + ' />'
+    + '<span>' + label + '</span></label>'
+  ).join("");
+
+  main.innerHTML = `
+    <div class="guide-wrap">
+      <section class="guide-card">
+        <div class="daytabs-wrap" id="daytabsWrap">
+          <div class="day-nav" role="tablist" aria-label="일차 선택">${chips}</div>
+          <button class="subtabs-arrow daytabs-arrow" id="dayTabsArrow" type="button" aria-label="다음 날짜 더 보기">›</button>
+        </div>
+        <h2>${day.no}일차 · ${Number(ymd[1])}월 ${Number(ymd[2])}일 (${day.dow})</h2>
+        <p class="gc-sub">${day.title}${onTrip ? " · 오늘 일정이 바로 열렸어요" : (guideDay === 0 ? " · 여행 기간이 아니면 1일차부터 보여 드려요" : "")}</p>
+        <ul class="timeline">${timeline}</ul>
+      </section>
+
+      <section class="guide-card">
+        <h2>📍 주요 장소</h2>
+        <p class="gc-sub">버튼을 누르면 구글 지도가 새 창으로 열립니다.</p>
+        <div class="map-list">${maps}</div>
+      </section>
+
+      <section class="guide-card">
+        <div class="check-head">
+          <h2>🧳 준비물 체크리스트</h2>
+          <span id="packProgress">${packDone} / ${PACK_LIST.length} 완료</span>
+        </div>
+        <p class="gc-sub">체크한 것은 이 기기에 저장됩니다 (앱을 닫아도 남아 있어요).</p>
+        <div class="check-list">${checks}</div>
+        <div class="check-foot"><button class="check-reset" id="packReset" type="button">전체 초기화</button></div>
+      </section>
+
+      <section class="guide-card">
+        <h2>✈️ 항공 · 수하물</h2>
+        <p class="gc-sub">트리니티항공 기준입니다.</p>
+        <ul class="info-list">
+          <li>위탁 수하물 <b>15kg 이내</b> (3면 합 203cm 이하)</li>
+          <li>기내 수하물 <b>10kg 이내</b> (40 × 20 × 55cm)</li>
+          <li>100ml 초과 액체 · 칼 · 가위는 <b>위탁</b>으로</li>
+          <li class="warn">보조배터리 · 여분 배터리 · 현금 · 귀중품은 반드시 기내!</li>
+          <li>공동 물품이 있으니 무게에 조금씩 여유를 두고 함께 배려해 주세요.</li>
+        </ul>
+      </section>
+
+      <section class="guide-card">
+        <h2>☎️ 응급 · 생활 안내</h2>
+        <ul class="info-list">
+          <li>일본 응급전화 — 구급·소방 <b>119</b> / 경찰 <b>110</b></li>
+          <li>숙소 전화 <span class="kv">+81 92-409-4892</span></li>
+          <li>객실 내 세탁기·건조기 무료 사용</li>
+          <li>아침 식사는 방별로 오니기리·빵을 제공합니다.</li>
+        </ul>
+      </section>
+
+      <section class="guide-card">
+        <h2>🇯🇵 일본 선교 에티켓</h2>
+        <ul class="info-list">
+          <li><b>메이와쿠(迷惑) 문화</b> — 공공장소에서는 소음을 자제하고, 쓰레기를 함부로 버리지 않으며, 시간을 꼭 지킵니다.</li>
+          <li><b>차량 통행이 반대</b> — 길을 건널 때 좌우를 한 번 더 확인하세요.</li>
+          <li><b>현지 교회 정리정돈</b> — 일본 교회는 정리를 매우 중요하게 여깁니다. 사역 후 뒷정리와 물기 정리를 철저히 해 주세요.</li>
+          <li><b>존중과 배려</b> — 직접적인 거절을 피하는 문화입니다. 상대의 표현을 서두르지 말고 존중하며, 다신교 문화 속에서 비판보다 사랑과 섬김으로 복음을 전해요.</li>
+        </ul>
+      </section>
+    </div>
+  `;
+
+  main.querySelectorAll(".day-chip").forEach(btn => {
+    btn.onclick = () => { guideDay = parseInt(btn.dataset.day, 10); renderGuide(); };
+  });
+  // 선택된 일차 칩이 가로 스크롤 밖에 있으면 가운데로 옮겨 줍니다(페이지 세로 위치는 그대로).
+  const dayNav = main.querySelector(".day-nav");
+  const activeChip = dayNav && dayNav.querySelector(".day-chip.active");
+  if (dayNav && activeChip) {
+    dayNav.scrollLeft = Math.max(0, activeChip.offsetLeft - (dayNav.clientWidth - activeChip.offsetWidth) / 2);
+  }
+  // 1~5일차 탭 오른쪽 `›` 화살표 힌트 — 일정·안내 탭을 열 때마다 다시 계산합니다.
+  // (재렌더 뒤에도 확실히 잡히도록 id 대신 그려진 요소를 직접 찾아 씀니다)
+  const dayWrap = main.querySelector(".daytabs-wrap");
+  const dayArrow = dayWrap ? dayWrap.querySelector(".daytabs-arrow") : null;
+  if (dayArrow) dayArrow.onclick = scrollDayTabsNext;
+  if (dayNav) dayNav.addEventListener("scroll", () => updateDayTabsHint(dayWrap), { passive: true });
+  requestAnimationFrame(() => updateDayTabsHint(dayWrap));
+  setTimeout(() => updateDayTabsHint(dayWrap), 80);
+  main.querySelectorAll(".check-item input").forEach(cb => {
+    cb.onchange = () => {
+      const st = loadPack();
+      st[cb.value] = cb.checked;
+      savePack(st);
+      cb.closest(".check-item").classList.toggle("done", cb.checked);
+      const n = PACK_LIST.filter((_, i) => st[i]).length;
+      const el = document.getElementById("packProgress");
+      if (el) el.textContent = n + " / " + PACK_LIST.length + " 완료";
+    };
+  });
+  const resetBtn = document.getElementById("packReset");
+  if (resetBtn) resetBtn.onclick = () => { savePack({}); renderGuide(); };
+}
+
 // --- 5. RENDER FUNCTIONS ---
 function renderHero() {
   const hero = document.getElementById("heroArea");
@@ -1832,6 +2271,12 @@ function renderHero() {
       <h1>그리스도의 신부 (キリストの花嫁)</h1>
       <p class="hero-sub">서현실 피처링 정식 스튜디오 음원입니다. 소절 카드를 누르면 <strong>해당 소절부터 바로 재생</strong>됩니다.</p>
     `;
+  } else if (currentMode === "guide") {
+    hero.innerHTML = `
+      <div class="hero-badge">📅 2027 후쿠오카 아웃리치 · 1.18~1.22</div>
+      <h1>일정 · 준비 안내</h1>
+      <p class="hero-sub">1~5일차 일정과 <strong>숙소·교회 지도</strong>, 준비물 체크리스트, 수하물·응급 안내, 일본 에티켓을 한 화면에 모았습니다. <strong>선교 기간(1.18~22)에는 오늘 날짜가 자동으로 열립니다.</strong></p>
+    `;
   }
 }
 
@@ -1866,11 +2311,11 @@ function renderSubtabs() {
   wrap.style.display = "block";
   subtabs.innerHTML = `
     <button class="tab ${currentCat === 'all' ? 'active' : ''}" data-cat="all">전체 (${ALL_PHRASES.length})</button>
-    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">🍱 생활 일본어 (15)</button>
     <button class="tab ${currentCat === 'intro' ? 'active' : ''}" data-cat="intro">1. 인사·자기소개</button>
     <button class="tab ${currentCat === 'invite' ? 'active' : ''}" data-cat="invite">2. 전도·초청</button>
     <button class="tab ${currentCat === 'talk' ? 'active' : ''}" data-cat="talk">3. 대화 표현</button>
     <button class="tab ${currentCat === 'gospel' ? 'active' : ''}" data-cat="gospel">4. 복음 전하기</button>
+    <button class="tab ${currentCat === 'life' ? 'active' : ''}" data-cat="life">5. 생활 일본어 (15)</button>
     <button class="tab quiz-tab ${currentCat === 'quiz' ? 'active' : ''}" data-cat="quiz">🎯 듣기 퀴즈</button>
   `;
   // 새 목록이 그려진 뒤 오른쪽 메뉴 힌트를 다시 계산합니다.
@@ -1880,6 +2325,12 @@ function renderSubtabs() {
 function renderMain() {
   const main = document.getElementById("mainArea");
   const playerBox = document.getElementById("playerBox");
+
+  if (currentMode === "guide") {
+    playerBox.style.display = "none";
+    renderGuide();
+    return;
+  }
 
   if (currentMode === "talk") {
     playerBox.style.display = "none";
@@ -2099,6 +2550,26 @@ function scrollSubtabsNext() {
   });
 }
 
+function scrollDayTabsNext() {
+  const wrap = document.querySelector(".daytabs-wrap");
+  const dayNav = wrap && wrap.querySelector(".day-nav");
+  if (!dayNav) return;
+  dayNav.scrollBy({
+    left: Math.max(140, Math.round(dayNav.clientWidth * 0.7)),
+    behavior: "smooth"
+  });
+}
+
+// 📅 일정표 1~5일차 탭 오른쪽 날짜 힌트 (오른쪽 끝 페이드 + › 버튼)
+function updateDayTabsHint(wrapEl) {
+  const wrap = wrapEl || document.querySelector(".daytabs-wrap");
+  if (!wrap) return;
+  const dayNav = wrap.querySelector(".day-nav");
+  if (!dayNav) return;
+  const remaining = dayNav.scrollWidth - dayNav.clientWidth - dayNav.scrollLeft;
+  wrap.classList.toggle("has-more", remaining > 8);
+}
+
 (function initSubtabsHint() {
   const subtabs = document.getElementById("subtabs");
   const arrow = document.getElementById("subtabsArrow");
@@ -2150,7 +2621,8 @@ document.getElementById("autoScrollCheck").onchange = (e) => {
   autoScroll = e.target.checked;
 };
 
-// Initial run
+// Initial run — 저장된 모드에 맞춰 상단 탭 표시를 맞춥니다.
+document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === currentMode));
 render();
 initShowcase();
 
@@ -2277,7 +2749,7 @@ if (document.readyState === "loading") {
 // Update Notice Modal (shown once per device for this update)
 // (markup sits after this script, so wait until the document is parsed)
 function initNoticeModal() {
-  const NOTICE_KEY = "fk_notice_20261217_v12";
+  const NOTICE_KEY = "fk_notice_20261217_v13";
   const overlay = document.getElementById("noticeOverlay");
   const closeBtn = document.getElementById("noticeCloseBtn");
   if (!overlay || !closeBtn) return;
@@ -2301,7 +2773,7 @@ if (document.readyState === "loading") {
 }
 
 // Auto version checker: reload immediately with new ?v= when server version changes
-const APP_BUILD_VER = "20261217_v12";
+const APP_BUILD_VER = "20261217_v13";
 (function autoUpdateCheck() {
   function checkLiveVersion() {
     try {
@@ -2398,8 +2870,8 @@ if ("serviceWorker" in navigator) {
   <div class="notice-card">
     <h2 class="notice-title" id="noticeTitle">📢 업데이트 안내</h2>
     <ul class="notice-list">
-      <li><strong>전체 (39)</strong> — '전체' 탭에서 기본회화 24문장과 생활 일본어 15문장을 한 번에 봅니다. 진행률과 <strong>▶ 전체 이어 듣기</strong>도 39문장 기준입니다.</li>
-      <li><strong>듣기 퀴즈에 생활 일본어 추가</strong> — 이제 식당·편의점·길찾기 문장까지 39문장 전체에서 문제가 나옵니다.</li>
+      <li><strong>📅 일정·안내 탭 추가</strong> — 1~5일차 일정과 구글 지도, 준비물 체크리스트를 한 화면에 모았습니다.</li>
+      <li><strong>생활 일본어는 '5번' 자리로</strong> — 1~4번 회화 뒤로 옮겼고, 홈 화면에 앱으로 추가 버튼도 슬림하게 정리했습니다.</li>
     </ul>
     <button class="notice-btn" id="noticeCloseBtn">확인</button>
   </div>

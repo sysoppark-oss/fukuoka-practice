@@ -73,6 +73,18 @@ git push origin main:gh-pages     # 배포 반영
 - 퀴즈 탭 위쪽 안내도 39문장 기준으로 바꿈. 모드 버튼 라벨 `🗣️ 기본회화 (24)` → `🗣️ 회화 연습 (39)`.
 - 검증: 로컬 file:// + 실서버 390×844 Playwright, `reports/fukuoka_v12/` · `reports/fukuoka_v12_local/`.
 
+## 2026-12-17 v13 — 📅 일정·안내 탭 정식 반영 · 상단 4탭 2×2 · 미리보기판 승격
+- 버전: `20261217_v13` (`version.json` · `APP_BUILD_VER` · `CACHE_NAME`), 업데이트 안내 키 `fk_notice_20261217_v13`.
+- `/preview/`(v13 후보) 화면을 루트 실서버로 승격. 미리보기 전용이던 것들은 원래대로 되돌림:
+  - `🧪 미리보기` 배지·제목·og:title 제거, `../audio/`·`../banner.png`·`../icon-192.png` → 루트 상대경로 복원.
+  - `manifest.webmanifest` 연결·`sw.js` 서비스워커 등록·`version.json` 감시·`?v=` 자동 전환 다시 켬.
+  - 임시 저장 키 `fk_preview_mode`·`fk_preview_pack_v1` → `fk_mode`(v12와 동일)·`fk_pack_v1`(신규 준비물 체크).
+- 새 기능: **📅 일정·안내** 탭(1~5일차 일정·자동 오늘 열기·숙소/교회 4곳 구글 지도·준비물 체크리스트 11항목·수하물·응급·에티켓).
+  - 준비물 체크는 `fk_pack_v1`(localStorage, `{"0":true}` 형태)에 저장 — 앱을 닫아도 남는다.
+- 회화 서브탭: `전체 (39)` → `1. 인사·자기소개` → … → `4. 복음 전하기` → **`5. 생활 일본어 (15)`** → `🎯 듣기 퀴즈`.
+- 상단 모드 탭 4개(회화 연습 / 꽃들도 / 그리스도의 신부 / 일정·안내)는 폰(≤460px)에서 2×2, 홈 화면 추가 버튼은 슬림·테라코타 톤(펄스 없음).
+- 다음 버전 올릴 때: `version.json`·`APP_BUILD_VER`·`sw.js` `CACHE_NAME` 세 곳 + `NOTICE_KEY`(안내 띄울 때만).
+
 ## 2026-12-16 — guide/ : 팀 위치 공유 안내 (별도 페이지)
 - URL: https://sysoppark-oss.github.io/fukuoka-practice/guide/
 - 원본: `work_gh_team_guide/` (index.html, make_images.py → og.png·icon-*.png). 고칠 때는 원본을 고쳐 `guide/` 로 복사 후 main·gh-pages 둘 다 푸시.
