@@ -1075,6 +1075,11 @@
   @media (prefers-color-scheme: dark) {
     .preview-badge { background: #2b2312; border-color: #7a611f; color: #f0c977; }
   }
+  /* 🧪 미리보기판: 탭이 4개가 되어 폰(390px)에서 네 번째 탭이 화면 밖으로 밀리므로 두 줄로 접습니다. */
+  @media (max-width: 460px) {
+    .mode-nav { flex-wrap: wrap; overflow-x: visible; }
+    .mode-btn { flex: 1 1 calc(50% - 6px); font-size: 13px; padding: 9px 6px; }
+  }
 
   /* 🎙️ 통역기 화면 */
   .tr-wrap { display: grid; gap: 12px; }
