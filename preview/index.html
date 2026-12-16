@@ -330,7 +330,7 @@
   }
   .offline-tip strong { color: var(--ink); }
 
-  /* 📲 홈 화면에 앱으로 추가 버튼 — 탭과 구분되는 강조 색(따뜻한 오렌지~코랄) */
+  /* 📲 홈 화면에 앱으로 추가 버튼 — 앱의 파스텔·네이비 톤에 맞춘 차분한 웜 테라코타 */
   .install-bar { margin-bottom: 12px; }
   .install-bar[hidden] { display: none; }
   .install-btn {
@@ -338,52 +338,51 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     width: 100%;
     border: 0;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #ff9a3d 0%, #f2603a 52%, #dc3f24 100%);
+    border-radius: 11px;
+    background: linear-gradient(180deg, #d96b38 0%, #c45728 100%);
     color: #ffffff;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    padding: 13px 14px;
+    padding: 8px 12px;
     cursor: pointer;
-    text-shadow: 0 1px 2px rgba(120, 32, 12, 0.35);
-    box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34);
-    animation: install-pulse 2.6s ease-in-out infinite;
+    /* 펄스 애니메이션 없이 은은한 그림자로만 존재감을 줍니다 */
+    box-shadow: 0 2px 6px rgba(180, 76, 34, 0.22), 0 1px 2px rgba(27, 36, 52, 0.08);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
   }
   .install-btn .install-label { white-space: nowrap; }
   .install-btn .install-badge {
     flex-shrink: 0;
-    background: #ffffff;
-    color: #c0321a;
-    font-size: 11px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #b0471c;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    text-shadow: none;
-    box-shadow: 0 1px 3px rgba(120, 32, 12, 0.25);
+    box-shadow: 0 1px 2px rgba(120, 32, 12, 0.16);
   }
   .install-btn[hidden] { display: none; }
   .install-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #b8341b, 0 4px 12px rgba(220, 63, 36, 0.3);
+    background: #b94f24;
+    box-shadow: 0 1px 3px rgba(180, 76, 34, 0.24);
   }
-  @keyframes install-pulse {
-    0%, 100% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 0 rgba(242, 96, 58, 0.5); }
-    55% { box-shadow: 0 3px 0 #b8341b, 0 10px 22px rgba(220, 63, 36, 0.34), 0 0 0 8px rgba(242, 96, 58, 0); }
+  @media (prefers-color-scheme: dark) {
+    .install-btn {
+      background: linear-gradient(180deg, #bd5f31 0%, #a04a22 100%);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+    }
+    .install-btn .install-badge { background: rgba(255, 255, 255, 0.9); color: #8f3c17; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .install-btn { animation: none; }
-  }
-  /* 하단 카드 안 버튼도 같은 강조 색 — 조금 작게 */
+  /* 하단 카드 안 버튼도 같은 톤 — 한 단계 더 작게 */
   .install-btn.subtle {
     margin-top: 12px;
-    padding: 12px 12px;
-    font-size: 14.5px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
 
   /* Progress & Speed for Conversation */
@@ -1114,6 +1113,37 @@
     -webkit-overflow-scrolling: touch;
   }
   .day-nav::-webkit-scrollbar { display: none; }
+  /* 일정표 1~5일차 탭 — 오른쪽에 날짜가 더 있다는 힌트 (회화 서브탭과 같은 방식) */
+  .daytabs-wrap { position: relative; min-width: 0; }
+  .daytabs-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 8px;
+    width: 70px;
+    border-radius: 0 12px 12px 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--surface) 64%);
+    z-index: 1;
+  }
+  .daytabs-wrap.has-more::after { opacity: 1; }
+  .daytabs-wrap .subtabs-arrow {
+    top: 0;
+    right: -2px;
+    box-shadow: 0 3px 10px rgba(45, 90, 158, 0.34), 0 0 0 3px var(--surface);
+  }
+  .daytabs-wrap.has-more .subtabs-arrow {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: subtabs-nudge 1.5s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daytabs-wrap.has-more .subtabs-arrow { animation: none; }
+  }
   .day-chip {
     flex: 0 0 auto;
     border: 1.5px solid var(--border);
@@ -2121,7 +2151,10 @@ function renderGuide() {
   main.innerHTML = `
     <div class="guide-wrap">
       <section class="guide-card">
-        <div class="day-nav" role="tablist" aria-label="일차 선택">${chips}</div>
+        <div class="daytabs-wrap" id="daytabsWrap">
+          <div class="day-nav" role="tablist" aria-label="일차 선택">${chips}</div>
+          <button class="subtabs-arrow daytabs-arrow" id="dayTabsArrow" type="button" aria-label="다음 날짜 더 보기">›</button>
+        </div>
         <h2>${day.no}일차 · ${Number(ymd[1])}월 ${Number(ymd[2])}일 (${day.dow})</h2>
         <p class="gc-sub">${day.title}${onTrip ? " · 오늘 일정이 바로 열렸어요" : (guideDay === 0 ? " · 여행 기간이 아니면 1일차부터 보여 드려요" : "")}</p>
         <ul class="timeline">${timeline}</ul>
@@ -2186,6 +2219,12 @@ function renderGuide() {
   if (dayNav && activeChip) {
     dayNav.scrollLeft = Math.max(0, activeChip.offsetLeft - (dayNav.clientWidth - activeChip.offsetWidth) / 2);
   }
+  // 1~5일차 탭 오른쪽 `›` 화살표 힌트 — 일정·안내 탭을 열 때마다 다시 계산합니다.
+  const dayArrow = document.getElementById("dayTabsArrow");
+  if (dayArrow) dayArrow.onclick = scrollDayTabsNext;
+  if (dayNav) dayNav.addEventListener("scroll", updateDayTabsHint, { passive: true });
+  requestAnimationFrame(updateDayTabsHint);
+  setTimeout(updateDayTabsHint, 80);
   main.querySelectorAll(".check-item input").forEach(cb => {
     cb.onchange = () => {
       const st = loadPack();
@@ -2255,7 +2294,7 @@ function renderHero() {
     hero.innerHTML = `
       <div class="hero-badge">📅 2027 후쿠오카 아웃리치 · 1.18~1.22</div>
       <h1>일정 · 준비 안내</h1>
-      <p class="hero-sub">1~5일차 일정과 <strong>숙소·교회 지도</strong>, 준비물 체크리스트, 수하물·응급 안내, 일본 에티켓을 한 화면에 모았습니다.</p>
+      <p class="hero-sub">1~5일차 일정과 <strong>숙소·교회 지도</strong>, 준비물 체크리스트, 수하물·응급 안내, 일본 에티켓을 한 화면에 모았습니다. <strong>선교 기간(1.18~22)에는 오늘 날짜가 자동으로 열립니다.</strong></p>
     `;
   }
 }
@@ -2528,6 +2567,25 @@ function scrollSubtabsNext() {
     left: Math.max(180, Math.round(subtabs.clientWidth * 0.72)),
     behavior: "smooth"
   });
+}
+
+function scrollDayTabsNext() {
+  const wrap = document.getElementById("daytabsWrap");
+  const dayNav = wrap && wrap.querySelector(".day-nav");
+  if (!dayNav) return;
+  dayNav.scrollBy({
+    left: Math.max(140, Math.round(dayNav.clientWidth * 0.7)),
+    behavior: "smooth"
+  });
+}
+
+// 📅 일정표 1~5일차 탭 오른쪽 날짜 힌트 (오른쪽 끝 페이드 + › 버튼)
+function updateDayTabsHint() {
+  const wrap = document.getElementById("daytabsWrap");
+  const dayNav = wrap && wrap.querySelector(".day-nav");
+  if (!wrap || !dayNav) return;
+  const remaining = dayNav.scrollWidth - dayNav.clientWidth - dayNav.scrollLeft;
+  wrap.classList.toggle("has-more", remaining > 8);
 }
 
 (function initSubtabsHint() {
