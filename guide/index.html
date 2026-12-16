@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b64f2">
+<title>후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)</title>
+<meta name="description" content="2027년 1월 18일~22일 후쿠오카 선교팀 구글 지도 위치 공유 안내. 한 화면에 한 단계씩, 큰 ‘다음’ 버튼만 누르면 끝납니다.">
+<link rel="canonical" href="https://sysoppark-oss.github.io/fukuoka-practice/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="맑은물속교회 · 후쿠오카 선교팀">
+<meta property="og:title" content="후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)">
+<meta property="og:description" content="구글 지도로 5일 동안만 서로의 위치를 봅니다. 링크를 누르면 한 화면에 한 단계씩, 큰 ‘다음’ 버튼만 누르면 끝납니다.">
+<meta property="og:url" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/">
+<meta property="og:image" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="후쿠오카 선교팀 위치 공유 안내 (2027.1.18~22)">
+<meta name="twitter:description" content="한 화면에 한 단계씩. 큰 ‘다음’ 버튼만 누르면 끝.">
+<meta name="twitter:image" content="https://sysoppark-oss.github.io/fukuoka-practice/guide/og.png">
+<style>
+  :root{
+    --blue:#1b64f2; --blue-dark:#1349b8; --ink:#101418; --muted:#5b6470;
+    --line:#e3e7ee; --soft:#f3f6ff; --warn:#8a4b00; --warnbg:#fff6e5; --ok:#0b7a3b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  h1,h2,p,li,.act,.tip,.note,.card,.k,.s{word-break:keep-all; overflow-wrap:break-word;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    color:var(--ink); background:#fff; font-size:20px; line-height:1.5;
+    -webkit-text-size-adjust:100%; overflow:hidden;
+  }
+  .app{height:100vh; height:100dvh; display:flex; flex-direction:column;}
+  header{flex:0 0 auto; border-bottom:1px solid var(--line); background:#fff;}
+  .brand{font-size:16px; color:var(--muted); padding:10px 20px 8px; letter-spacing:-.2px;}
+  .brand b{color:var(--blue);}
+  .bar{display:flex; align-items:center; justify-content:space-between; padding:0 12px 10px; gap:8px;}
+  .bar[hidden]{display:none;}
+  .prog{
+    font-size:19px; font-weight:800; color:var(--blue); background:var(--soft);
+    padding:6px 14px; border-radius:999px; min-width:78px; text-align:center;
+  }
+  .linkbtn{
+    background:none; border:0; font:inherit; font-size:17px; color:var(--muted);
+    padding:10px 8px; text-decoration:underline; cursor:pointer;
+  }
+  main{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:18px 20px 28px;}
+  footer{
+    flex:0 0 auto; border-top:1px solid var(--line); background:#fff;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    display:flex; gap:10px; align-items:stretch;
+  }
+  footer[hidden]{display:none;}
+  .next{
+    flex:1 1 auto; min-height:78px; border:0; border-radius:18px; background:var(--blue);
+    color:#fff; font-family:inherit; font-size:27px; font-weight:900; letter-spacing:-.3px;
+    box-shadow:0 4px 0 var(--blue-dark); cursor:pointer;
+  }
+  .next:active{transform:translateY(2px); box-shadow:0 2px 0 var(--blue-dark);}
+  .next.ghost{background:#fff; color:var(--blue); border:2px solid var(--blue); box-shadow:none; font-size:22px;}
+  .prevbtn{
+    flex:0 0 auto; min-width:92px; min-height:78px; border:2px solid var(--line); border-radius:18px;
+    background:#fff; color:var(--muted); font-family:inherit; font-size:18px; font-weight:700; cursor:pointer;
+  }
+  .prevbtn[hidden]{display:none;}
+
+  /* 표지 */
+  .eyebrow{font-size:17px; color:var(--blue); font-weight:800; letter-spacing:-.2px;}
+  h1{font-size:31px; line-height:1.26; margin:6px 0 8px; letter-spacing:-.8px;}
+  .dates{font-size:20px; font-weight:800; margin:0 0 10px; color:#2a323c;}
+  .lead{font-size:20px; line-height:1.45; margin:0 0 18px;}
+  .startbtn{
+    display:block; width:100%; border:0; border-radius:20px; background:var(--blue); color:#fff;
+    font-family:inherit; font-size:28px; font-weight:900; letter-spacing:-.4px;
+    padding:24px 20px; margin:6px 0 14px; box-shadow:0 5px 0 var(--blue-dark); cursor:pointer;
+  }
+  .startbtn:active{transform:translateY(2px); box-shadow:0 3px 0 var(--blue-dark);}
+  .startbtn small{display:block; font-size:16px; font-weight:600; opacity:.9; margin-top:6px; letter-spacing:0;}
+  .note{
+    font-size:17px; line-height:1.4; background:var(--warnbg); color:var(--warn);
+    border-left:6px solid #f0b323; border-radius:10px; padding:11px 14px; margin:0 0 14px;
+  }
+  .note b{color:#6b3a00;}
+  .mini{font-size:16px; color:var(--muted); text-align:center; margin:16px 0 0; line-height:1.7;}
+  .mini a{color:var(--blue);}
+
+  /* 단계 */
+  .stepwrap{display:flex; flex-direction:column; min-height:100%;}
+  .num{font-size:84px; font-weight:900; line-height:.95; color:var(--blue); letter-spacing:-3px; margin:2px 0 2px;}
+  .icon{font-size:52px; line-height:1.1; margin:0 0 4px;}
+  h2.step{font-size:29px; line-height:1.26; margin:6px 0 14px; letter-spacing:-.6px; font-weight:900;}
+  .act{font-size:24px; line-height:1.5; margin:0 0 16px; letter-spacing:-.3px;}
+  .act b{color:#0d3fa8; background:#e8efff; padding:0 4px; border-radius:4px;}
+  .tip{font-size:19px; line-height:1.45; background:var(--soft); color:#17325f; border-radius:12px; padding:13px 15px; margin:0;}
+  .tip b{font-weight:900;}
+  .spacer{flex:1 1 auto; min-height:8px;}
+
+  /* 완료 */
+  .done-badge{font-size:60px; line-height:1; margin:6px 0 6px;}
+  h2.done{font-size:30px; margin:0 0 12px; letter-spacing:-.6px;}
+  .checklist{list-style:none; padding:0; margin:0 0 14px;}
+  .checklist li{font-size:20px; line-height:1.45; padding:12px 0 12px 40px; position:relative; border-bottom:1px solid var(--line);}
+  .checklist li:before{content:"✔"; position:absolute; left:6px; top:11px; color:var(--ok); font-weight:900;}
+  .sect-h{font-size:20px; font-weight:900; margin:20px 0 8px; color:var(--blue);}
+  .card{background:#fafbfd; border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:19px; line-height:1.55;}
+  .card b{color:#111;}
+
+  /* 안내·근거 */
+  .help h2{font-size:26px; margin:4px 0 12px;}
+  .help h3{font-size:20px; margin:20px 0 6px; color:var(--blue);}
+  .help p, .help li{font-size:18px; line-height:1.55;}
+  .help ul{padding-left:22px; margin:6px 0;}
+  .help a{color:var(--blue); word-break:break-all;}
+  .help .fine{font-size:16px; color:var(--muted);}
+
+  @media (max-height:640px){
+    .num{font-size:64px;} h2.step{font-size:25px;} .act{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><b>📍</b> 후쿠오카 선교팀 · 위치 공유 안내</div>
+    <div class="bar" id="bar" hidden>
+      <span class="prog" id="prog" role="status" aria-live="polite">1 / 6</span>
+      <button class="linkbtn" id="switchBtn" type="button">처음으로</button>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer id="foot" hidden>
+    <button class="prevbtn" id="prevBtn" type="button">◀ 이전</button>
+    <button class="next" id="nextBtn" type="button">다음 ▶</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRACTICE_URL = "https://sysoppark-oss.github.io/fukuoka-practice/";
+
+  var STEPS = [
+    { icon:"🗺️", title:"구글 지도 앱을 엽니다",
+      act:"휴대폰에서 <b>지도(Google Maps)</b> 앱을 여세요.",
+      tip:"<b>구글 계정 로그인이 필요합니다.</b> 출국 전에 집에서 미리 로그인해 두세요." },
+    { icon:"👤", title:"오른쪽 위 동그란 내 사진을 누릅니다",
+      act:"지도 화면 <b>오른쪽 위</b>의 동그란 사진을 누르세요.",
+      tip:"사진이 없으면 내 이름 첫 글자가 든 동그라미가 보입니다." },
+    { icon:"📋", title:"목록에서 ‘위치 공유’를 누릅니다",
+      act:"사진을 누르면 열리는 목록에서 <b>위치 공유</b>를 찾아 누르세요.",
+      tip:"목록이 길면 조금 내려가면 있습니다." },
+    { icon:"➕", title:"‘새 공유’를 누릅니다",
+      act:"지도 아래쪽에 뜬 <b>새 공유</b>를 누르세요.",
+      tip:"" },
+    { icon:"⏱️", title:"기간을 ‘이 기능을 사용 중지할 때까지’로",
+      act:"기간 칸을 눌러 맨 끝의 <b>이 기능을 사용 중지할 때까지</b>를 고르세요.",
+      tip:"시간으로 정하는 방식은 최대 24시간이라 5일을 덮지 못합니다. 그래서 이것을 고르세요." },
+    { icon:"🤝", title:"함께 볼 사람을 고르고 ‘공유’",
+      act:"목록에서 함께 볼 <b>짝</b>을 고른 뒤 <b>공유</b>를 누르세요.",
+      tip:"상대의 Gmail 주소가 내 구글 주소록에 있어야 목록에 나옵니다." }
+  ];
+
+  var state = { screen:"cover", idx:0 };
+
+  var main = document.getElementById("main");
+  var foot = document.getElementById("foot");
+  var bar  = document.getElementById("bar");
+  var prog = document.getElementById("prog");
+  var nextBtn = document.getElementById("nextBtn");
+  var prevBtn = document.getElementById("prevBtn");
+  var switchBtn = document.getElementById("switchBtn");
+
+  function renderCover(){
+    state.screen = "cover";
+    bar.hidden = true;
+    foot.hidden = true;
+    main.scrollTop = 0;
+    main.innerHTML =
+      '<div>' +
+        '<div class="eyebrow">더열방교회와 함께 가는 맑은물속교회</div>' +
+        '<h1>후쿠오카 선교팀<br>위치 공유 안내</h1>' +
+        '<p class="dates">2027년 1월 18일 ~ 22일 · 4박 5일</p>' +
+        '<p class="lead">구글 지도로, 이 5일 동안만 서로의 위치를 봅니다.<br>23일에는 <b>꼭 꺼 주세요</b>.</p>' +
+        '<button class="startbtn" type="button" id="startBtn">구글 지도로 시작하기 ▶' +
+          '<small>6단계 · 한 화면에 한 동작</small>' +
+        '</button>' +
+        '<div class="note"><b>준비물은 두 가지뿐입니다.</b> 구글 지도 앱과 <b>구글 계정 로그인</b>. 출국 전에 집에서 미리 로그인해 두세요.</div>' +
+        '<p class="mini">일본어·찬양 연습 앱 → <a href="' + PRACTICE_URL + '">fukuoka-practice</a><br>' +
+        '<a href="#" data-go="help">안내·공식 근거 보기</a></p>' +
+      '</div>';
+  }
+
+  function renderStep(){
+    var s = STEPS[state.idx];
+    state.screen = "step";
+    bar.hidden = false;
+    foot.hidden = false;
+    main.scrollTop = 0;
+    prog.textContent = (state.idx + 1) + " / " + STEPS.length;
+    prevBtn.hidden = false;
+    nextBtn.className = "next";
+    nextBtn.textContent = (state.idx === STEPS.length - 1) ? "완료했어요 ▶" : "다음 ▶";
+    switchBtn.textContent = "처음으로";
+
+    main.innerHTML =
+      '<div class="stepwrap">' +
+        '<div class="num">' + (state.idx + 1) + '</div>' +
+        '<div class="icon" aria-hidden="true">' + s.icon + '</div>' +
+        '<h2 class="step">' + s.title + '</h2>' +
+        '<p class="act">' + s.act + '</p>' +
+        (s.tip ? '<p class="tip">' + s.tip + '</p>' : '') +
+        '<div class="spacer"></div>' +
+      '</div>';
+  }
+
+  function renderDone(){
+    state.screen = "done";
+    bar.hidden = false;
+    foot.hidden = false;
+    main.scrollTop = 0;
+    prog.textContent = "완료";
+    prevBtn.hidden = false;
+    nextBtn.className = "next ghost";
+    nextBtn.textContent = "안내·근거 보기";
+    switchBtn.textContent = "처음으로";
+    main.innerHTML =
+      '<div>' +
+        '<div class="done-badge" aria-hidden="true">✅</div>' +
+        '<h2 class="done">이제 끝났습니다</h2>' +
+        '<p class="act">내 지도에 <b>상대</b>가 보이면 켜진 것입니다.</p>' +
+        '<ul class="checklist">' +
+          '<li>상대가 안 보이면 서로 <b>공유</b>를 눌렀는지 확인하세요.</li>' +
+          '<li>화면이 꺼져 있어도 위치는 계속 갱신됩니다. (구글 지도 공식 안내)</li>' +
+          '<li>위치는 <b>동의한 사람에게만</b> 보입니다. 끄면 바로 사라집니다.</li>' +
+        '</ul>' +
+        '<div class="sect-h">1월 23일, 귀국한 뒤에 꼭</div>' +
+        '<div class="card"><b>구글 지도 → 오른쪽 위 내 사진 → 위치 공유 → 상대 이름 → ‘중지’</b><br>정한 시간이 지나면 저절로 꺼지지만, 23일에는 한 번 더 확인해 주세요.</div>' +
+        '<p class="mini"><a href="' + PRACTICE_URL + '">일본어·찬양 연습 앱 열기</a></p>' +
+      '</div>';
+  }
+
+  function renderHelp(){
+    state.screen = "help";
+    bar.hidden = true;
+    foot.hidden = false;
+    main.scrollTop = 0;
+    prevBtn.hidden = true;
+    nextBtn.className = "next ghost";
+    nextBtn.textContent = "처음으로";
+    main.innerHTML =
+      '<div class="help">' +
+        '<h2>안내와 공식 근거</h2>' +
+        '<h3>기간</h3>' +
+        '<p>2027년 1월 18일(출발) ~ 22일(귀국), 4박 5일. 23일부터는 공유를 끕니다.</p>' +
+        '<h3>구글 지도 위치 공유</h3>' +
+        '<ul>' +
+          '<li>시작: 프로필 사진 → <b>위치 공유</b> → <b>새 공유</b> → 기간 → 사람 → <b>공유</b>.</li>' +
+          '<li>기간: <b>‘이 기능을 사용 중지할 때까지’</b>를 고르면 직접 끌 때까지 계속됩니다. 시간으로 정하는 방식은 최대 24시간이라 5일을 덮지 못합니다.</li>' +
+          '<li>상대의 <b>Gmail 계정</b>이 필요하고, 그 주소가 내 Google 주소록에 있어야 합니다.</li>' +
+          '<li>화면이 꺼져 있어도 상대는 내 최근 위치를 봅니다. 구글 도움말: “기기의 최근 위치(Google 앱을 사용하고 있지 않을 때도 확인 가능)”.</li>' +
+          '<li>끝내기: 프로필 → 위치 공유 → 상대 → <b>중지</b>.</li>' +
+        '</ul>' +
+        '<p class="fine">근거: Google 지도 고객센터 「내 실시간 위치를 다른 사용자에게 공유하기」 (Android·iOS 한국어 문서) — https://support.google.com/maps/answer/15437054</p>' +
+        '<h3>확인하지 못한 것 (추측하지 않았습니다)</h3>' +
+        '<ul>' +
+          '<li>기간 화면에 나오는 항목의 정확한 이름과 최대 기간 — 구글 공식 문서에 목록이 없습니다. ‘시간 지정은 최대 24시간, 또는 중지할 때까지’라는 안내만 확인했습니다.</li>' +
+        '</ul>' +
+        '<h3>개인정보</h3>' +
+        '<p>위치는 본인이 동의한 사람에게만 보입니다. 공유를 끄면 상대 화면에서 즉시 사라집니다. 5일이 끝나면 반드시 꺼 주세요.</p>' +
+        '<p><a href="' + PRACTICE_URL + '">일본어·찬양 연습 앱 열기</a></p>' +
+      '</div>';
+  }
+
+  main.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("#startBtn,[data-go]") : null;
+    if(!t) return;
+    if(t.id === "startBtn"){ state.idx = 0; renderStep(); return; }
+    if(t.getAttribute("data-go") === "help"){ e.preventDefault(); renderHelp(); }
+  });
+
+  nextBtn.addEventListener("click", function(){
+    if(state.screen === "step"){
+      if(state.idx < STEPS.length - 1){ state.idx++; renderStep(); }
+      else renderDone();
+    } else if(state.screen === "done"){
+      renderHelp();
+    } else if(state.screen === "help"){
+      renderCover();
+    }
+  });
+
+  prevBtn.addEventListener("click", function(){
+    if(state.screen === "step"){
+      if(state.idx > 0){ state.idx--; renderStep(); }
+      else renderCover();
+    } else if(state.screen === "done"){
+      state.idx = STEPS.length - 1; renderStep();
+    }
+  });
+
+  switchBtn.addEventListener("click", function(){ renderCover(); });
+
+  /* 카톡 인앱 브라우저 높이 대응 */
+  function fit(){
+    document.querySelector(".app").style.height = window.innerHeight + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", function(){ setTimeout(fit, 120); });
+  fit();
+
+  renderCover();
+})();
+</script>
+</body>
+</html>
