@@ -28,7 +28,7 @@
     --red:#e11d48;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  h1,h2,p,li,.act,.tip,.note,.card,.k,.s,.action{word-break:keep-all; overflow-wrap:break-word;}
+  h1,h2,p,li,.act,.tip,.note,.card,.k,.s,.action{word-break:keep-all; overflow-wrap:normal;}
   html,body{margin:0; padding:0;}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
@@ -241,7 +241,7 @@
       '<text x="272" y="60.5" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">나</text>';
   }
 
-  function svgMapHome(id, label, ringProfile){
+  function svgMapHome(id, label, ringProfile, hint){
     var inner = mapBase() + mapsTopBar() +
       '<rect x="42" y="245" width="44" height="44" rx="12" fill="#ffffff" stroke="#d8dee8"/>' +
       '<path d="M64 257 L64 277 M54 267 L64 257 L74 267" fill="none" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -249,7 +249,7 @@
       (ringProfile ? redRing(272, 55, 24) + finger(250, 103, 33) : '') +
       '<rect x="38" y="84" width="128" height="25" rx="12.5" fill="#ffffff" fill-opacity=".96" stroke="#d8dee8"/>' +
       '<text x="102" y="100.5" font-size="10.5" font-weight="800" fill="#1a73e8" text-anchor="middle">' +
-        (ringProfile ? '앱을 열면 오른쪽 위' : '지도 앱 첫 화면') + '</text>';
+        (hint || '지도 앱 첫 화면') + '</text>';
     return phone(id, inner, label);
   }
 
@@ -279,7 +279,7 @@
       '<rect x="25" y="7" width="270" height="66" fill="#ffffff"/>' +
       '<path d="M48 43 L40 51 L48 59" fill="none" stroke="#3c4652" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<text x="58" y="56" font-size="16" font-weight="900" fill="#202124">위치 공유</text>' +
-      '<path d="M40 110 Q40 88 62 88 H258 Q280 88 280 110 V323 H40 Z" fill="#ffffff" transform="translate(-15 0)"/>' +
+      '<path d="M25 112 Q25 88 49 88 H271 Q295 88 295 112 V323 H25 Z" fill="#ffffff"/>' +
       '<rect x="144" y="100" width="32" height="4" rx="2" fill="#d7dce5"/>' +
       '<text x="160" y="139" font-size="11" fill="#5f6368" text-anchor="middle">내 위치를 공유 중인 사람이 없습니다</text>' +
       '<rect x="76" y="230" width="168" height="50" rx="25" fill="#1a73e8"/>' +
@@ -352,14 +352,14 @@
     {
       title: "구글 지도 앱을 엽니다",
       act: "아래 <b>파란 버튼</b>을 눌러 지도 앱을 여세요.",
-      mock: function(){ return svgMapHome('p1', '구글 지도 첫 화면. 오른쪽 위에 동그란 프로필이 있습니다.', true); },
+      mock: function(){ return svgMapHome('p1', '구글 지도 첫 화면. 오른쪽 위에 동그란 프로필이 있습니다.', true, '앱을 열면 오른쪽 위'); },
       action: '<a class="action" href="' + MAPS_URL + '" target="_blank" rel="noopener">🗺️ 구글 지도 앱 바로 열기</a>',
       tip: "<b>구글 계정 로그인</b>이 필요합니다. 출국 전에 집에서 미리 로그인해 두세요."
     },
     {
       title: "오른쪽 위 내 사진을 누릅니다",
       act: "지도 화면 <b>맨 오른쪽 위</b>의 동그란 내 사진을 누르세요.",
-      mock: function(){ return svgMapHome('p2', '구글 지도 오른쪽 위 동그란 프로필을 빨간 동그라미로 표시한 그림.', true); },
+      mock: function(){ return svgMapHome('p2', '구글 지도 오른쪽 위 동그란 프로필을 빨간 동그라미로 표시한 그림.', true, '여기를 누르세요'); },
       action: '<a class="action secondary" href="' + MAPS_URL + '" target="_blank" rel="noopener">🗺️ 구글 지도 앱 열기</a>',
       tip: "사진이 없으면 내 이름 첫 글자가 든 동그라미가 보입니다."
     },
@@ -419,7 +419,7 @@
           '<small>6단계 · 누를 곳을 그림으로 표시</small>' +
         '</button>' +
         '<div class="prep">' +
-          '<div class="prep-t"><b>미리 준비</b> · 상대 Gmail 주소를 구글 주소록에 추가</div>' +
+          '<div class="prep-t"><b>미리 준비</b> · 상대 Gmail을 구글 주소록에 추가</div>' +
           '<a class="action contacts" href="' + CONTACTS_URL + '" target="_blank" rel="noopener">👤 구글 주소록 바로 열기</a>' +
         '</div>' +
         '<div class="note"><b>준비물은 두 가지뿐입니다.</b> 구글 지도 앱과 <b>구글 계정 로그인</b>. 출국 전에 집에서 미리 로그인해 두세요.</div>' +
@@ -473,7 +473,7 @@
         '</ul>' +
         '<div class="stopmark">1월 23일, 여기를 눌러 끄세요</div>' +
         '<div class="mockwrap">' + svgStop() + '</div>' +
-        '<div class="done-card"><b>1월 23일</b> · 구글 지도 → 오른쪽 위 내 사진 → 위치 공유 → 상대 → <b>‘중지’</b></div>' +
+        '<div class="done-card"><b>1월 23일</b> · 구글 지도 → 오른쪽 위 내 사진<br>→ 위치 공유 → 상대 → <b>‘중지’</b></div>' +
       '</div>';
   }
 
