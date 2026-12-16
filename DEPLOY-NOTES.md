@@ -52,3 +52,12 @@ git push origin main:gh-pages     # 배포 반영
 - 문장 카드마다 **`🎴 보여주기`** 버튼 → 전체 화면 대화판(`#showcaseOverlay`). 큰 일본어 + 작은 한국어/발음, `🔊 일본어로 들려주기`, `◀ 이전 / 다음 ▶`, `✕ 닫기`.
 - `sw.js`: `CACHE_NAME` → `fukuoka-practice-20261216_v10`, `AUDIO_FILES` 24 → 39곡(음원 총 41개). index.html 오프라인 상태 표시도 41 기준.
 - 미니앱(`mini-apps/fukuoka-japanese/`)도 같은 화면·같은 음성을 씀(`audio/p25~p39.mp3` 복사 완료).
+
+## 2026-12-16 — guide/ : 팀 위치 공유 안내 (별도 페이지)
+- URL: https://sysoppark-oss.github.io/fukuoka-practice/guide/
+- 원본: `work_gh_team_guide/` (index.html, make_images.py → og.png·icon-*.png). 고칠 때는 원본을 고쳐 `guide/` 로 복사 후 main·gh-pages 둘 다 푸시.
+- 구성: 단일 HTML(외부 리소스 없음) + `og.png`(1200×630) + 아이콘 2개. 루트 앱과 무관(루트 `sw.js`/`index.html` 건드리지 않음, guide 안에는 SW 없음).
+- 내용: 구글 지도 위치 공유 6단계(한 화면 한 단계, 하단 큰 ‘다음’). 카톡 친구위치는 사용자가 빼기로 함.
+  - 2026-12-16 확인: 카카오맵은 대한민국 영토만 지도 제공(카카오 데브톡) → 일본에서 지도가 흰 화면. 그래서 카톡 위치공유는 이번 팀 자료에서 제외.
+  - 구글 지도 기간: ‘이 기능을 사용 중지할 때까지’ + 23일 수동 중지 체크리스트. 시간 지정 최대치는 공식 문서에 없음(24시간으로 안내).
+- 검증: 390×844 iframe 하니스로 표지·각 단계·완료 확인, 하단 버튼 가림 없음. 스크린샷 `reports/fukuoka_team_guide/`.
