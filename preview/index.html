@@ -1141,13 +1141,14 @@
   .tr-tip p + p { margin-top: 8px; color: var(--ink-muted); }
 
   /* 📅 일정·안내 화면 */
-  .guide-wrap { display: grid; gap: 12px; }
+  .guide-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .guide-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 18px;
     padding: 14px 16px;
     box-shadow: var(--shadow);
+    min-width: 0;
   }
   .guide-card h2 {
     font-family: 'Jua', 'Pretendard', sans-serif;
@@ -1162,6 +1163,7 @@
     gap: 7px;
     overflow-x: auto;
     padding: 2px 0 8px;
+    max-width: 100%;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -2227,6 +2229,12 @@ function renderGuide() {
   main.querySelectorAll(".day-chip").forEach(btn => {
     btn.onclick = () => { guideDay = parseInt(btn.dataset.day, 10); renderGuide(); };
   });
+  // 선택된 일차 칩이 가로 스크롤 밖에 있으면 가운데로 옮겨 줍니다(페이지 세로 위치는 그대로).
+  const dayNav = main.querySelector(".day-nav");
+  const activeChip = dayNav && dayNav.querySelector(".day-chip.active");
+  if (dayNav && activeChip) {
+    dayNav.scrollLeft = Math.max(0, activeChip.offsetLeft - (dayNav.clientWidth - activeChip.offsetWidth) / 2);
+  }
   main.querySelectorAll(".check-item input").forEach(cb => {
     cb.onchange = () => {
       const st = loadPack();
